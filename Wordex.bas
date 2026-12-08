@@ -542,7 +542,8 @@ Public Function Wordex_JsonCampoTipado( _
 
     If Vazio Then
         kind = Wordex_ObterKindColuna(plan, tituloColuna)
-        Wordex_JsonCampoTipado = "{""Kind"": " & JsonString(Wordex_KindJson(kind)) & ", ""Value"": null}"
+        Wordex_JsonCampoTipado = "{""Kind"": " & JsonString(Wordex_KindJson(kind)) & ", ""Alignment"": " & _
+            JsonString(Wordex_ObterAlignmentColuna(plan, tituloColuna)) & ", ""Value"": null}"
     Else
         Wordex_JsonCampoTipado = Wordex_JsonCampoValor(plan, tituloColuna, cel.Value2, cel)
     End If
@@ -557,16 +558,20 @@ Public Function Wordex_JsonCampoValor( _
 ) As String
     Dim kind As String
     Dim valueJson As String
+    Dim alignment As String
 
     ' Labels de grafico sao sinteticos (PrecoLabel / Preco_Label) e nao existem na aba origem.
     If Right$(LCase$(Trim$(tituloColuna)), 5) = "label" Then
         kind = "string"
+        alignment = "left"
     Else
         kind = Wordex_ObterKindColuna(plan, tituloColuna)
+        alignment = Wordex_ObterAlignmentColuna(plan, tituloColuna)
     End If
 
     valueJson = Wordex_JsonValorPorKind(kind, valor, cel)
-    Wordex_JsonCampoValor = "{""Kind"": " & JsonString(Wordex_KindJson(kind)) & ", ""Value"": " & valueJson & "}"
+    Wordex_JsonCampoValor = "{""Kind"": " & JsonString(Wordex_KindJson(kind)) & ", ""Alignment"": " & _
+        JsonString(alignment) & ", ""Value"": " & valueJson & "}"
 End Function
 
 Public Function Wordex_KindNumerico(ByVal kind As String) As Boolean
@@ -603,6 +608,7 @@ Public Function Wordex_ObterKindColuna( _
 
     numeroColuna = ObterNumeroColuna(plan, tituloColuna)
     kind = Trim$(plan.Cells(K_TYPES_ROW, numeroColuna).Text)
+    If InStr(kind, "/") > 0 Then kind = Trim$(Left$(kind, InStr(kind, "/") - 1))
 
     If kind = vbNullString Then
         Err.Raise vbObjectError + 1002, "Wordex_ObterKindColuna", _
@@ -611,6 +617,30 @@ Public Function Wordex_ObterKindColuna( _
     End If
 
     Wordex_ObterKindColuna = Wordex_NormalizarKind(kind)
+End Function
+
+Public Function Wordex_ObterAlignmentColuna( _
+    ByRef plan As Worksheet, _
+    ByVal tituloColuna As String _
+) As String
+    Dim numeroColuna As Long
+    Dim metadado As String
+    Dim pos As Long
+    Dim alignment As String
+
+    Wordex_ObterAlignmentColuna = "left"
+    numeroColuna = ObterNumeroColuna(plan, tituloColuna)
+    metadado = LCase$(Trim$(plan.Cells(K_TYPES_ROW, numeroColuna).Text))
+    pos = InStr(metadado, "/")
+    If pos = 0 Then Exit Function
+    alignment = Trim$(Mid$(metadado, pos + 1))
+    Select Case alignment
+        Case "left", "center", "right"
+            Wordex_ObterAlignmentColuna = alignment
+        Case Else
+            Err.Raise vbObjectError + 1003, "Wordex_ObterAlignmentColuna", _
+                "Alignment invalido na aba '" & plan.Name & "', coluna '" & tituloColuna & "'. Use left, center ou right."
+    End Select
 End Function
 
 Private Function Wordex_NormalizarKind(ByVal kind As String) As String

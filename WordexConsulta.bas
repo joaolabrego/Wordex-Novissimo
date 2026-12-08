@@ -478,18 +478,22 @@ Private Function Consulta_JsonTotalFormatado( _
     Dim coluna As Long
     Dim texto As String
     Dim kind As String
+    Dim alignment As String
 
     kind = Wordex_ObterKindColuna(origem, campo)
+    alignment = "right"
     If tipoTotal = "Count" Then kind = "number"
     If Not Wordex_KindNumerico(kind) Then kind = "string"
 
     If IsEmpty(valorTotal) Or IsNull(valorTotal) Then
-        Consulta_JsonTotalFormatado = "{""Kind"": " & JsonString(Wordex_KindJson(kind)) & ", ""Value"": null}"
+        Consulta_JsonTotalFormatado = "{""Kind"": " & JsonString("number") & ", ""Alignment"": " & _
+            JsonString(alignment) & ", ""Value"": null}"
         Exit Function
     End If
 
     If VarType(valorTotal) = vbString And Trim$(CStr(valorTotal)) = vbNullString Then
-        Consulta_JsonTotalFormatado = "{""Kind"": " & JsonString(Wordex_KindJson(kind)) & ", ""Value"": null}"
+        Consulta_JsonTotalFormatado = "{""Kind"": " & JsonString("number") & ", ""Alignment"": " & _
+            JsonString(alignment) & ", ""Value"": null}"
         Exit Function
     End If
 
@@ -502,7 +506,8 @@ Private Function Consulta_JsonTotalFormatado( _
         texto = Consulta_ValorComoTexto(origem, coluna, valorTotal)
     End If
 
-    Consulta_JsonTotalFormatado = "{""Kind"": " & JsonString(Wordex_KindJson(kind)) & ", ""Value"": " & JsonString(texto) & "}"
+    Consulta_JsonTotalFormatado = "{""Kind"": " & JsonString("number") & ", ""Alignment"": " & _
+            JsonString(alignment) & ", ""Value"": " & JsonString(texto) & "}"
 End Function
 
 Private Function Consulta_KindPermiteSomaMedia(ByVal kind As String) As Boolean
