@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wordex — Versão 167</title>
+<title>Wordex — Versão 229</title>
 <style>
 * {
     box-sizing: border-box;
@@ -165,6 +165,8 @@ button.control:hover, .control:hover {
     background: #f3f6fb;
     border-color: #c9d6ea;
 }
+
+#mergeSave:disabled { opacity: .4; cursor: default; }
 
 button.control:active {
     background: #e7effa;
@@ -834,6 +836,14 @@ dialog::backdrop {
     margin-bottom:0;
 }
 
+/* Indicador exclusivamente visual do template. */
+#page table.wordex-table td.wx-column-invisible,
+#page table.wordex-table tr.wx-row-invisible > td {
+    background-image: repeating-linear-gradient(135deg, transparent 0 5px, rgba(95,95,95,.22) 5px 7px) !important;
+    cursor: not-allowed;
+    user-select: none;
+}
+#page table.wordex-table tr.wx-row-invisible > td > * { pointer-events: none; }
 .wordex-cell:focus {
     outline:none;
 }
@@ -2643,6 +2653,7 @@ body.wx-focus .titlebar,body.wx-focus .ribbon,body.wx-focus .statusbar,body.wx-f
 }
 body.assistant-collapsed .wx-assistant {
     width: 0;
+    border-left-width: 0;
     border-left-color: transparent;
     box-shadow: none;
 }
@@ -2769,10 +2780,10 @@ body:not(.assistant-collapsed) #wxAssistantOpen { display: none; }
 <style>.wx-assistant-presets {align-items:center;} .wx-assistant-presets label {font-size:12px;} #wxAssistantPreset {flex:1;min-width:0;border:1px solid #c9cdd6;border-radius:4px;padding:5px;background:white;} @media print {.wx-assistant,#wxAssistantOpen {display:none!important;}}</style>
 </head>
 <body>
-<!-- Barra de título e faixa de ferramentas --><div class="titlebar"><span class="logo">W</span><strong>Wordex</strong><span class="version">Versão 167</span></div>
-<div class="ribbon">
+<!-- Barra de título e faixa de ferramentas --><div class="titlebar"><span class="logo">W</span><strong>Wordex</strong><span class="version">Versão 229</span></div>
+<div class="wx-app-shell"><div class="wx-editor-shell"><div class="ribbon">
   <nav class="tabs" aria-label="Faixa de ferramentas">
-    <button class="tab" data-tab="file">Arquivo</button><button class="tab" data-tab="home">Página Inicial</button><button class="tab" data-tab="insert">Inserir</button><button class="tab" data-tab="design">Design</button><button class="tab active" data-tab="layout" aria-current="page">Layout</button><button class="tab" disabled>Referências</button><button class="tab" data-tab="mailings">Correspondências</button><button class="tab" data-tab="review">Revisão</button><button class="tab" data-tab="view">Exibir</button>
+    <button class="tab" data-tab="file">Arquivo</button><button class="tab active" data-tab="home" aria-current="page">Página Inicial</button><button class="tab" data-tab="insert">Inserir</button><button class="tab" data-tab="design">Design</button><button class="tab" data-tab="layout">Layout</button><button class="tab" disabled>Referências</button><button class="tab" data-tab="mailings">Correspondências</button><button class="tab" data-tab="review">Revisão</button><button class="tab" data-tab="view">Exibir</button>
     <button class="tab context-tab" data-tab="headerFooter" hidden>Cabeçalho e Rodapé</button>
     <button class="tab context-tab" data-tab="tableDesign" hidden>Design da Tabela</button><button class="tab context-tab" data-tab="textboxFormat" hidden>Formato de Caixa de Texto</button>
     <button class="tab image-context context-tab" data-tab="image" hidden>Formato de Imagem</button>
@@ -2793,7 +2804,7 @@ body:not(.assistant-collapsed) #wxAssistantOpen { display: none; }
 <button type="button" class="control image-tool" id="templateNew" title="Novo template"><svg viewBox="0 0 28 28"><path d="M5 3h12l6 6v16H5z M17 3v6h6"/><path d="M10 16h8 M14 12v8"/></svg><span>Novo</span></button>
 <button type="button" class="control image-tool" id="templateOpen" title="Abrir template"><svg viewBox="0 0 28 28"><path d="M2 8h10l3 3h11l-4 13H2z M2 8V5h10l3 3h8v3"/></svg><span>Abrir template</span></button>
 <button type="button" class="control image-tool" id="templateSave" title="Salvar template"><svg viewBox="0 0 28 28"><path d="M4 3h17l3 3v19H4z M9 3v8h10V3 M8 25V15h12v10"/></svg><span>Salvar template</span></button>
-</div><div class="group-name">Template</div></div><div class="group"><div class="controls"><button type="button" class="control image-tool" id="mergeLoad" title="Carregar JSON"><svg viewBox="0 0 28 28"><path d="M5 2h12l6 6v18H5zM17 2v6h6M11 11l-3 3v4l3 3m6-10 3 3v4l-3 3"/></svg><span>Carregar JSON</span></button></div><div class="group-name">Fonte de dados</div></div><input type="file" accept=".json,application/json" id="mergeFile" hidden><span id="mergeStatus" style="align-self:center;font-size:12px;color:#555;padding:8px">Nenhum JSON carregado</span><input type="file" id="templateFile" accept=".html,.htm,text/html" hidden></div>
+</div><div class="group-name">Template</div></div><div class="group"><div class="controls"><button type="button" class="control image-tool" id="mergeLoad" title="Nenhum dado carregado"><svg viewBox="0 0 28 28"><path d="M5 2h12l6 6v18H5zM17 2v6h6M11 11l-3 3v4l3 3m6-10 3 3v4l-3 3"/></svg><span>Carregar dados</span></button><button type="button" class="control image-tool" id="mergeSave" title="Nenhum dado carregado" disabled><svg viewBox="0 0 28 28"><path d="M4 3h17l3 3v19H4z M9 3v8h10V3 M8 25V15h12v10"/></svg><span>Salvar dados</span></button><button type="button" class="control image-tool" id="wxAssistantExcel" title="Importar dados de uma planilha Excel"><svg viewBox="0 0 28 28"><path d="M5 2h12l6 6v18H5zM17 2v6h6M8 12h12v10H8zM8 17h12M14 12v10"/></svg><span>Importar Excel</span></button><input type="file" id="wxAssistantExcelFile" accept=".xlsx,.xlsm" hidden></div><div class="group-name">Fonte de dados</div></div><input type="file" accept=".json,application/json" id="mergeFile" hidden><input type="file" id="templateFile" accept=".html,.htm,text/html" hidden></div>
 
 <div class="ribbon-content" id="designPanel" hidden><div class="group"><div class="wx-design-tools"><label>Temas <select id="wxTheme"></select></label><div id="wxDesignGallery" class="wx-design-gallery"></div><div class="wx-design-stack"><label>Cores <select id="wxThemeColors"></select></label><label>Fontes <select id="wxThemeFonts"></select></label></div><div class="wx-design-stack"><label>Espaçamento <select id="wxThemeSpacing"></select></label><label>Efeitos <select id="wxThemeEffects"></select></label><button type="button" id="wxThemeDefault">Definir como padrão</button></div></div><div class="group-name">Formatação do Documento</div></div><div class="group"><div class="controls"><button type="button" class="control image-tool" id="openWatermark" title="Marca d’água"><svg viewBox="0 0 28 28"><path d="M6 2h11l5 5v19H6zM17 2v6h5"/><path d="M8 20l12-12M8 24l12-12" stroke="#a3a3a3"/></svg><span>Marca d’água</span></button><button
         type="button"
@@ -2814,7 +2825,7 @@ body:not(.assistant-collapsed) #wxAssistantOpen { display: none; }
         class="control image-tool"
         data-border-context="textbox"
         title="Bordas e Sombreamento"><svg viewBox="0 0 28 28"><rect x="4" y="4" width="20" height="20"/><path d="M14 4v20M4 14h20" stroke-dasharray="2 2"/></svg><span>Bordas e Sombreamento</span></button></div><div class="group-name">Estilos da Caixa de Texto</div></div></div>
-  <div class="ribbon-content" id="layoutPanel">
+  <div class="ribbon-content" id="layoutPanel" hidden>
     <div class="group">
       <div class="controls">
         <label class="control"><svg viewBox="0 0 30 30"><rect x="6" y="2" width="18" height="26"/><rect x="10" y="6" width="10" height="18" stroke-dasharray="2 2"/></svg>Margens<select id="marginPreset"><option value="normal">Normal</option><option value="narrow">Estreita</option><option value="moderate">Moderada</option><option value="wide">Larga</option><option value="custom" hidden>Personalizada</option><option value="customDialog">Margens personalizadas...</option></select></label>
@@ -2891,7 +2902,7 @@ body:not(.assistant-collapsed) #wxAssistantOpen { display: none; }
   <input id="imageFile" type="file" accept="image/*" hidden>
 <div class="ribbon-content" id="mailingsPanel" hidden><div class="group"><div class="controls"><button type="button" class="control" id="wxEnvelopes"><svg viewBox="0 0 30 30"><rect x="3" y="6" width="24" height="18" rx="1"/><path d="M3 7l12 10L27 7M3 24l9-10m15 10-9-10"/></svg><span>Envelopes</span></button><button type="button" class="control" id="wxLabels"><svg viewBox="0 0 30 30"><rect x="4" y="3" width="22" height="24"/><path d="M7 6h7v8H7z M17 6h6v8h-6z M7 17h7v7H7z M17 17h6v7h-6z"/></svg><span>Etiquetas</span></button></div><div class="group-name">Criar</div></div></div>
 <div class="ribbon-content" id="reviewPanel" hidden><div class="group"><div class="font-tools"><div class="font-row"><button id="wxCount">Contar palavras</button><label><input type="checkbox" id="wxSpell"> Ortografia</label></div></div><div class="group-name">Revisão</div></div></div><div class="ribbon-content" id="viewPanel" hidden><div class="group"><div class="view-stack"><button id="wxFocus">Foco</button><button id="wxFull">Tela cheia</button></div><div class="group-name">Exibição</div></div><div class="group"><div class="view-stack"><label><input type="checkbox" id="wxRulerToggle" checked> Régua</label><label><input type="checkbox" id="wxGridToggle"> Linhas de grade</label></div><div class="group-name">Mostrar</div></div><div class="group"><div style="display:flex;gap:8px"><div class="view-stack"><button id="wxZoomDialog">Zoom…</button><button id="wxZoom100">100%</button></div><div class="view-stack"><button id="wxZoomPage">Uma página</button><button id="wxZoomWidth">Largura da página</button></div></div><div class="group-name">Zoom</div></div></div>
-  <div class="ribbon-content" id="homePanel" hidden><div class="group"><div class="clipboard-group"><button type="button" class="control clipboard-main" id="wxPaste" title="Colar (Ctrl+V)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6"/><path d="M10 2h4a1 1 0 0 1 1 1v2H9V3a1 1 0 0 1 1-1z"/><path d="M8 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="M12 10v6M9 13h6"/></svg><span>Colar</span></button><div class="clipboard-stack"><button type="button" class="clipboard-small" id="wxCut" title="Recortar (Ctrl+X)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 18 18"/><path d="M18 6 8 16"/><circle cx="6" cy="18" r="2.2"/><circle cx="6" cy="6" r="2.2"/></svg><span>Recortar</span></button><button type="button" class="clipboard-small" id="wxCopy" title="Copiar (Ctrl+C)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="7" width="10" height="12" rx="1.5"/><path d="M6 15H5a1 1 0 0 1-1-1V5.5A1.5 1.5 0 0 1 5.5 4H14a1 1 0 0 1 1 1v1"/></svg><span>Copiar</span></button><button
+  <div class="ribbon-content" id="homePanel"><div class="group"><div class="clipboard-group"><button type="button" class="control clipboard-main" id="wxPaste" title="Colar (Ctrl+V)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6"/><path d="M10 2h4a1 1 0 0 1 1 1v2H9V3a1 1 0 0 1 1-1z"/><path d="M8 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="M12 10v6M9 13h6"/></svg><span>Colar</span></button><div class="clipboard-stack"><button type="button" class="clipboard-small" id="wxCut" title="Recortar (Ctrl+X)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 18 18"/><path d="M18 6 8 16"/><circle cx="6" cy="18" r="2.2"/><circle cx="6" cy="6" r="2.2"/></svg><span>Recortar</span></button><button type="button" class="clipboard-small" id="wxCopy" title="Copiar (Ctrl+C)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="7" width="10" height="12" rx="1.5"/><path d="M6 15H5a1 1 0 0 1-1-1V5.5A1.5 1.5 0 0 1 5.5 4H14a1 1 0 0 1 1 1v1"/></svg><span>Copiar</span></button><button
         type="button"
         class="clipboard-small"
         id="wxPainter"
@@ -2984,7 +2995,7 @@ body:not(.assistant-collapsed) #wxAssistantOpen { display: none; }
       <div class="group-name">Margens</div>
     </div>
 </div>
-<div class="wx-app-shell"><div class="wx-editor-shell"><div id="wxRulerBar"><div id="wxRuler" aria-label="Régua horizontal em centímetros"><svg id="wxRulerSvg" height="34" width="100%" xmlns="http://www.w3.org/2000/svg"></svg></div></div>
+<div id="wxRulerBar"><div id="wxRuler" aria-label="Régua horizontal em centímetros"><svg id="wxRulerSvg" height="34" width="100%" xmlns="http://www.w3.org/2000/svg"></svg></div></div>
 <div id="wxVertical" hidden aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg"></svg></div><button id="wxExitFocus" hidden>Sair do foco (Esc)</button>
 <!-- Documento editável: não inserir espaços ou comentários dentro das seções --><main class="workspace">
   <div class="page" id="page" data-active-section="body">
@@ -3007,7 +3018,7 @@ body:not(.assistant-collapsed) #wxAssistantOpen { display: none; }
         spellcheck="false"
         aria-label="Rodapé"><span class="section-name" contenteditable="false" aria-hidden="true">Rodapé</span><div class="paragraph"><br></div></section>
   </div>
-</main></div><aside id="wxAssistant" class="wx-assistant" aria-label="Assistente do Wordex"><div class="wx-assistant-header"><div class="wx-assistant-title"><strong>Assistente</strong><span>Painel recolhível para IA e automações</span></div><div class="wx-assistant-header-actions"><button type="button" id="wxAssistantContext" title="Copiar contexto do documento">Contexto</button><button type="button" id="wxAssistantClear" title="Limpar conversa">Limpar</button><button type="button" id="wxAssistantCollapse" title="Recolher assistente">⮞</button></div></div><div id="wxAssistantMessages" class="wx-assistant-messages"></div><div class="wx-assistant-presets"><label for="wxAssistantPreset">Comando rápido</label><select id="wxAssistantPreset"><option value="">Escolha uma opção…</option><option value="Insira um novo parágrafo no documento.">Parágrafo</option><option value="Abra a inserção de tabela.">Tabela</option><option value="Abra a inserção de gráfico.">Gráfico</option><option value="Abra a inserção de imagem.">Imagem</option><option value="Carregue um JSON no documento.">JSON</option></select></div><div class="wx-assistant-compose"><textarea id="wxAssistantInput" placeholder="Descreva o que deseja. Ex.: 'insira um gráfico abaixo da tabela'."></textarea><div class="wx-assistant-compose-actions"><button type="button" id="wxAssistantHint">Exemplo</button><button type="button" id="wxAssistantRun">Executar</button></div><div class="wx-assistant-help">Por enquanto o painel já está embutido e recolhível. Sem backend configurado, ele executa ações locais úteis e prepara o contexto para futura integração com IA.</div></div></aside></div><button type="button" id="wxAssistantOpen" title="Mostrar assistente">Assistente</button>
+</main></div><aside id="wxAssistant" class="wx-assistant" aria-label="Copiloto do Wordex"><div class="wx-assistant-header"><div class="wx-assistant-title"><strong>Copiloto</strong><span>Painel recolhível para IA e automações</span></div><div class="wx-assistant-header-actions"><button type="button" id="wxAssistantContext" title="Copiar contexto do documento">Contexto</button><button type="button" id="wxAssistantClear" title="Limpar conversa">Limpar</button><button type="button" id="wxAssistantCollapse" title="Recolher copiloto">⮞</button></div></div><div id="wxAssistantMessages" class="wx-assistant-messages"></div><div class="wx-assistant-presets"><label for="wxAssistantPreset">Comando rápido</label><select id="wxAssistantPreset"><option value="">Escolha uma opção…</option><option value="Insira um novo parágrafo no documento.">Parágrafo</option><option value="Abra a inserção de tabela.">Tabela</option><option value="Abra a inserção de gráfico.">Gráfico</option><option value="Abra a inserção de imagem.">Imagem</option><option value="Carregue os dados do documento.">Dados</option></select></div><div class="wx-assistant-compose"><textarea id="wxAssistantInput" placeholder="Descreva o que deseja. Ex.: 'insira um gráfico abaixo da tabela'."></textarea><div class="wx-assistant-compose-actions"><button type="button" id="wxAssistantHistory">Histórico</button><button type="button" id="wxAssistantHint">Exemplo</button><button type="button" id="wxAssistantRun">Executar</button></div><div id="wxAssistantExcelStatus" class="wx-assistant-help"></div><div class="wx-assistant-help">Pedidos em linguagem natural usam a IA via servidor local. O contexto estrutural e o texto do documento serão enviados ao serviço de IA. Exemplo continua funcionando sem IA.</div></div></aside></div><button type="button" id="wxAssistantOpen" title="Mostrar copiloto">Copiloto</button>
 <!-- Barra de estado e diálogos auxiliares --><div class="statusbar"><span><span id="pageCounter">Página 1 de 1</span> · <span id="activeSectionInfo">Corpo</span></span><span id="pageInfo"></span><span class="status-right"><button
         id="editMode"
         type="button"
@@ -3188,6 +3199,7 @@ for (const [id, property, unit] of spacingControls) {
 function activateSection(section) {
     if (section === activeSection)
         return;
+    wxUnlockStructural(); wxTableSelection = null;
     const previousSection = activeSection;
     activeSection = section;
     page.dataset.activeSection = section.id;
@@ -3205,6 +3217,10 @@ function focusFirstParagraph(section) {
     focusParagraph(section.querySelector('.paragraph'));
 }
 function focusParagraph(paragraph, preventScroll = true) {
+    if (paragraph?.closest('tr.wx-row-invisible,td.wx-column-invisible')) {
+        selectObjectParagraph(paragraph.closest('table.wordex-table').closest('.object-paragraph'));
+        return;
+    }
     focusEditingContainer(paragraph, preventScroll);
     selectParagraph(paragraph);
     const range = document.createRange();
@@ -4113,10 +4129,75 @@ catch {
     return wxDefaultStyles();
 } }
 function wxRefreshStyleRules() { const sheet = document.getElementById('wxStyleRules'); sheet.textContent = wxStyles().map(v => { const x = document.createElement('span').style; x.fontFamily = v.font; x.fontSize = v.size + 'pt'; x.color = v.color; x.fontWeight = v.bold ? 'bold' : 'normal'; x.fontStyle = v.italic ? 'italic' : 'normal'; x.marginTop = v.before + 'pt'; x.marginBottom = v.after + 'pt'; x.lineHeight = String(v.line); x.textAlign = v.align; return `.paragraph[data-wx-style="${CSS.escape(v.id)}"]:not(.object-paragraph)${v.id === 'normal' && page.dataset.wxTheme ? ',.paragraph:not([data-wx-style]):not(.object-paragraph)' : ''}{${x.cssText}}`; }).join('\n'); }
+// Estado transitório da seleção estrutural; nunca integra o documento salvo.
+const wxStructuralLocks = new Map();
+function wxUnlockStructural() {
+    for (const [element, value] of wxStructuralLocks) {
+        if (value === null) element.removeAttribute('contenteditable');
+        else element.setAttribute('contenteditable', value);
+    }
+    wxStructuralLocks.clear();
+}
+function wxLockStructural(w) {
+    wxUnlockStructural();
+    if (!w?.cell?.isConnected) return;
+    for (const cell of wxTableCells(w)) {
+        for (const element of [cell, ...cell.querySelectorAll('[contenteditable]')]) {
+            if (!wxStructuralLocks.has(element)) wxStructuralLocks.set(element, element.getAttribute('contenteditable'));
+            element.contentEditable = 'false';
+        }
+    }
+    // A célula tem tabindex próprio, inclusive quando não editável.
+    if (w.mode !== 'table') w.cell.focus({preventScroll:true});
+}
+function wxPersistentContent(section) {
+    if (!wxStructuralLocks.size) return section.innerHTML;
+    const clone = section.cloneNode(true);
+    const originals = section.querySelectorAll('*'), copies = clone.querySelectorAll('*');
+    originals.forEach((element,i) => {
+        if (!wxStructuralLocks.has(element)) return;
+        const value = wxStructuralLocks.get(element);
+        if (value === null) copies[i].removeAttribute('contenteditable');
+        else copies[i].setAttribute('contenteditable',value);
+    });
+    return clone.innerHTML;
+}
+function wxColumnCount(table) {
+    return Math.max(0, ...[...table.rows].map(r => [...r.cells].reduce((n,c) => n+c.colSpan,0)));
+}
+function wxSetColumnVisibility(table, config, index, visible) {
+    const count = wxColumnCount(table);
+    if (!visible && !Array.from({length:count},(_,i)=>i).some(i=>i!==index && config.ColumnIsVisible?.[i]!==false))
+        throw Error('Mantenha pelo menos uma coluna visível.');
+    config.ColumnIsVisible = {...config.ColumnIsVisible,[index]:visible};
+    table.dataset.mergeConfig = JSON.stringify(config);
+}
+function wxSyncRowVisibility() {
+    for (const table of page.querySelectorAll('table.wordex-table')) {
+        const config = mergeConfigOf(table);
+        for (const row of table.rows) {
+            const hidden = config?.IsVisible?.[row.rowIndex] === false;
+            const wasHidden = row.classList.contains('wx-row-invisible');
+            if (hidden !== wasHidden) row.classList.toggle('wx-row-invisible', hidden);
+            for (const cell of row.cells) {
+                const columnHidden = !!config && Array.from({length:cell.colSpan},(_,i)=>wxColumnIndex(cell)+i).every(i=>config.ColumnIsVisible?.[i]===false);
+                const wasColumnHidden = cell.classList.contains('wx-column-invisible');
+                cell.classList.toggle('wx-column-invisible',columnHidden);
+                if (config || wasHidden || wasColumnHidden) {
+                    const editable = String(!hidden && !columnHidden);
+                    if (wxStructuralLocks.has(cell)) { wxStructuralLocks.set(cell, editable); if (cell.contentEditable !== 'false') cell.contentEditable = 'false'; }
+                    else if (cell.contentEditable !== editable) cell.contentEditable = editable;
+                    if (cell.tabIndex !== (hidden || columnHidden ? -1 : 0)) cell.tabIndex = hidden || columnHidden ? -1 : 0;
+                }
+            }
+        }
+    }
+}
 function historyState() {
+    wxSyncRowVisibility();
     refreshListMarkers();
     layoutObjectExtents();
-    return { theme: page.dataset.wxTheme || "", styles: page.dataset.wxStyles || "", labels: page.dataset.labels || "", content: sections.map(section => section.innerHTML), paper: lastPaper,
+    return { theme: page.dataset.wxTheme || "", styles: page.dataset.wxStyles || "", labels: page.dataset.labels || "", content: sections.map(wxPersistentContent), paper: lastPaper,
         orientation: lastOrientation, preset: lastPreset, margins: [...lastMargins], watermark: page.getAttribute("data-watermark") || "", pageFill: page.dataset.pageFill || "", pageBorder: page.getAttribute("data-border-page") || "", sectionBorders: sections.map(section => section.getAttribute("data-border-section") || "") };
 }
 let historyCurrent = { state: historyState(), selection: historySelection() };
@@ -4171,8 +4252,10 @@ function historyRestore(entry) {
             page.dataset.labels = state.labels;
         else
             delete page.dataset.labels;
+        wxUnlockStructural(); wxTableSelection = null;
         sections.forEach((section, i) => { if (section.innerHTML !== state.content[i])
             section.innerHTML = state.content[i]; });
+        wxSyncRowVisibility();
         paper.value = state.paper;
         orientation.value = state.orientation;
         preset.value = state.preset;
@@ -4595,6 +4678,7 @@ function insertTable(target, rows, cols, mergeConfig = null) {
     if (mergeConfig?.autoTemplate)
         mergePopulateTemplate(table, mergeConfig);
     p.replaceChildren(table);
+    wxSyncRowVisibility();
     focusParagraph(table.rows[0].cells[0].firstElementChild);
     rememberDocumentSelection();
     historyCommit();
@@ -4608,7 +4692,7 @@ for (const section of sections)
         const table = p?.closest('.wordex-cell')?.closest('table');
         if (table) {
             e.preventDefault();
-            wxTableSelection = null;
+            wxUnlockStructural(); wxTableSelection = null;
             selectObjectParagraph(table.closest('.object-paragraph'));
         }
     });
@@ -5388,18 +5472,16 @@ function insertImageFile(file, target) {
     reader.onload = () => insertImageSource(reader.result, file.name, target);
     reader.readAsDataURL(file);
 }
-function insertImageSource(src, name, target, key = '', shape = null) {
-    if (!target?.isConnected)
-        return;
+function insertImageSource(src, name, target, key = '', shape = null, completion = null) {
+    if (!target?.isConnected) { completion?.(Error('Destino da imagem indisponível.')); return; }
     const img = new Image();
     img.alt = name;
     img.draggable = false;
     if (shape)
         img.dataset.wxShape = JSON.stringify(shape);
-    img.onerror = () => alert('Formato de imagem não suportado pelo navegador.');
+    img.onerror = () => completion ? completion(Error('Formato de imagem não suportado pelo navegador.')) : alert('Formato de imagem não suportado pelo navegador.');
     img.onload = () => {
-        if (!target.isConnected || !activeSection.contains(target))
-            return;
+        if (!target.isConnected || !activeSection.contains(target)) { completion?.(Error('Destino da imagem mudou.')); return; }
         historyRemember();
         const p = !target.classList.contains('object-paragraph') && !target.textContent.trim() && !target.querySelector('img,table,svg,canvas') ? target : document.createElement('div');
         if (p !== target) {
@@ -5425,6 +5507,7 @@ function insertImageSource(src, name, target, key = '', shape = null) {
         p.replaceChildren(img);
         selectImageParagraph(p, true);
         historyCommit();
+        completion?.(null, p, img);
     };
     img.src = src;
 }
@@ -6055,18 +6138,53 @@ function mergeConfigOf(t) { try {
 catch {
     return null;
 } }
-function mergeCurrentContext() { const t = borderTable(), c = t && mergeConfigOf(t), p = documentParagraph || activeParagraph, row = p?.closest('tr'); if (!c || !row || row.closest('table') !== t)
-    return wxLabelConfig()?.path?.length ? mergeRecordsAt(wxLabelConfig().path) : (Array.isArray(mergeData) ? mergeData : [mergeData]); const role = mergeRoles(c.path, c.detail, t.rows.length)[row.rowIndex]; if (!role)
-    return []; const records = mergeRecordsAt(role.path); return role.footer && c.totals?.[row.rowIndex] ? records.flatMap(r => mergeItems(mergeOwn(r, c.totals[row.rowIndex]))) : records; }
-function mergeSync() { const loadCaption = mergeData ? 'Descarregar JSON' : 'Carregar JSON'; const loadButton = mg('Load'); if (loadButton.title !== loadCaption) {
-    loadButton.title = loadCaption;
+// Escopo hierárquico: ROOT e cada ancestral, com os respectivos totais.
+// A visibilidade das linhas não participa da resolução do escopo.
+function mergeTotalNames(config, level, count) {
+    return [...new Set(mergeRoles(config.path,config.detail,count,config).flatMap((r,i)=>r.footer && r.path.length===level && config.totals?.[i] ? [config.totals[i]] : []))];
+}
+function mergeScopeRecords(config, role, count) {
+    const records=[];
+    for(let level=0;level<=role.path.length;level++) {
+        const rs=mergeRecordsAt(config.path.slice(0,level));
+        records.push(...rs);
+        for(const name of mergeTotalNames(config,level,count))
+            records.push(...rs.flatMap(r=>mergeItems(mergeOwn(r,name))));
+    }
+    return records;
+}
+function mergeCurrentContext() {
+    const t=borderTable(), c=t&&mergeConfigOf(t), p=documentParagraph||activeParagraph, row=p?.closest('tr');
+    if(!c||!row||row.closest('table')!==t)
+        return wxLabelConfig()?.path?.length ? mergeRecordsAt(wxLabelConfig().path) : (Array.isArray(mergeData)?mergeData:[mergeData]);
+    const role=mergeRoles(c.path,c.detail,t.rows.length,c)[row.rowIndex];
+    return role ? mergeScopeRecords(c,role,t.rows.length) : [];
+}
+function mergeSync() { const loadCaption = mergeData ? 'Descarregar dados' : 'Carregar dados'; const loadButton = mg('Load'); if (loadButton.querySelector('span').textContent !== loadCaption) {
     loadButton.querySelector('span').textContent = loadCaption;
 } mg('Preview').disabled = false; const sel = mg('Field'); const systemKeys = ['@PageNumber', '@PageCount', '@Date', '@Time']; const keys = [...new Set([...systemKeys, ...(mergeData ? mergeFields(mergeCurrentContext()) : [])])]; const sig = JSON.stringify(keys); if (sel.dataset.keys !== sig) {
     sel.replaceChildren(new Option('Campo...', ''));
     for (const k of keys)
         sel.add(new Option(k, k));
     sel.dataset.keys = sig;
-} sel.disabled = !keys.length; mg('Status').textContent = mergeData ? mergeFilename : 'Nenhum JSON carregado'; }
+} sel.disabled = !keys.length; loadButton.title = mergeData ? mergeFilename : 'Nenhum dado carregado'; mg('Save').disabled = mergeData == null; mg('Save').title = loadButton.title; }
+mg('Save').addEventListener('click', () => {
+    if (mergeData == null) return;
+    try {
+        const name = (mergeFilename || 'Wordex-dados.json').replace(/\.json$/i, '') + '.json';
+        const blob = new Blob([JSON.stringify(mergeData, null, 2)], {type:'application/json;charset=utf-8'});
+        const url = URL.createObjectURL(blob), link = document.createElement('a');
+        link.href = url;
+        link.download = name;
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+    } catch (e) {
+        alert('Não foi possível salvar os dados: ' + e.message);
+    }
+    restoreDocumentSelection();
+});
 mg('Load').addEventListener('click', () => { if (mergeData) {
     mergeLoadToken++;
     mergeData = null;
@@ -6076,20 +6194,23 @@ mg('Load').addEventListener('click', () => { if (mergeData) {
 else {
     mg('File').click();
 } });
+function mergeLoadJson(parsed, filename, token) {
+    if (!parsed || typeof parsed !== 'object' || (Array.isArray(parsed) && parsed.some(x => !x || typeof x !== 'object' || Array.isArray(x))))
+        throw Error('O arquivo de dados deve conter um registro ou uma coleção de registros.');
+    if (token !== mergeLoadToken) return false;
+    mergeData = parsed;
+    mergeFilename = filename;
+    mergeSync();
+    return true;
+}
 mg('File').addEventListener('change', async () => { const f = mg('File').files[0], token = ++mergeLoadToken; mg('File').value = ''; if (!f)
     return; try {
     const parsed = JSON.parse((await f.text()).replace(/^\uFEFF/, ''));
-    if (!parsed || typeof parsed !== 'object' || (Array.isArray(parsed) && parsed.some(x => !x || typeof x !== 'object' || Array.isArray(x))))
-        throw Error('O JSON deve conter um registro ou uma coleção de registros.');
-    if (token !== mergeLoadToken)
-        return;
-    mergeData = parsed;
-    mergeFilename = f.name;
-    mergeSync();
+    mergeLoadJson(parsed, f.name, token);
 }
 catch (e) {
     if (token === mergeLoadToken)
-        alert('Não foi possível carregar o JSON: ' + e.message);
+        alert('Não foi possível carregar os dados: ' + e.message);
 } restoreDocumentSelection(); });
 // Preserva o destino antes de o seletor nativo tomar o foco da célula.
 let mergeFieldTarget = null;
@@ -6142,16 +6263,36 @@ mg('Field').addEventListener('change', () => {
     historyCommit();
     mergeSync();
 });
-// O detalhe é a âncora. Ancestrais ocupam as linhas vizinhas em ordem simétrica.
-function mergeRoles(path, detail, count) { const n = path.length - 1; return Array.from({ length: count }, (_, i) => { if (i === detail)
-    return { label: 'Detail', path }; if (i < detail) {
-    const level = i - (detail - n);
-    return level >= 0 ? { label: 'GroupHeader ' + (level + 1), path: path.slice(0, level + 1) } : { label: 'TableHeader', path: [] };
-} const level = n - 1 - (i - detail - 1); return level >= 0 ? { label: 'GroupFooter ' + (level + 1), path: path.slice(0, level + 1), footer: true } : { label: 'TableFooter', path: [], footer: true }; }); }
+// Linhas estruturais legadas são preservadas; linhas livres não deslocam seus papéis.
+function mergeRoles(path, detail, count, config={}) {
+    const free=new Set(config.freeRows||[]), n=path.length-1;
+    const typed=Array.from({length:count},(_,i)=>i).filter(i=>!free.has(i));
+    const anchor=typed.indexOf(detail), roles=Array(count);
+    typed.forEach((i,j)=>{
+        if(j===anchor) roles[i]={label:'Detail',path};
+        else if(j<anchor) {
+            const level=j-(anchor-n);
+            roles[i]=level>=0?{label:'GroupHeader '+(level+1),path:path.slice(0,level+1)}:{label:'TableHeader',path:[]};
+        } else {
+            const level=n-1-(j-anchor-1);
+            roles[i]=level>=0?{label:'GroupFooter '+(level+1),path:path.slice(0,level+1),footer:true}:{label:'TableFooter',path:[],footer:true};
+        }
+    });
+    for(let i=0;i<count;i++) if(free.has(i)) {
+        const opening=i<detail;
+        const neighbor=opening?typed.filter(j=>j<i&&roles[j].label.startsWith('GroupHeader')).at(-1):typed.find(j=>j>i&&roles[j].footer);
+        roles[i]={label:'',path:neighbor===undefined?[]:roles[neighbor].path,free:true,opening};
+    }
+    return roles;
+}
+function mergeRoleIndex(roles,label){return roles.findIndex(r=>r.label===label);}
+function mergeColumnHeaderIndex(roles){return roles.map(r=>r.label).lastIndexOf('TableHeader');}
+
 const mergeDialog = document.createElement('dialog');
 mergeDialog.id = 'mergeConfig';
 mergeDialog.innerHTML = `<form method="dialog"><div class="dialog-title">Tabela dinâmica</div><div class="dialog-body"><label>Fonte de dados do detalhe: <select id="mergePath"></select></label><div id="mergeStaticFields" hidden style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap"><label>Colunas <input id="mergeStaticCols" type="number" min="1" max="30" value="3" required></label><label>Linhas <input id="mergeStaticRows" type="number" min="1" max="100" value="2" required></label></div><div id="mergeCreateFields" hidden></div><p id="mergeDetailLine"><label>Linha de detalhe: <select id="mergeDetail"></select></label></p><div id="mergeConfigError" style="color:#a32626"></div><table id="mergeRows"><thead><tr><th>Linha</th><th>Função</th><th>Fonte de dados / totais</th></tr></thead><tbody></tbody></table><div style="color:#666">Os agrupamentos seguem a hierarquia da coleção. Os totais são fornecidos pelo JSON.</div></div><div class="dialog-actions"><button type="button" id="mergeDetach">Desvincular</button><button type="button" id="mergeOK">OK</button><button value="cancel">Cancelar</button></div></form>`;
 document.body.append(mergeDialog);
+let mergeDraftVisibility = {};
 let mergeDraftTotals = {}, mergeDraftPagination = {}, mergeCreateTarget = null, mergeEditOriginal = null;
 function mergeGroupPaginationControls(headerIndex, footerIndex) {
     const controls = document.createElement('div');
@@ -6174,7 +6315,7 @@ function mergeRefreshCreation() { if (!mergeCreateTarget)
     return; const { detail } = mergeCreationLayout(); mg('Detail').replaceChildren(new Option('Linha ' + (detail + 1), String(detail))); mg('DetailLine').hidden = true; }
 function mergeColumnFields(path) { return mergeFields(mergeRecordsAt(path)).sort((a, b) => a.localeCompare(b, 'pt-BR')); }
 function mergePopulateTemplate(table, c) {
-    const fields = c.selectedFields?.[JSON.stringify(c.path)] ?? mergeColumnFields(c.path), roles = mergeRoles(c.path, c.detail, table.rows.length);
+    const fields = c.selectedFields?.[JSON.stringify(c.path)] ?? mergeColumnFields(c.path), roles = mergeRoles(c.path, c.detail, table.rows.length,c);
     const detailRecords = mergeRecordsAt(c.path);
     const fieldAt = (records, key) => records.find(r => mergeOwn(r, key) !== undefined)?.[key];
     const set = (cell, value, field) => { if (cell && value) {
@@ -6186,21 +6327,22 @@ function mergePopulateTemplate(table, c) {
         row.deleteCell(1); };
     for (let i = 0; i < table.rows.length; i++) {
         const row = table.rows[i], role = roles[i];
+        if(role.free) continue;
         if (role.label.startsWith('GroupHeader')) {
             full(row);
             const names = c.selectedFields?.[JSON.stringify(role.path)] ?? mergeColumnFields(role.path);
             set(row.cells[0], role.path.at(-1).toUpperCase() + ' ' + names.map(k => k + ': {{' + k + '}}').join(' | '), names.length === 1 ? fieldAt(mergeRecordsAt(role.path), names[0]) : undefined);
             continue;
         }
-        if (i === 0 && c.path.length > 1) {
+        if (role.label==='TableHeader' && i!==mergeColumnHeaderIndex(roles) && c.path.length > 1) {
             full(row);
             continue;
         }
         if (i === c.detail) {
-            fields.forEach((k, j) => set(row.cells[j], '{{' + k + '}}', fieldAt(detailRecords, k)));
+            fields.forEach((k, j) => { if(k!=='') set(row.cells[j], '{{' + k + '}}', fieldAt(detailRecords, k)); });
             continue;
         }
-        if (i === (c.path.length > 1 ? 1 : 0)) {
+        if (i === mergeColumnHeaderIndex(roles)) {
             fields.forEach((k, j) => set(row.cells[j], k, fieldAt(detailRecords, k)));
             continue;
         }
@@ -6213,9 +6355,24 @@ function mergePopulateTemplate(table, c) {
             set(row.cells[0], role.path.length ? 'TOTAL ' + role.path.at(-1).toUpperCase() + ':' : 'TOTAL GERAL:');
             for (let j = 1; j < fields.length; j++) {
                 const k = fields[j];
+                if(k==='') continue;
                 const match = names.find(x => x === k + 'Sum') || names.find(x => x === k || ['Count', 'Min', 'Max', 'Avg'].some(s => x === k + s));
                 if (match)
                     set(row.cells[j], '{{' + match + '}}', fieldAt(totalRecords, match));
+            }
+            // Agrupa as células vazias contíguas sem deslocar os valores.
+            // O rótulo absorve as células vazias iniciais; outros intervalos
+            // vazios permanecem separados dos valores totalizados.
+            const cells = [...row.cells];
+            let start = cells[0];
+            for (let j = 1; j < cells.length; j++) {
+                const cell = cells[j];
+                if (!cell.textContent.trim()) {
+                    if (start) {
+                        start.colSpan += cell.colSpan;
+                        cell.remove();
+                    } else start = cell;
+                } else start = null;
             }
         }
     }
@@ -6280,7 +6437,16 @@ function mergeDialogRows() {
     function optionSelect(role, i) { const kind = role.path.length ? 'subtotals' : 'totals'; const sel = document.createElement('select'); sel.dataset.row = i; sel.add(new Option('(não renderizar)', '')); for (const k of mergeFields(mergeRecordsAt(role.path), kind))
         sel.add(new Option([...role.path, k].join(' › ') + ' [' + kind + ']', k)); sel.value = mergeDraftTotals[i] || ''; if (sel.selectedIndex < 0)
         sel.selectedIndex = 0; sel.addEventListener('change', () => mergeDraftTotals[i] = sel.value); return sel; }
-    const roles = mergeRoles(path, detail, count);
+    const roles = mergeRoles(path, detail, count, mergeEditOriginal && JSON.stringify(path)===JSON.stringify(mergeEditOriginal.path) ? mergeEditOriginal : {});
+    function visibilityControl(i, role) {
+        const label = document.createElement('label'), cb = document.createElement('input');
+        cb.type = 'checkbox'; cb.checked = mergeDraftVisibility[i] !== false;
+        cb.dataset.rowVisibility = i;
+        cb.addEventListener('change', () => mergeDraftVisibility[i] = cb.checked);
+        label.style.cssText = 'display:flex;align-items:center;gap:5px';
+        label.append(cb, document.createTextNode('Linha '+(i+1)+' — '+(role.label||'Sem tipo')+' visível'));
+        return label;
+    }
     if (mergeCreateTarget) {
         const field = (label, control) => { const el = document.createElement('label'); el.style.cssText = 'grid-column:1 / -1;display:flex;align-items:center;gap:8px'; el.textContent = label; control.style.cssText = 'flex:1;min-width:0;width:0'; el.append(control); panel.append(el); };
         function fieldList(label, path, groupLevel = 0) {
@@ -6289,10 +6455,20 @@ function mergeDialogRows() {
             const legend = document.createElement('legend');
             legend.textContent = label;
             box.append(legend);
-            const key = JSON.stringify(path), available = mergeColumnFields(path), saved = mergeEditOriginal?.selectedFields?.[key], names = saved ? [...saved.filter(k => available.includes(k)), ...available.filter(k => !saved.includes(k))] : available;
+            const key = JSON.stringify(path), available = mergeColumnFields(path), saved = mergeEditOriginal?.selectedFields?.[key], names = saved ? [...saved.filter(k => k==='' || available.includes(k)), ...available.filter(k => !saved.includes(k))] : available;
             const list = document.createElement('div');
             list.style.cssText = 'display:grid;grid-template-columns:1fr;gap:0;max-height:112px;min-width:0;overflow:auto;align-content:start;border:1px solid #ccc;background:white';
-            const checks = names.map(name => { const l = document.createElement('label'); l.style.cssText = 'display:flex;align-items:center;gap:5px;overflow-wrap:anywhere'; const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = saved ? saved.includes(name) : true; cb.value = name; cb.dataset.fieldPath = key; l.append(cb, document.createTextNode(name)); list.append(l); return cb; });
+            const origins = new Map(); (saved || []).forEach((name,i)=>{if(!origins.has(name))origins.set(name,[]);origins.get(name).push(i);});
+            const checks = names.map(name => { const l = document.createElement('label'); l.style.cssText = 'display:flex;align-items:center;gap:5px;overflow-wrap:anywhere'; const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = saved ? saved.includes(name) : true; cb.value = name; cb.dataset.fieldPath = key; if(origins.get(name)?.length)cb.dataset.originIndex=String(origins.get(name).shift()); if(name===''&&cb.dataset.originIndex!==undefined)cb.dataset.blankIndex=cb.dataset.originIndex; l.append(cb, document.createTextNode(name===''?'(Coluna sem campo do JSON)':name)); list.append(l); return cb; });
+            if (mergeEditOriginal && key===JSON.stringify(mergeEditOriginal.path)) {
+                for (const cb of checks) {
+                    const label=document.createElement('label'), vis=document.createElement('input');
+                    vis.type='checkbox'; vis.dataset.columnVisibility=''; vis.checked=cb.dataset.originIndex===undefined || mergeEditOriginal.ColumnIsVisible?.[cb.dataset.originIndex]!==false;
+                    label.style.cssText='display:inline-flex;align-items:center;gap:3px;margin-left:auto;white-space:nowrap';
+                    label.append(vis,document.createTextNode('Visível')); cb.parentElement.append(label);
+                    label.addEventListener('click',e=>e.stopPropagation());
+                }
+            }
             const refresh = () => mergeValidateCreationFields();
             const controls = document.createElement('div');
             controls.style.cssText = 'display:grid;grid-template-columns:repeat(2,minmax(65px,auto));gap:4px;align-content:start';
@@ -6379,8 +6555,8 @@ function mergeDialogRows() {
             layout.append(list, controls);
             box.append(layout);
             if (groupLevel) {
-                const footerIndex = detail + n - groupLevel + 1;
-                const opts = mergeGroupPaginationControls(detail - n + groupLevel - 1, footerIndex);
+                const footerIndex = mergeRoleIndex(roles,"GroupFooter "+groupLevel);
+                const opts = mergeGroupPaginationControls(mergeRoleIndex(roles,"GroupHeader "+groupLevel), footerIndex);
                 opts.style.gap = '4px 9px';
                 const footer = document.createElement('label');
                 footer.style.cssText = 'display:flex;align-items:center;gap:5px;min-width:0;flex:1';
@@ -6402,22 +6578,26 @@ function mergeDialogRows() {
             const role = { path: path.slice(0, level) };
             fieldList('Campos do GroupHeader ' + level + ' — ' + role.path.join(' › '), role.path, level);
         }
-        field('TableFooter (totals)', optionSelect({ path: [] }, detail + n + 1));
+        field('TableFooter (totals)', optionSelect({ path: [] }, mergeRoleIndex(roles,'TableFooter')));
         const summary = document.createElement('div');
         summary.style.gridColumn = '1 / -1';
         summary.style.color = '#666';
         summary.textContent = n ? `${n} nível(is) de agrupamento: ${path.slice(0, -1).join(' › ')}.` : 'A coleção de detalhe não possui grupos ancestrais.';
         panel.append(summary);
+        const visibility = document.createElement('fieldset');
+        visibility.style.gridColumn = '1 / -1';
+        const legend = document.createElement('legend'); legend.textContent = 'Visibilidade das linhas'; visibility.append(legend);
+        roles.forEach((role,i) => visibility.append(visibilityControl(i,role))); panel.append(visibility);
         mergeValidateCreationFields();
         return;
     }
     for (const [i, role] of roles.entries()) {
         const tr = tbody.insertRow();
         tr.insertCell().textContent = i + 1;
-        tr.insertCell().textContent = role.label;
+        tr.insertCell().textContent = role.label || "Sem tipo";
         const cell = tr.insertCell();
         if (role.label.startsWith('GroupHeader')) {
-            const footerIndex = detail + n - role.path.length + 1;
+            const footerIndex = mergeRoleIndex(roles,"GroupFooter "+role.path.length);
             const footer = document.createElement('label');
             footer.style.cssText = 'display:grid;gap:4px;margin-top:6px';
             footer.textContent = 'Footer (subtotals)';
@@ -6430,6 +6610,7 @@ function mergeDialogRows() {
             cell.append(optionSelect(role, i));
         else
             cell.textContent = role.path.join(' › ') || 'ROOT';
+        cell.append(visibilityControl(i, role));
     }
 }
 function openDynamicTable(createNew = false, target = null) {
@@ -6480,16 +6661,17 @@ function openDynamicTable(createNew = false, target = null) {
     }
     mergeDraftPagination = { ...(c?.pagination || {}) };
     mergeDraftTotals = { ...(c?.totals || {}) };
+    mergeDraftVisibility = { ...(c?.IsVisible || {}) };
     mg('Detach').disabled = !c;
     mergeDialogRows();
     mergeDialog.showModal();
 }
-mg('Path').addEventListener('change', () => { mergeDraftPagination = {}; mergeDraftTotals = {}; mergeRefreshCreation(); mergeDialogRows(); });
-mg('Detail').addEventListener('change', () => { mergeDraftPagination = {}; mergeDraftTotals = {}; mergeDialogRows(); });
+mg('Path').addEventListener('change', () => { mergeDraftPagination = {}; mergeDraftTotals = {}; mergeDraftVisibility = {}; mergeRefreshCreation(); mergeDialogRows(); });
+mg('Detail').addEventListener('change', () => { mergeDraftPagination = {}; mergeDraftTotals = {}; mergeDraftVisibility = {}; mergeDialogRows(); });
 for (const id of ['StaticCols', 'StaticRows'])
     mg(id).addEventListener('input', () => { if (mergeCreateTarget && mg('Path').value === '[]')
         mg('OK').disabled = !mergeStaticValid(); });
-function mergeApplyEditedConfig(config, count, cols) {
+function mergeApplyEditedConfig(config, count, cols, blankOrigins = {}) {
     const table = mergeTable, old = mergeEditOriginal;
     if (!table?.isConnected || !old)
         return false;
@@ -6497,7 +6679,7 @@ function mergeApplyEditedConfig(config, count, cols) {
     const fieldsAt = (c, path) => c.selectedFields?.[JSON.stringify(path)] ?? mergeColumnFields(path);
     const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     const oldCols = fieldsAt(old, old.path), newCols = fieldsAt(config, config.path);
-    const sameFields = samePath && Object.keys(newFields).every(k => equal(newFields[k], oldFields[k] ?? mergeColumnFields(JSON.parse(k))));
+    const sameFields = samePath && Object.keys(newFields).every(k => equal(newFields[k], oldFields[k] ?? mergeColumnFields(JSON.parse(k)))) && Object.entries(blankOrigins).every(([k,v])=>Number(k)===v);
     if (sameFields && equal(old.totals || {}, config.totals)) {
         historyRemember();
         table.dataset.mergeConfig = JSON.stringify(config);
@@ -6521,7 +6703,7 @@ function mergeApplyEditedConfig(config, count, cols) {
         }
     }
     mergePopulateTemplate(draft, config);
-    const oldRoles = mergeRoles(old.path, old.detail, table.rows.length), newRoles = mergeRoles(config.path, config.detail, count);
+    const oldRoles = mergeRoles(old.path, old.detail, table.rows.length,old), newRoles = mergeRoles(config.path, config.detail, count,config);
     const oldRows = [...table.rows];
     for (let i = 0; i < count; i++) {
         const role = newRoles[i], row = draft.rows[i], previous = samePath ? oldRows[i] : oldRows[oldRoles.findIndex(r => r.label === role.label)];
@@ -6531,8 +6713,8 @@ function mergeApplyEditedConfig(config, count, cols) {
         const group = role.label.startsWith('GroupHeader'), changedGroup = group && !equal(fieldsAt(old, role.path), fieldsAt(config, role.path));
         const changedTotal = role.footer && (old.totals?.[i] || '') !== (config.totals?.[i] || '');
         for (let j = 0; j < row.cells.length; j++) {
-            const cell = row.cells[j], oldIndex = previous.cells.length === 1 ? 0 : oldCols.indexOf(newCols[j]);
-            const match = previous.cells[oldIndex];
+            const cell = row.cells[j], logicalIndex = wxColumnIndex(cell), oldIndex = previous.cells.length === 1 ? 0 : (blankOrigins[logicalIndex] ?? -1);
+            const match = [...previous.cells].find(x => wxColumnIndex(x) === oldIndex);
             const source = match || previous.cells[Math.min(j, previous.cells.length - 1)];
             if (!source)
                 continue;
@@ -6592,20 +6774,27 @@ mg('OK').addEventListener('click', () => {
         if (sel.value)
             totals[sel.dataset.row] = sel.value;
     const config = { path: JSON.parse(mg('Path').value), detail: Number(mg('Detail').value), totals, pagination: Object.fromEntries([...mergeDialog.querySelectorAll("input[data-pagination-key]")].map(cb => [cb.dataset.paginationKey, cb.checked])) };
+    if(mergeEditOriginal && JSON.stringify(config.path)===JSON.stringify(mergeEditOriginal.path) && mergeEditOriginal.freeRows) config.freeRows=[...mergeEditOriginal.freeRows];
+    config.IsVisible = Object.fromEntries([...mergeDialog.querySelectorAll("input[data-row-visibility]")].map(cb => [cb.dataset.rowVisibility, cb.checked]));
     if (mergeCreateTarget) {
         config.selectedFields = Object.create(null);
+        const blankOrigins = {};
         for (const cb of mg('CreateFields').querySelectorAll('input[data-field-path]')) {
             const key = cb.dataset.fieldPath;
             (config.selectedFields[key] ??= []);
-            if (cb.checked)
+            if (cb.checked) {
+                if(cb.dataset.originIndex!==undefined && key===JSON.stringify(config.path))blankOrigins[config.selectedFields[key].length]=Number(cb.dataset.originIndex);
                 config.selectedFields[key].push(cb.value);
+            }
         }
         const target = mergeCreateTarget, cols = (config.selectedFields[JSON.stringify(config.path)] || []).length, { count } = mergeCreationLayout();
         if (!target.isConnected || !cols)
             return;
+        config.ColumnIsVisible = Object.fromEntries([...mg('CreateFields').querySelectorAll('input[data-field-path]')].filter(cb=>cb.checked && cb.dataset.fieldPath===JSON.stringify(config.path)).map((cb,i)=>[i,cb.parentElement.querySelector('input[data-column-visibility]')?.checked!==false]));
+        if (!Object.values(config.ColumnIsVisible).some(Boolean)) { alert('Mantenha pelo menos uma coluna visível.'); return; }
         config.autoTemplate = true;
         if (mergeEditOriginal) {
-            if (!mergeApplyEditedConfig(config, count, cols))
+            if (!mergeApplyEditedConfig(config, count, cols, blankOrigins))
                 return;
             mergeDialog.close();
             mergeSync();
@@ -6676,7 +6865,23 @@ function chartSVG(chart) {
         return chartExtraSVG(chart, categories, series, titleMarkup, legendMarkup);
     let marks = "";
     if (chart.chartType === "hbar") {
-        const plot = { left: 104, right: 462, top: 38, bottom: 258 };
+        // Reserve space for the full formatted labels outside the bars.
+        const measure = document.createElement('canvas').getContext('2d');
+        const textWidth = (value, size) => {
+            const str = String(value ?? '');
+            if (!measure) return str.length * size;
+            measure.font = `${size}px Arial, sans-serif`;
+            return measure.measureText(str).width;
+        };
+        let positiveWidth = 0, negativeWidth = 0;
+        series.forEach(item => item.values.forEach((value, i) => {
+            if (value == null) return;
+            const w = textWidth(item.labels?.[i] ?? String(value), 8);
+            if (value >= 0) positiveWidth = Math.max(positiveWidth, w);
+            else negativeWidth = Math.max(negativeWidth, w);
+        }));
+        const categoryWidth = Math.max(0, ...categories.map(c => textWidth(c, 10)));
+        const plot = { left: Math.max(104, Math.ceil(categoryWidth + 16 + (negativeWidth ? negativeWidth + 8 : 0))), right: width - Math.max(18, Math.ceil(positiveWidth + 12)), top: 38, bottom: 258 };
         const zeroX = plot.left + ((0 - minValue) / (maxValue - minValue)) * (plot.right - plot.left);
         marks += `<line class="wordex-chart-axis" x1="${zeroX}" y1="${plot.top}" x2="${zeroX}" y2="${plot.bottom}"></line>`;
         const groupHeight = (plot.bottom - plot.top) / categories.length;
@@ -6818,11 +7023,11 @@ function escapeHtml(v) { return String(v ?? "").replace(/[&<>"']/g, c => ({ "&":
 // Gráficos: representação SVG autônoma, com configuração persistida no objeto.
 const chartPalette = ['#4472c4', '#ed7d31', '#70ad47', '#a5a5a5', '#ffc000', '#5b9bd5'];
 function chartValue(v) { return String(v?.Value ?? ''); }
-function chartNumber(v) { let t = String(v ?? '').trim().replace(/[^\d,.-]/g, ''); if (t.includes(','))
-    t = t.replace(/\./g, '').replace(',', '.');
-else if (/^-?\d{1,3}(\.\d{3})+$/.test(t))
-    t = t.replace(/\./g, ''); return t && Number.isFinite(Number(t)) ? Number(t) : null; }
 const chartNumeric = v => /^number\d*$/.test(mergeKind(v));
+// Value é apenas apresentação; medidas dinâmicas exigem RawValue numérico.
+function chartMeasure(v) {
+    return chartNumeric(v) && typeof v.RawValue === 'number' && Number.isFinite(v.RawValue) ? v.RawValue : null;
+}
 function chartFields(items) { const keys = [...new Set(items.flatMap(x => Object.keys(x || {})))]; const metrics = keys.filter(k => items.some(x => chartNumeric(x[k]))); return { metrics, groups: keys.filter(k => !metrics.includes(k) && !/_?Label$/i.test(k) && items.some(x => mergeScalar(x[k]))) }; }
 function chartSources(records) { return [...new Set(records.flatMap(r => Object.keys(r || {}).filter(k => ['graph', 'subtotals', 'totals'].includes(mergeKind(r[k])))))]; }
 function chartSetSource(c, source) { c.source = source; const f = chartFields(chartItems(chartContext, source)); c.category = f.groups[0] || ''; if (source) {
@@ -6843,8 +7048,8 @@ function chartSelected(c) { const all = c.series || [], enabled = all.filter(a =
 function chartNormalizeSelection(c) { const selected = new Set(chartSelected(c)); c.series.forEach(a => a.enabled = selected.has(a)); }
 function chartMaterialize(c, items) { c = { ...c, series: chartSelected(c) }; if (!c.source)
     return { ...c, series: c.series.map(a => ({ ...a, labels: a.values.map(String), values: a.values.map(v => v === '' ? null : Number(v)) })) }; const series = c.series.map(a => ({ ...a, label: chartLabel(items, a.field) })); if (c.category) {
-    return { ...c, categories: items.map(r => chartValue(r[c.category])), series: series.map(a => ({ ...a, labels: items.map(r => chartValue(r[a.field])), values: items.map(r => chartNumeric(r[a.field]) ? chartNumber(chartValue(r[a.field])) : null) })) };
-} return { ...c, chartLayout: 'category-per-series', categories: series.map(a => a.label), series: series.map((a, i) => ({ ...a, values: series.map((_, j) => i === j && chartNumeric(items[0]?.[a.field]) ? chartNumber(chartValue(items[0]?.[a.field])) : null), labels: series.map((_, j) => i === j ? chartValue(items[0]?.[a.field]) : '') })) }; }
+    return { ...c, categories: items.map(r => chartValue(r[c.category])), series: series.map(a => ({ ...a, labels: items.map(r => chartValue(r[a.field])), values: items.map(r => chartMeasure(r[a.field])) })) };
+} return { ...c, chartLayout: 'category-per-series', categories: series.map(a => a.label), series: series.map((a, i) => ({ ...a, values: series.map((_, j) => i === j ? chartMeasure(items[0]?.[a.field]) : null), labels: series.map((_, j) => i === j ? chartValue(items[0]?.[a.field]) : '') })) }; }
 function chartPaint(img, c, items) { const data = chartMaterialize(c, items); const svg = c.source && !items.length ? '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300"><text x="240" y="150" text-anchor="middle" font-family="Arial" font-size="16">Gráfico sem dados</text></svg>' : chartSVG(data); img.src = 'data:image/svg+xml;base64,' + btoa(Array.from(new TextEncoder().encode(svg), b => String.fromCharCode(b)).join('')); img.alt = c.title || 'Gráfico'; }
 function chartRead(img) { try {
     return JSON.parse(img.dataset.chart);
@@ -6961,7 +7166,7 @@ document.getElementById('editChart').addEventListener('click', () => { restoreDo
 function chartMerge(root, scopes) { for (const img of root.querySelectorAll('img[data-chart]')) {
     const c = chartRead(img);
     if (c?.source)
-        chartPaint(img, c, chartItems([scopes.at(-1)], c.source));
+        chartPaint(img, c, chartItems([scopes.findLast(r=>mergeOwn(r,c.source)!==undefined)], c.source));
 } }
 
 // ============================================================================
@@ -7033,71 +7238,121 @@ function mergeContent(root, scopes) { const nested = [...root.querySelectorAll('
     marker.replaceWith(t);
 } }
 function mergeRenderTable(table, scopes) {
-    const config = mergeConfigOf(table);
-    if (!config) {
-        for (const row of [...table.rows])
-            mergeContent(row, scopes);
-        return;
+    const config=mergeConfigOf(table);
+    if(!config){for(const row of [...table.rows]) mergeContent(row,scopes);return;}
+    const {path,detail,totals}=config, templates=[...table.rows].map(row=>row.cloneNode(true)), n=path.length-1;
+    const count=wxColumnCount(table), visible=Array.from({length:count},(_,i)=>config.ColumnIsVisible?.[i]!==false);
+    if(!visible.some(Boolean))throw Error('A tabela precisa ter pelo menos uma coluna visível.');
+    if(visible.some(v=>!v)) {
+        for(const row of templates){
+            let start=0;
+            for(const cell of [...row.cells]){
+                const span=cell.colSpan, remaining=visible.slice(start,start+span).filter(Boolean).length;
+                start+=span;
+                if(!remaining)cell.remove();
+                else {cell.classList.remove('wx-column-invisible'); if(remaining===1)cell.removeAttribute('colspan');else cell.colSpan=remaining;}
+            }
+        }
+        const cols=[...table.querySelectorAll(':scope > colgroup > col')];
+        if(cols.length===count){
+            cols.forEach((col,i)=>{if(!visible[i])col.remove();});
+            const kept=cols.filter((_,i)=>visible[i]);
+            if(kept.every(c=>c.style.width.endsWith('%'))){const sum=kept.reduce((n,c)=>n+parseFloat(c.style.width),0);if(sum>0)kept.forEach(c=>c.style.width=100*parseFloat(c.style.width)/sum+'%');}
+        }
     }
-    const { path, detail, totals } = config, templates = [...table.rows];
-    if (!Array.isArray(path) || !path.length || detail < path.length - 1 || templates.length - detail - 1 < path.length - 1) {
+    const roles=mergeRoles(path,detail,templates.length,config), output=[];
+    if(!Array.isArray(path)||!path.length||roles[detail]?.label!=='Detail'||Array.from({length:n},(_,i)=>i+1).some(l=>mergeRoleIndex(roles,'GroupHeader '+l)<0||mergeRoleIndex(roles,'GroupFooter '+l)<0))
         throw Error('Configuração de tabela inválida. Revise a linha de detalhe.');
+    const groupIds=[];let serial=0;
+    let base=scopes;
+    for(let i=0;i<scopes.length;i++) if(mergeDetails(mergeOwn(scopes[i],path[0]))) {base=scopes.slice(0,i+1);break;}
+    const headers=Array.from({length:n},(_,i)=>mergeRoleIndex(roles,'GroupHeader '+(i+1)));
+    const footers=Array.from({length:n},(_,i)=>mergeRoleIndex(roles,'GroupFooter '+(i+1)));
+    const names=Array.from({length:path.length+1},(_,i)=>mergeTotalNames(config,i,templates.length));
+    // context mantém os registros originais; os itens de totais só são inseridos
+    // na pilha de resolução, nunca na navegação das coleções de detalhe.
+    function variants(i,context,selected,forced) {
+        const row=templates[i], keys=new Set([...row.textContent.matchAll(/\{\{\s*([^{}]+?)\s*\}\}/g)].map(m=>m[1].trim()));
+        const records=context.slice(base.length-1), parts=[];
+        for(let level=0;level<records.length;level++) {
+            const record=records[level], sourceNames=names[level]||[];
+            // A fonte do rodapé atual tem prioridade entre fontes de totais do mesmo nível.
+            const ordered=level===records.length-1&&selected?[...sourceNames.filter(k=>k!==selected),selected]:sourceNames;
+            for(const name of ordered){
+                const items=mergeItems(mergeOwn(record,name));
+                const force=level===records.length-1&&name===selected&&forced!==undefined;
+                if(items.length)parts.push({items:force?[forced]:items,total:true});
+            }
+            parts.push({items:[record],total:false});
+        }
+        // Uma tag já resolvida pelo nível mais interno não deve multiplicar
+        // linhas por coleções de totais ancestrais que tenham o mesmo nome.
+        const pending=new Set(keys);
+        for(let j=parts.length-1;j>=0;j--){
+            const part=parts[j], fields=mergeFields(part.items);
+            part.used=fields.some(k=>pending.has(k));
+            fields.forEach(k=>pending.delete(k));
+        }
+        let stacks=[context.slice(0,base.length-1)];
+        for(const part of parts){
+            if(part.items.length===1||part.used)
+                stacks=stacks.flatMap(st=>part.items.map(item=>[...st,item]));
+        }
+        return stacks;
     }
-    const roles = mergeRoles(path, detail, templates.length), output = [];
-    const n = path.length - 1;
-    let serial = 0;
-    const groupIds = [];
-    function emit(i, context) { const row = templates[i].cloneNode(true), role = roles[i]; row.dataset.pagexRole = role.label; row.dataset.pagexGroups = JSON.stringify(groupIds); if (i < detail)
-        row.dataset.pagexRepeat = String(config.pagination?.["repeat:" + i] !== false); if (role.footer && !totals?.[i])
-        return; if (role.footer && totals?.[i]) {
-        const source = mergeOwn(context.at(-1), totals[i]);
-        const items = mergeKind(source) === (role.path.length ? 'subtotals' : 'totals') ? mergeItems(source) : [];
-        for (const [j, item] of items.entries()) {
-            const copy = row.cloneNode(true);
-            if (j === items.length - 1 && (config.pagination?.["break:" + i] ?? role.label.startsWith("GroupFooter")))
-                copy.dataset.pagexBreakAfter = "true";
-            mergeContent(copy, [...context, item]);
-            output.push([copy, role.label]);
+    function emit(i,context,pagingRole=null) {
+        if(config.IsVisible?.[i]===false)return;
+        const role=roles[i], selected=role.footer?totals?.[i]:null;
+        const row=templates[i].cloneNode(true);
+        // Linhas livres de abertura acompanham a fase de cabeçalhos, sem se tornar tipos estruturais.
+        row.dataset.pagexRole=pagingRole||role.label;
+        row.dataset.pagexGroups=JSON.stringify(groupIds);
+        if(i<detail){const repeatIndex=pagingRole?mergeRoleIndex(roles,pagingRole):i;row.dataset.pagexRepeat=String(config.pagination?.['repeat:'+repeatIndex]!==false);}
+        let stacks;
+        if(role.footer){
+            if(!selected)return; // comportamento legado de rodapé sem fonte
+            const source=mergeOwn(context.at(-1),selected);
+            const items=mergeKind(source)===(role.path.length?'subtotals':'totals')?mergeItems(source):[];
+            stacks=items.flatMap(item=>variants(i,context,selected,item));
+        }else stacks=variants(i,context);
+        for(let j=0;j<stacks.length;j++){
+            const copy=row.cloneNode(true);
+            if(role.footer&&j===stacks.length-1&&(config.pagination?.['break:'+i]??role.label.startsWith('GroupFooter')))copy.dataset.pagexBreakAfter='true';
+            mergeContent(copy,stacks[j]);output.push([copy,role.label]);
         }
     }
-    else {
-        mergeContent(row, context);
-        output.push([row, role.label]);
-    } }
-    function walk(level, context) { if (level === n) {
-        for (const item of mergeItems(mergeOwn(context.at(-1), path[level])))
-            emit(detail, [...context, item]);
-        return;
-    } for (const item of mergeItems(mergeOwn(context.at(-1), path[level]))) {
-        const next = [...context, item];
-        groupIds.push(++serial);
-        emit(detail - n + level, next);
-        walk(level + 1, next);
-        emit(detail + n - level, next);
-        groupIds.pop();
-    } }
-    // Para uma tabela aninhada, o caminho absoluto pode começar no contexto já corrente.
-    let base = scopes;
-    let skip = 0;
-    for (let i = 0; i < scopes.length; i++) {
-        if (mergeDetails(mergeOwn(scopes[i], path[0]))) {
-            base = scopes.slice(0, i + 1);
-            break;
+    function freeRange(start,end,context,pagingRole=null){
+        for(let i=start;i<end;i++)if(roles[i].free)emit(i,context,pagingRole);
+    }
+    // Antes do primeiro grupo: TableHeader permanece único; linhas livres após
+    // o último TableHeader acompanham a próxima abertura. Antes do primeiro
+    // TableHeader, as linhas livres pertencem à região da raiz.
+    const lastTableHeader=mergeColumnHeaderIndex(roles);
+    for(let i=0;i<=lastTableHeader;i++){const at=output.length;emit(i,base);if(roles[i].free)for(let j=at;j<output.length;j++)output[j][1]='TableHeader';}
+    function walk(level,context){
+        if(level===n){
+            const start=n?headers[n-1]+1:lastTableHeader+1;
+            freeRange(start,detail,context,n?'GroupHeader '+n:null);
+            for(const item of mergeItems(mergeOwn(context.at(-1),path[level])))emit(detail,[...context,item]);
+            return;
+        }
+        const start=level?headers[level-1]+1:lastTableHeader+1;
+        for(const item of mergeItems(mergeOwn(context.at(-1),path[level]))){
+            const next=[...context,item];groupIds.push(++serial);
+            freeRange(start,headers[level],context,'GroupHeader '+(level+1));
+            emit(headers[level],next);
+            walk(level+1,next);
+            const from=level===n-1?detail+1:footers[level+1]+1;
+            freeRange(from,footers[level],next);
+            emit(footers[level],next);groupIds.pop();
         }
     }
-    for (let i = 0; i < detail - n; i++)
-        emit(i, base);
-    walk(skip, base);
-    for (let i = detail + n + 1; i < templates.length; i++)
-        emit(i, base);
-    for (const group of [...table.children])
-        if (group.matches('thead,tbody,tfoot,tr'))
-            group.remove();
-    const head = table.createTHead(), body = table.createTBody();
-    for (const [row, role] of output)
-        (role === 'TableHeader' ? head : body).append(row);
-    if (!head.rows.length)
-        head.remove();
+    walk(0,base);
+    for(let i=(n?footers[0]:detail)+1;i<templates.length;i++)emit(i,base);
+    for(const group of [...table.children])if(group.matches('thead,tbody,tfoot,tr'))group.remove();
+    const head=table.createTHead(), body=table.createTBody();
+    for(const [row,role] of output)(role==='TableHeader'?head:body).append(row);
+    if(!head.rows.length)head.remove();
     delete table.dataset.mergeConfig;
 }
 const mergeResults = document.createElement('dialog');
@@ -7388,7 +7643,7 @@ function pagexPaginate(source, output, warnings) {
             sourceGroup = null;
             used = 0;
             const ids = JSON.parse(nextChunk.rows[0].dataset.pagexGroups || '[]');
-            const repeat = ids.map(id => activeHeaders.get(id)).filter(Boolean).filter(r => r.dataset.pagexRepeat !== 'false');
+            const repeat = ids.flatMap(id => activeHeaders.get(id) || []).filter(r => r.dataset.pagexRepeat !== 'false');
             if (started && repeat.length) {
                 partGroup = nextChunk.group.cloneNode(false);
                 part.append(partGroup);
@@ -7440,7 +7695,7 @@ function pagexPaginate(source, output, warnings) {
                     if (!ids.includes(id))
                         activeHeaders.delete(id);
                 if (row.dataset.pagexRole?.startsWith('GroupHeader'))
-                    activeHeaders.set(ids.at(-1), row);
+                    activeHeaders.set(ids.at(-1), [...(activeHeaders.get(ids.at(-1)) || []), row]);
                 if (row.dataset.pagexBreakAfter === 'true')
                     pendingBreak = true;
             }
@@ -7621,7 +7876,7 @@ document.getElementById('templateSave').addEventListener('click', async () => {
     }
 });
 document.getElementById('templateNew').addEventListener('click', () => {
-    if (!confirm('Criar um documento em branco? O documento atual e o JSON carregado serão descartados.'))
+    if (!confirm('Criar um documento em branco? O documento atual e os dados carregados serão descartados.'))
         return;
     // A mesma versão do motor, sem o estado persistido do template.
     const url = URL.createObjectURL(new Blob([templateOriginalHtml], { type: 'text/html;charset=utf-8' }));
@@ -7712,26 +7967,62 @@ function wxSyncTable() { const w = wxCurrentTable(); wxId('wxTableScope').textCo
     if (document.activeElement !== f)
         f.value = r ? (r[dim] / wxViewScale() / PX_CM).toFixed(2) : '';
 } }
+page.addEventListener('mousedown', e => {
+    if (!e.target.closest('tr.wx-row-invisible,td.wx-column-invisible')) return;
+    // Ctrl+clique permite seleção estrutural de colunas invisíveis, sem edição.
+    if (e.ctrlKey && e.button === 0 && e.target.closest('td.wordex-cell')) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    wxUnlockStructural(); wxTableSelection = null;
+    const p = e.target.closest('table.wordex-table')?.closest('.object-paragraph');
+    if (p) selectObjectParagraph(p);
+}, true);
+page.addEventListener('beforeinput', e => {
+    if (wxTableSelection?.cell?.isConnected && activeSection.contains(wxTableSelection.table)) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    const sel = window.getSelection();
+    const element = n => n?.nodeType === 1 ? n : n?.parentElement;
+    if (e.target.closest?.('tr.wx-row-invisible,td.wx-column-invisible') || [sel?.anchorNode, sel?.focusNode].some(n => element(n)?.closest('tr.wx-row-invisible,td.wx-column-invisible'))) {
+        e.preventDefault(); e.stopImmediatePropagation();
+    }
+}, true);
 page.addEventListener('mousedown', e => { const cell = e.target.closest('.wordex-cell'); if (e.ctrlKey && cell && e.button === 0) {
     e.preventDefault();
     return;
 } if (wxTableSelection) {
-    wxTableSelection = null;
+    wxUnlockStructural(); wxTableSelection = null;
     placeTableOverlay();
 } }, true);
-page.addEventListener('click', e => { const cell = e.target.closest('.wordex-cell'); if (!e.ctrlKey || !cell || e.button !== 0)
+page.addEventListener('click', e => { if (e.target.closest('tr.wx-row-invisible,td.wx-column-invisible') && !(e.ctrlKey && e.button === 0)) { e.preventDefault(); e.stopImmediatePropagation(); return; } const cell = e.target.closest('.wordex-cell'); if (!e.ctrlKey || !cell || e.button !== 0)
     return; e.preventDefault(); e.stopPropagation(); const table = cell.closest('table.wordex-table'); if (!table)
     return; const modes = ['table', 'row', 'column', 'cell']; const previous = wxTableSelection; const mode = previous?.table === table ? modes[(modes.indexOf(previous.mode) + 1) % 4] : 'table'; if (cell.closest('section') !== activeSection)
-    activateSection(cell.closest('section')); wxTableSelection = { cell, table, mode }; if (mode === 'table')
+    activateSection(cell.closest('section')); wxUnlockStructural(); wxTableSelection = { cell, table, mode }; if (mode === 'table')
     selectObjectParagraph(table.closest('.object-paragraph'));
 else {
     focusParagraph(cell.querySelector('.paragraph'));
     rememberDocumentSelection();
-} activateRibbonTab(document.querySelector('[data-tab="tableDesign"]')); placeTableOverlay(); wxSyncTable(); }, true);
-// Del opera somente sobre uma seleção estrutural explícita (Ctrl+clique).
+} wxLockStructural(wxTableSelection); activateRibbonTab(document.querySelector('[data-tab="tableDesign"]')); placeTableOverlay(); wxSyncTable(); }, true);
+function aiNewCell(source,text=''){
+    const x=document.createElement('td');x.className='wordex-cell';x.contentEditable='true';x.tabIndex=0;if(source)x.style.cssText=source.style.cssText;
+    const p=document.createElement('div');p.className='paragraph';if(source?.firstElementChild)p.style.cssText=source.firstElementChild.style.cssText;p.textContent=text;if(!text)p.append(document.createElement('br'));x.append(p);return x;
+}
+function aiMergeRange(row,col,span){
+    const cells=[...row.cells].filter(x=>wxColumnIndex(x)>=col&&wxColumnIndex(x)<col+span),first=cells[0];
+    for(const cell of cells.slice(1)){
+        for(const child of [...cell.children])if(child.textContent.trim()||child.querySelector('img,table,svg,.object-host')||child.classList.contains('object-paragraph'))first.append(child);
+        cell.remove();
+    }
+    delete first.dataset.wxMergeAnchor;
+    first.colSpan=span;return first;
+}
+function wxUnmergeCell(first) {
+    const span=first.colSpan, row=first.parentElement, after=first.nextElementSibling;
+    first.removeAttribute('colspan');
+    delete first.dataset.wxMergeAnchor;
+    for(let j=1;j<span;j++)row.insertBefore(aiNewCell(first),after);
+}
+// Del e Backspace operam somente sobre uma seleção estrutural explícita (Ctrl+clique).
 document.addEventListener('keydown', e => {
     const w = wxTableSelection;
-    if (e.key !== 'Delete' || e.isComposing || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey ||
+    if ((e.key !== 'Delete' && e.key !== 'Insert' && !(e.key === 'Backspace' && w?.mode === 'cell')) || e.isComposing || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey ||
         !w?.cell?.isConnected || !activeSection.contains(w.table) || !activeSection.contains(e.target) || document.querySelector('dialog[open]'))
         return;
     e.preventDefault();
@@ -7741,60 +8032,65 @@ document.addEventListener('keydown', e => {
     const rowIndex = row.rowIndex, colIndex = wxColumnIndex(w.cell);
     const count = Math.max(...rows.map(r => [...r.cells].reduce((n,c) => n + c.colSpan,0)));
     const config = mergeConfigOf(t);
+    if (e.key === 'Insert' && (w.mode === 'table' || (!config && w.mode !== 'cell'))) return;
     if (w.mode === 'table' || (!config && ((w.mode === 'row' && rows.length === 1) || (w.mode === 'column' && count === 1)))) {
-        wxTableSelection = null;
+        wxUnlockStructural(); wxTableSelection = null;
         selectObjectParagraph(t.closest('.object-paragraph'));
         removeSelectedObject();
         placeTableOverlay(); wxSyncTable(); mergeSync();
         return;
     }
-    // Linhas da tabela dinâmica têm papéis vinculados à posição do Detail.
-    // A exclusão parcial é feita na configuração para não invalidar o vínculo.
-    if (config) {
-        alert('Altere as linhas ou colunas da tabela dinâmica pela configuração da tabela.');
-        return;
-    }
     if (rows.some(r => [...r.cells].some(c => c.rowSpan !== 1))) {
-        alert('A exclusão parcial de tabelas com células mescladas verticalmente não está disponível.');
+        alert('A alteração parcial de tabelas com células mescladas verticalmente não está disponível.');
         return;
     }
     if (w.mode === 'cell') {
-        const first = row.cells[0];
-        if (w.cell === first && first.colSpan === 1) return;
-        historyRemember();
-        if (w.cell === first) {
-            const span = first.colSpan;
-            const after = first.nextElementSibling;
-            first.colSpan = 1;
-            for (let i = 1; i < span; i++) {
-                const cell = first.cloneNode(false);
-                cell.removeAttribute('id');
-                cell.colSpan = 1;
-                const p = document.createElement('div');
-                p.className = 'paragraph';
-                p.append(document.createElement('br'));
-                cell.append(p);
-                row.insertBefore(cell, after);
-            }
+        if (config?.IsVisible?.[rowIndex] === false || w.cell.classList.contains('wx-column-invisible')) return;
+        const cell = w.cell, previous = cell.previousElementSibling, next = cell.nextElementSibling;
+        // A âncora é a célula original; cada lado admite apenas uma coluna adjacente.
+        const anchor = Math.min(cell.colSpan - 1, Math.max(0, Number(cell.dataset.wxMergeAnchor) || 0));
+        if (e.key === 'Insert' ? cell.colSpan < 2 : e.key === 'Backspace' ? anchor > 0 || !previous || previous.colSpan !== 1 : cell.colSpan - anchor > 1 || !next || next.colSpan !== 1) return;
+        historyRemember(); wxUnlockStructural();
+        let first = cell;
+        if (e.key === 'Insert') wxUnmergeCell(cell);
+        else if (e.key === 'Backspace') {
+            first = aiMergeRange(row,wxColumnIndex(previous),1+cell.colSpan);
+            first.dataset.wxMergeAnchor = String(anchor+1);
         } else {
-            const end = colIndex + w.cell.colSpan;
-            const absorbed = [...row.cells].filter(c => c !== first && wxColumnIndex(c) < end);
-            // Preserve conteúdo das células absorvidas no primeiro container.
-            for (const cell of absorbed) {
-                for (const child of [...cell.children]) {
-                    if (child.textContent.trim() || child.querySelector('img,table,svg,.object-host') || child.classList.contains('object-paragraph')) first.append(child);
-                }
-                cell.remove();
-            }
-            first.colSpan = end;
+            first = aiMergeRange(row,colIndex,cell.colSpan+1);
+            first.dataset.wxMergeAnchor = String(anchor);
         }
         wxTableSelection = { table: t, cell: first, mode: 'cell' };
-        focusParagraph(first.querySelector('.paragraph'));
-        rememberDocumentSelection(); historyCommit(); updateImageSelection(); placeTableOverlay(); wxSyncTable(); mergeSync();
+        wxSyncRowVisibility(); focusParagraph(first.querySelector('.paragraph'));
+        rememberDocumentSelection(); wxLockStructural(wxTableSelection); historyCommit(); updateImageSelection(); placeTableOverlay(); wxSyncTable(); mergeSync();
+        return;
+    }
+    if (config && (w.mode === 'column' || w.mode === 'row')) {
+        const visible = e.key === 'Insert', isColumn = w.mode === 'column';
+        const free = !isColumn && mergeRoles(config.path,config.detail,rows.length,config)[rowIndex]?.free;
+        if (free && visible) return;
+        if (!free && ((isColumn ? config.ColumnIsVisible?.[colIndex] : config.IsVisible?.[rowIndex]) !== false) === visible) return;
+        if (isColumn && !visible && !Array.from({length:count},(_,i)=>i).some(i=>i!==colIndex && config.ColumnIsVisible?.[i]!==false)) { alert('Mantenha pelo menos uma coluna visível.'); return; }
+        historyRemember(); wxUnlockStructural();
+        if (free) {
+            const map=k=>k===rowIndex?null:k>rowIndex?k-1:k;
+            config.freeRows=(config.freeRows||[]).map(map).filter(k=>k!==null);
+            config.detail=map(config.detail);
+            config.IsVisible=Object.fromEntries(rows.flatMap((_,k)=>map(k)===null?[]:[[map(k),config.IsVisible?.[k]!==false]]));
+            config.totals=Object.fromEntries(Object.entries(config.totals||{}).flatMap(([k,v])=>map(+k)===null?[]:[[map(+k),v]]));
+            config.pagination=Object.fromEntries(Object.entries(config.pagination||{}).flatMap(([k,v])=>{const [kind,num]=k.split(':');const j=map(+num);return j===null?[]:[[kind+':'+j,v]];}));
+            row.remove(); t.dataset.mergeConfig=JSON.stringify(config); wxTableSelection=null;
+            selectObjectParagraph(t.closest('.object-paragraph'));
+        } else {
+            if (isColumn) wxSetColumnVisibility(t,config,colIndex,visible);
+            else {config.IsVisible={...config.IsVisible,[rowIndex]:visible};t.dataset.mergeConfig=JSON.stringify(config);}
+            wxSyncRowVisibility(); wxLockStructural(w);
+        }
+        historyCommit(); updateImageSelection(); placeTableOverlay(); wxSyncTable(); mergeSync();
         return;
     }
     historyRemember();
-    wxTableSelection = null;
+    wxUnlockStructural(); wxTableSelection = null;
     if (w.mode === 'row') row.remove();
     else if (w.mode === 'column') {
         const widths = wxColumnWidths(t).map(n => n / wxViewScale());
@@ -7815,8 +8111,8 @@ document.addEventListener('keydown', e => {
     else selectObjectParagraph(t.closest('.object-paragraph'));
     rememberDocumentSelection(); historyCommit(); updateImageSelection(); placeTableOverlay(); wxSyncTable(); mergeSync();
 }, true);
-document.addEventListener('selectionchange', () => { if (wxTableSelection && !wxTableSelection.cell.isConnected)
-    wxTableSelection = null; wxSyncTable(); });
+document.addEventListener('selectionchange', () => { if (wxTableSelection && (!wxTableSelection.cell.isConnected || !activeSection.contains(wxTableSelection.table))) {
+    wxUnlockStructural(); wxTableSelection = null; } wxSyncTable(); });
 document.querySelector('.workspace').addEventListener('scroll', placeTableOverlay, { passive: true });
 window.addEventListener('resize', placeTableOverlay);
 function wxTableApply(fn) { const w = wxCurrentTable(); if (!w)
@@ -8208,7 +8504,7 @@ page.addEventListener('dblclick', e => {
     const p = table.closest('.object-paragraph');
     if (!p)
         return;
-    wxTableSelection = null;
+    wxUnlockStructural(); wxTableSelection = null;
     selectObjectParagraph(p);
     if (mergeConfigOf(table) && mergeData) {
         openDynamicTable();
@@ -8748,6 +9044,49 @@ wxShapeGet('wxInsertPageNumber').onchange = e => { const v = e.target.value; e.t
     const clearButton = document.getElementById('wxAssistantClear');
     const contextButton = document.getElementById('wxAssistantContext');
     const hintButton = document.getElementById('wxAssistantHint');
+    const historyButton = document.getElementById('wxAssistantHistory');
+    const historyDialog = document.createElement('dialog');
+    historyDialog.style.cssText = 'width:min(680px,90vw);max-height:80vh;border:1px solid #c9cdd6;border-radius:8px;padding:16px;color:#222;background:white;';
+    const historyTitle = document.createElement('strong'); historyTitle.textContent = 'Histórico de pedidos';
+    const historyClose = document.createElement('button'); historyClose.type='button'; historyClose.textContent='Fechar'; historyClose.style.cssText='float:right;';
+    const historyList = document.createElement('div'); historyList.style.cssText='clear:both;display:grid;gap:8px;margin-top:12px;max-height:65vh;overflow:auto;';
+    historyDialog.append(historyTitle,historyClose,historyList); document.body.appendChild(historyDialog);
+    historyClose.addEventListener('click',()=>historyDialog.close());
+    async function historyRequest(prompt, deletion) {
+        const options = deletion ? {method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify(deletion)} : prompt === undefined ? {} : {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})};
+        const response = await fetch('/api/wordex/history',{...options,cache:'no-store',signal:AbortSignal.timeout(10000)});
+        const result = await response.json();
+        if(!response.ok) throw Error(result.error || 'Falha no histórico.');
+        return result;
+    }
+    function renderHistory(prompts) {
+        historyList.replaceChildren();
+        if(!prompts.length)historyList.textContent='Nenhum pedido registrado.';
+        prompts.forEach((prompt,index)=>{
+            const row=document.createElement('div'); row.style.cssText='display:flex;align-items:stretch;gap:6px;';
+            const item=document.createElement('button'); item.type='button'; item.textContent=prompt;
+            item.style.cssText='flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;padding:10px;border:1px solid #c9cdd6;border-radius:4px;background:#f7f8fa;color:#222;cursor:pointer;font:inherit;';
+            item.addEventListener('click',()=>{if(assistantRequestBusy)return;historyDialog.close();input.value=prompt;input.focus();input.setSelectionRange(input.value.length,input.value.length);});
+            const trash=document.createElement('button'); trash.type='button'; trash.title='Excluir pedido do histórico'; trash.setAttribute('aria-label',trash.title);
+            trash.style.cssText='flex:0 0 36px;align-self:start;padding:8px;border:1px solid #c9cdd6;border-radius:4px;background:white;color:#b42318;cursor:pointer;';
+            trash.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg>';
+            trash.addEventListener('click',async()=>{
+                if(!confirm('Excluir este pedido do histórico?'))return;
+                historyList.querySelectorAll('button').forEach(button=>button.disabled=true);
+                historyClose.disabled=true;
+                try{const result=await historyRequest(undefined,{index,prompt,count:prompts.length});renderHistory(result.prompts);}
+                catch(e){alert('Não foi possível excluir o pedido: '+e.message);try{const result=await historyRequest();renderHistory(result.prompts);}catch{historyList.querySelectorAll('button').forEach(button=>button.disabled=false);}}
+                finally{historyClose.disabled=false;}
+            });
+            row.append(item,trash); historyList.appendChild(row);
+        });
+    }
+    historyButton.addEventListener('click',async()=>{
+        if(assistantRequestBusy || historyDialog.open || historyClose.disabled)return;
+        historyList.textContent='Carregando…'; historyDialog.showModal();
+        try {const result=await historyRequest();renderHistory(result.prompts);}
+        catch(e){historyList.textContent='Erro: '+e.message;}
+    });
     const runButton = document.getElementById('wxAssistantRun');
     const input = document.getElementById('wxAssistantInput');
     const messages = document.getElementById('wxAssistantMessages');
@@ -8822,22 +9161,587 @@ wxShapeGet('wxInsertPageNumber').onchange = e => { const v = e.target.value; e.t
         return raw.slice(0, 4000);
     }
 
-    function buildContext() {
-        const context = {
-            paper: document.getElementById('paper')?.value || 'A4',
-            orientation: document.getElementById('orientation')?.value || 'portrait',
-            margins: {
-                top: document.getElementById('topMargin')?.value || '',
-                right: document.getElementById('rightMargin')?.value || '',
-                bottom: document.getElementById('bottomMargin')?.value || '',
-                left: document.getElementById('leftMargin')?.value || ''
-            },
-            previewMode: document.getElementById('mergePreview')?.classList.contains('is-active') ? 'preview' : 'edit',
-            jsonLoaded: !(document.getElementById('mergeStatus')?.textContent || '').includes('Nenhum JSON'),
-            bodyText: getActiveText()
+    // Interface explícita de operações — primeira etapa da integração com IA.
+    const aiSystemMacros = ['@PageNumber', '@PageCount', '@Date', '@Time'];
+    const aiOperations = {
+        mergeCells: 'Mescla células horizontais consecutivas: section, id da tabela, row (índice da linha base zero), col (primeira coluna lógica base zero), colSpan (quantidade de colunas lógicas). Preserve o conteúdo das células absorvidas. Consulte cellLayout. Não atravesse limites de células já mescladas.',
+        unmergeCells: 'Desmescla uma célula horizontal: section, id da tabela, row, col (início lógico da célula mesclada). Mantém conteúdo na primeira célula e cria células vazias.',
+        insertRow: 'Insere linha: section, id da tabela, index (base zero, rows para final), cells opcional (texto por coluna lógica). Opcional merges: lista de objetos {col,colSpan} com intervalos não sobrepostos. Exemplo para 6 colunas: cells:["Texto","","","","",""], merges:[{col:0,colSpan:6}]. Use merges na própria inserção, não uma operação separada para a nova linha. Em dinâmica, insere uma linha sem tipo em qualquer posição, preservando as linhas estruturais. Consulte rowsInfo.',
+        deleteRow: 'Exclui linha de tabela estática ou linha sem tipo de tabela dinâmica: section, id da tabela, index base zero. Em dinâmica, somente rowsInfo com role vazio podem ser excluídas, mesmo invisíveis. Linhas tipadas devem usar setRowVisibility. Em exclusões consecutivas do mesmo tipo e da mesma tabela, informe índices distintos relativos ao início do bloco; o executor ordena em ordem decrescente. Não exclua todas as linhas ou colunas.',
+        setColumnVisibility: 'Altera visibilidade de coluna dinâmica: section, id da tabela, index lógico base zero, IsVisible boolean. Consulte columnVisibility. Mantém células, campos e mesclagens do template.',
+        setRowVisibility: 'Altera a visibilidade de qualquer linha de tabela dinâmica (inclusive Detail): section, id da tabela, index numérico base zero (copie rowsInfo[].index), IsVisible boolean true/false (não texto). A linha continua no template e os totais permanecem intactos.',
+        insertColumn: 'Insere coluna lógica: section, id da tabela, index base zero (cols para final), cells opcional (texto por linha) em estática; em dinâmica: field opcional (campo válido de Detail, inclusive já utilizado em outra coluna); omita field ou use string vazia para coluna sem vínculo com JSON, com Detail vazio. title opcional é texto literal do cabeçalho, não nome de campo. Exemplo de coluna em branco: {"op":"insertColumn","section":"body","id":"e4","index":3,"title":"Observação"} (ID e índice ilustrativos).',
+        deleteColumn: 'Em dinâmica, oculta a coluna sem excluir células ou campos; em estática, exclui fisicamente. Coluna lógica: section, id da tabela, index base zero. Preserva as demais células. Em exclusões consecutivas do mesmo tipo e da mesma tabela, informe índices distintos relativos ao início do bloco; o executor ordena em ordem decrescente. Não exclua todas as linhas ou colunas.', 
+        update: 'Altera elemento existente pelo id de sections (inclusive parágrafo dentro de célula). section, id; campos opcionais: text (substitui conteúdo textual inteiro, incluindo macros literais {{Nome}}), align, bold, fontSize, color; para imagem/gráfico: widthCm; para gráfico: chartType, title. Preserve os campos não informados. Ao redimensionar o logotipo do cabeçalho convencional, a largura da primeira coluna é ajustada automaticamente e a diferença vai para a coluna do título. Para alterar título dentro de tabela use id do parágrafo, não da tabela.',
+        delete: 'Exclui elemento existente pelo id de sections. section, id. Excluir tabela exclui todas as suas células. Não exclua elementos que o usuário não solicitou.',
+        paragraph: 'Acrescenta parágrafo. section: header/body/footer; text: string; optional: align (left/center/right/justify), bold (boolean), fontSize (pt), color (#RRGGBB).',
+        appendText: 'Acrescenta texto ao final de um parágrafo de texto. section: header/body/footer; text: string; optional: paragraph (índice de texto, base zero).',
+        macro: 'Insere macro ao final de um parágrafo da seção. section: header/body/footer; name: macro disponível; optional: paragraph (índice de texto, base zero).',
+        table: 'Acrescenta tabela estática. section: header/body/footer; cells: matriz retangular de strings, até 100 linhas e 30 colunas. Opcional: widths (percentuais por coluna, soma 100), styles (matriz de objetos com align, bold, fontSize, verticalAlign), images (lista de objetos row, col, name, widthCm). Strings aceitam macros {{Nome}} e quebras de linha.',
+        image: 'Insere imagem de um campo de imagem do JSON raiz. section: header/body/footer; name: nome de campo listado em imageFields; optional: align (left/center/right), widthCm (largura em cm, proporção preservada). Sem JSON não há imagens disponíveis para esta operação.',
+        chart: 'Acrescenta gráfico editável na seção indicada. section: header/body/footer (padrão body); chartType: bar/hbar/line/pie/doughnut/stacked/hstacked; title: texto; align: left/center/right (opcional); widthCm: largura opcional. Para dados do JSON raiz: source (nome em chartSources), category (campo de categoria ou vazio), series (lista de objetos field e color opcional). Para gráfico estático: categories (lista de textos), series (lista de objetos label, values numéricos e color opcional). Pizza e rosca exigem uma série não negativa.',
+        dynamicTable: 'Acrescenta tabela dinâmica (somente body, JSON carregado). section: body; path: array com caminho da coleção de detalhe; fields: lista ordenada de campos do detalhe (pode repetir um campo em colunas diferentes); groups: array em ordem externa para interna, um por ancestral da coleção, cada item com fields (lista), subtotal (nome opcional), pageBreak (booleano opcional, padrão false; true somente quando solicitado) e repeatHeader (booleano opcional, padrão true); total: nome opcional de totals da raiz. Usa o mesmo gerador de tabelas do editor.'
+    };
+    // Identidades de sessão, estáveis durante alterações e sem gravar atributos no template.
+    const aiIds = new WeakMap(); let aiNextId = 1;
+    function aiId(p) { if (!aiIds.has(p)) aiIds.set(p, 'e'+aiNextId++); return aiIds.get(p); }
+    function aiElements(section) { return [...section.querySelectorAll('.paragraph')]; }
+    function aiDescribeElement(p) {
+        const object = p.classList.contains('object-paragraph');
+        const table = object && p.querySelector(':scope > table, :scope > .object-host > table');
+        const img = object && !table && p.querySelector('img');
+        const kind = table ? (table.dataset.mergeConfig ? 'dynamicTable' : 'table') : img ? (img.dataset.chart ? 'chart' : 'image') : object ? 'object' : 'text';
+        const parent = p.parentElement.closest('.paragraph');
+        const cell = p.closest('td');
+        const result = {id:aiId(p),kind,parentId:parent ? aiId(parent):null, text:object ? '' : p.textContent,style:p.style.cssText};
+        if(cell) {result.row=cell.parentElement.rowIndex;result.col=wxColumnIndex(cell);result.colSpan=cell.colSpan;}
+        if(table) {result.cellLayout=[...table.rows].map(r=>[...r.cells].map(c=>({col:wxColumnIndex(c),colSpan:c.colSpan,rowSpan:c.rowSpan})));result.rows=table.rows.length;result.cols=Math.max(...[...table.rows].map(r=>[...r.cells].reduce((n,c)=>n+c.colSpan,0)));const cfg=mergeConfigOf(table);if(cfg){result.rowRoles=mergeRoles(cfg.path,cfg.detail,result.rows,cfg).map(r=>r.label);result.rowVisibility=Array.from({length:result.rows},(_,i)=>cfg.IsVisible?.[i]!==false);result.columnVisibility=Array.from({length:result.cols},(_,i)=>cfg.ColumnIsVisible?.[i]!==false);result.path=cfg.path;result.fields=cfg.selectedFields?.[JSON.stringify(cfg.path)]??mergeColumnFields(cfg.path);result.availableFields=mergeColumnFields(cfg.path);result.rowFields=mergeRoles(cfg.path,cfg.detail,result.rows,cfg).map(role=>mergeFields(mergeScopeRecords(cfg,role,result.rows)));result.rowsInfo=mergeRoles(cfg.path,cfg.detail,result.rows,cfg).map((role,index)=>({index,role:role.label,path:role.path,IsVisible:result.rowVisibility[index],fields:result.rowFields[index]}));}}
+        if(img) {result.widthCm=Math.round(img.getBoundingClientRect().width*2.54/96*100)/100;result.alt=img.alt;}
+        if(kind==='chart') {const c=chartRead(img);if(c) result.chart={title:c.title,chartType:c.chartType,source:c.source,category:c.category,series:c.series.map(a=>({field:a.field,label:a.label,color:a.color}))};}
+        return result;
+    }
+    function aiTarget(c, plannedVisibility) {
+        const p=aiElements(aiSection(c.section)).find(p=>aiIds.get(p)===c.id);
+        if(!p) throw Error('Elemento inexistente ou desatualizado: '+c.id);
+        const row=p.closest('tr');
+        if(row && (plannedVisibility?.has(row) ? !plannedVisibility.get(row) : row.classList.contains('wx-row-invisible'))) throw Error('Linha invisível: reexiba a linha antes de editá-la.');
+        return p;
+    }
+    // v198: shared example and deterministic choices, not inferred report content.
+    function aiHeaderExample() {
+        const hasLogo = mergeData !== null && (Array.isArray(mergeData) ? mergeData : [mergeData]).some(r => mergeKind(mergeOwn(r,'Logotipo')) === 'image');
+        const available = aiSection('header').clientWidth || (210-50.8)*96/25.4;
+        const measure = document.createElement('canvas').getContext('2d');
+        measure.font = '10pt Calibri, Arial, sans-serif';
+        const rightPx = Math.max(measure.measureText('Emissão: 30/12/2026').width, measure.measureText('Página: 9999 de 9999').width) + 12;
+        const rightPct = Math.min(45, Math.ceil(rightPx / available * 1000)/10);
+        const logoWidthCm = 2.5;
+        const leftPx = hasLogo ? logoWidthCm * 96 / 2.54 + 10 : 10; // imagem + padding e bordas
+        const leftPct = Math.ceil(leftPx / available * 1000) / 10;
+        const header = {op:'table',section:'header',cells:[['','Relatório de Exemplo','Emissão: {{@Date}}\nPágina: {{@PageNumber}} de {{@PageCount}}']],widths:[leftPct,100-leftPct-rightPct,rightPct],styles:[[{align:'left',verticalAlign:'middle'},{align:'center',bold:true,fontSize:16,verticalAlign:'middle'},{align:'right',fontSize:10,verticalAlign:'middle'}]],images:hasLogo?[{row:0,col:0,name:'Logotipo',widthCm:logoWidthCm}]:[]};
+        return header;
+    }
+    function aiReportChoices(sources) {
+        const root = sources.find(x => !x.path.length);
+        return {
+            headerExample: aiHeaderExample(),
+            dynamicTables: sources.filter(x => x.path.length).map(x => ({
+                path:x.path, fields:mergeColumnFields(x.path),
+                groups:x.path.slice(0,-1).map((_,i) => {
+                    const path=x.path.slice(0,i+1), level=sources.find(y=>JSON.stringify(y.path)===JSON.stringify(path));
+                    return {path, fields:mergeColumnFields(path), subtotalChoices:(level?.totals||[]).filter(t=>t.kind==='subtotals').map(t=>t.name)};
+                }),
+                totalChoices:(root?.totals||[]).filter(t=>t.kind==='totals').map(t=>t.name)
+            })),
+            chartSources:(root?.chartSources||[]).map(x=>({name:x.name,categoryChoices:x.groups,metricChoices:x.metrics}))
         };
-        return `CONTEXTO DO WORDEX
-${JSON.stringify(context, null, 2)}`;
+    }
+    function aiNormalizeTable(c) {
+        if(c?.op!=='table') return c;
+        const out={...c};
+        if(Array.isArray(c.styles)) out.styles=c.styles.map(r=>Array.isArray(r)?r.map(v=>{
+            if(!Array.isArray(v)) return v;
+            if(v.length===3 && ['left','center','right','justify'].includes(v[0]) && ['bold','normal'].includes(v[1]) && Number.isFinite(v[2]))
+                return {align:v[0],bold:v[1]==='bold',fontSize:v[2]};
+            throw Error('Estilo em vetor inválido; use objeto com align, bold, fontSize e verticalAlign opcionais.');
+        }):r);
+        // Only a cell consisting entirely of one existing root image macro can be converted.
+        // Mixed text or conflicting image assignments are not guessed or discarded.
+        if(Array.isArray(c.cells) && (c.images===undefined || Array.isArray(c.images))) {
+            const roots=mergeData===null?[]:Array.isArray(mergeData)?mergeData:[mergeData];
+            const images=(c.images||[]).slice();
+            let changed=false;
+            out.cells=c.cells.map((r,row)=>Array.isArray(r)?r.map((v,col)=>{
+                if(typeof v!=='string') return v;
+                const m=v.match(/^\s*\{\{\s*([^{}]+?)\s*\}\}\s*$/);
+                if(!m || !roots.some(rec=>mergeKind(mergeOwn(rec,m[1]))==='image')) return v;
+                if(images.some(im=>im?.row===row&&im?.col===col)) return v;
+                images.push({row,col,name:m[1],widthCm:2.5}); changed=true; return '';
+            }):r);
+            if(changed) out.images=images;
+        }
+        return out;
+    }
+    function aiContext() {
+        const roots = mergeData === null ? [] : Array.isArray(mergeData) ? mergeData : [mergeData];
+        const describe = (records, path) => ({ path, count: records.length,
+            fields: mergeFields(records),
+            imageFields: [...new Set(records.flatMap(r => Object.keys(r || {}).filter(k => mergeKind(mergeOwn(r,k)) === 'image')))],
+            chartSources: path.length ? [] : chartSources(records).map(name => ({name, ...chartFields(chartItems(records,name))})),
+            totals: ['totals', 'subtotals'].flatMap(kind => mergeFields(records, kind).map(name => ({name, kind, fields: mergeFields(records.flatMap(r => mergeItems(mergeOwn(r, name))))}))) });
+        mergeSync();
+        const sources=mergeData === null ? [] : [describe(roots, []), ...mergePaths(roots).map(x => describe(x.items, x.path))];
+        return { jsonLoaded: mergeData !== null, jsonFilename: mergeFilename || null,
+            systemMacros: [...aiSystemMacros], availableMacros: [...mg('Field').options].map(o => o.value).filter(Boolean),
+            activeSection: activeSection.id, sources, reportChoices: aiReportChoices(sources),
+            paper: paper.value, orientation: orientation.value, margins: Object.fromEntries(sides.map((s,i) => [s, marginInputs[i].valueAsNumber])),
+            sections: Object.fromEntries(sections.map(s => [s.id, aiElements(s).map(aiDescribeElement)])),
+            operations: aiOperations };
+    }
+    function aiSection(name) {
+        if (!['header','body','footer'].includes(name)) throw Error('Seção inválida.');
+        return document.getElementById(name);
+    }
+    function aiAppendParagraph(section, command = {}) {
+        if(command.anchor !== undefined) {
+            const anchor=aiTarget({section:section.id,id:command.anchor});
+            activateSection(section); historyRemember();
+            const p=document.createElement('div');p.className='paragraph';p.append(document.createElement('br'));
+            if(command.position==='before') anchor.before(p); else anchor.after(p);
+            focusParagraph(p);rememberDocumentSelection();return p;
+        }
+        activateSection(section);
+        const ps = containerParagraphs(section), last = ps.at(-1);
+        if (!last) throw Error('Seção sem parágrafo editável.');
+        historyRemember();
+        let p = last;
+        if (last.classList.contains('object-paragraph') || last.textContent.trim() || last.querySelector('img,table,svg,canvas')) {
+            p = document.createElement('div'); p.className = 'paragraph'; p.append(document.createElement('br')); last.after(p);
+        }
+        focusParagraph(p); rememberDocumentSelection(); return p;
+    }
+    function aiDynamicConfig(c) {
+        if (mergeData === null || c.section !== 'body') throw Error('Tabela dinâmica requer dados carregados e a seção do corpo do documento.');
+        const path = c.path;
+        const roots = Array.isArray(mergeData) ? mergeData : [mergeData];
+        if (!Array.isArray(path) || !path.length || path.some(k => typeof k !== 'string') || !mergePaths(roots).some(x => JSON.stringify(x.path) === JSON.stringify(path))) throw Error('Coleção de detalhe inexistente.');
+        const n = path.length - 1, count = 2*n + 3 + (n ? 1 : 0), detail = n + 1 + (n ? 1 : 0);
+        if (count > 100) throw Error('Excesso de grupos.');
+        const selectedFields = Object.create(null), totals = {}, pagination = {};
+        function checkFields(fields, p, required) {
+            const available = mergeColumnFields(p);
+            if (!Array.isArray(fields) || (required && !fields.length) || fields.length > 1000 || (p !== path && new Set(fields).size !== fields.length) || fields.some(k => !available.includes(k))) throw Error('Campos inválidos em ' + p.join(' › '));
+            selectedFields[JSON.stringify(p)] = fields;
+        }
+        checkFields(c.fields, path, true);
+        const groups = c.groups ?? [];
+        if (!Array.isArray(groups) || groups.length !== n) throw Error('Informe um grupo para cada ancestral do detalhe.');
+        groups.forEach((g,i) => {
+            if (!g || typeof g !== 'object') throw Error('Grupo inválido.');
+            const p = path.slice(0,i+1), header = detail-n+i, footer = detail+n-i;
+            checkFields(g.fields,p,mergeColumnFields(p).length > 0);
+            if (g.subtotal !== undefined) {
+                if (!mergeFields(mergeRecordsAt(p),'subtotals').includes(g.subtotal)) throw Error('Subtotal inexistente em ' + p.join(' › '));
+                totals[footer] = g.subtotal;
+            }
+            for (const k of ['pageBreak','repeatHeader']) if (g[k] !== undefined && typeof g[k] !== 'boolean') throw Error('Opção de paginação inválida.');
+            pagination['break:'+footer] = g.pageBreak ?? false;
+            pagination['repeat:'+header] = g.repeatHeader ?? true;
+        });
+        if (c.total !== undefined) {
+            if (!mergeFields(roots,'totals').includes(c.total)) throw Error('Total geral inexistente.');
+            totals[count-1] = c.total;
+        }
+        return {count, cols:c.fields.length, config:{path,detail,totals,pagination,selectedFields,IsVisible:Object.fromEntries(Array.from({length:count},(_,i)=>[i,true])),autoTemplate:true}};
+    }
+    function aiChartConfig(c) {
+        const types = ['bar','hbar','line','pie','doughnut','stacked','hstacked'];
+        if (!types.includes(c.chartType) || typeof c.title !== 'string' || c.title.length > 500) throw Error('Tipo ou título de gráfico inválido.');
+        if (c.align !== undefined && !['left','center','right'].includes(c.align)) throw Error('Alinhamento inválido.');
+        if (c.widthCm !== undefined && (!Number.isFinite(c.widthCm) || c.widthCm < 1 || c.widthCm > 100)) throw Error('Largura de gráfico inválida.');
+        if (!Array.isArray(c.series) || !c.series.length || c.series.length > 20 || c.series.some(a => !a || typeof a !== 'object' || (a.color !== undefined && !/^#[0-9a-f]{6}$/i.test(a.color)))) throw Error('Séries inválidas.');
+        const roots = mergeData === null ? [] : Array.isArray(mergeData) ? mergeData : [mergeData];
+        const cfg = {title:c.title, chartType:c.chartType, source:c.source || '', category:c.category || '', categories:[], series:[]};
+        const items = cfg.source ? chartItems(roots,cfg.source) : [];
+        if (cfg.source) {
+            if (!chartSources(roots).includes(cfg.source)) throw Error('Fonte de gráfico inexistente na raiz.');
+            const f = chartFields(items);
+            if (cfg.category && !f.groups.includes(cfg.category)) throw Error('Categoria inválida.');
+            if (c.series.some(a => !f.metrics.includes(a.field))) throw Error('Campo numérico inválido.');
+            cfg.series = c.series.map((a,i) => ({field:a.field,label:chartLabel(items,a.field),color:a.color || chartPalette[i%chartPalette.length],values:[],enabled:true}));
+        } else {
+            if (!Array.isArray(c.categories) || !c.categories.length || c.categories.length > 1000 || c.categories.some(v => typeof v !== 'string')) throw Error('Categorias inválidas.');
+            if (c.series.some(a => typeof a.label !== 'string' || !Array.isArray(a.values) || a.values.length !== c.categories.length || a.values.some(v => !Number.isFinite(v)))) throw Error('Valores estáticos inválidos.');
+            cfg.categories = c.categories.slice();
+            cfg.series = c.series.map((a,i) => ({label:a.label,color:a.color || chartPalette[i%chartPalette.length],values:a.values.map(String),enabled:true}));
+        }
+        if (chartSingle(cfg) && (cfg.series.length !== 1 || chartMaterialize(cfg,items).series.some(a => a.values.some(v => v != null && v < 0)))) throw Error('Pizza e rosca exigem uma série sem valores negativos.');
+        return {cfg,items};
+    }
+    const aiTableOps=['insertRow','deleteRow','insertColumn','deleteColumn'];
+    function aiTablePlan(c){
+        const p=aiTarget(c),t=p.querySelector(':scope > table, :scope > .object-host > table');
+        if(!t)throw Error('ID deve identificar uma tabela.');
+        const rows=[...t.rows],cols=Math.max(...rows.map(r=>[...r.cells].reduce((n,x)=>n+x.colSpan,0))),cfg=mergeConfigOf(t),row=c.op.endsWith('Row'),add=c.op.startsWith('insert'),i=c.index,limit=row?rows.length:cols;
+        if(!Number.isInteger(i)||i<0||i>limit||(!add&&i===limit))throw Error('Índice inválido.');
+        if(!add&&limit===1)throw Error('Não exclua a última linha ou coluna.');
+        if(cfg&&!row&&!add&& !Array.from({length:cols},(_,k)=>k).some(k=>k!==i&&cfg.ColumnIsVisible?.[k]!==false))throw Error('Mantenha pelo menos uma coluna visível.');
+        if(add&&limit>=(row?100:cfg?1000:30))throw Error('Limite atingido.');
+        if(rows.some(r=>[...r.cells].some(x=>x.rowSpan!==1)||[...r.cells].reduce((n,x)=>n+x.colSpan,0)!==cols))throw Error('Mesclagem vertical ou estrutura irregular não suportada.');
+        if(Object.keys(c).some(k=>!['op','section','id','index',...(add?(cfg&&!row?['field','title']:(row?['cells','merges']:['cells'])):[])].includes(k)))throw Error('Parâmetro desconhecido.');
+        if(c.cells!==undefined&&(!Array.isArray(c.cells)||c.cells.length!==(row?cols:rows.length)||c.cells.some(x=>typeof x!=='string'||x.length>20000)))throw Error('Conteúdo inválido.');
+        if(c.merges!==undefined){
+            if(!row||!add||!Array.isArray(c.merges))throw Error('Mesclagens inválidas.');
+            const used=new Set();
+            for(const m of c.merges){if(!m||Object.keys(m).some(k=>!['col','colSpan'].includes(k))||!Number.isInteger(m.col)||!Number.isInteger(m.colSpan)||m.col<0||m.colSpan<2||m.col+m.colSpan>cols)throw Error('Intervalo de mesclagem inválido.');for(let j=m.col;j<m.col+m.colSpan;j++){if(used.has(j))throw Error('Mesclagens sobrepostas.');used.add(j);}}
+        }
+        let fields;
+        if(cfg){const n=cfg.path.length-1,roles=mergeRoles(cfg.path,cfg.detail,rows.length,cfg);
+            if(row){if(!add&&!roles[i]?.free)throw Error('Não exclua linhas tipadas de tabelas dinâmicas; use setRowVisibility. Linhas sem tipo podem ser excluídas.');}
+            else{fields=[...(cfg.selectedFields?.[JSON.stringify(cfg.path)]??mergeColumnFields(cfg.path))];if(fields.length!==cols)throw Error('Campos e colunas incompatíveis.');if(add&&c.field!==undefined&&c.field!==''&&!mergeColumnFields(cfg.path).includes(c.field))throw Error('Campo de detalhe indisponível.');if(add&&c.title!==undefined&&(typeof c.title!=='string'||c.title.length>20000))throw Error('Título inválido.');}
+        }
+        return {t,rows,cols,cfg,row,add,i,fields};
+    }
+    function aiTableModify(c){
+        const {t,rows,cols,cfg,row,add,i,fields}=aiTablePlan(c);historyRemember();wxUnlockStructural();wxTableSelection=null;
+        if(row){if(add){const r=document.createElement('tr'),ref=rows[Math.min(i,rows.length-1)];for(let j=0;j<cols;j++)r.append(aiNewCell([...ref.cells].find(x=>wxColumnIndex(x)===j),c.cells?.[j]));for(const m of c.merges||[])aiMergeRange(r,m.col,m.colSpan);ref.parentElement.insertBefore(r,i===rows.length?null:ref);}else rows[i].remove();
+            if(cfg){const map=k=>add?(k>=i?k+1:k):(k===i?null:k>i?k-1:k);cfg.freeRows=[...(cfg.freeRows||[]).map(map),...(add?[i]:[])].filter(k=>k!==null).sort((a,b)=>a-b);cfg.detail=map(cfg.detail);cfg.IsVisible=Object.fromEntries(rows.flatMap((_,k)=>map(k)===null?[]:[[map(k),cfg.IsVisible?.[k]!==false]]));if(add)cfg.IsVisible[i]=true;cfg.totals=Object.fromEntries(Object.entries(cfg.totals||{}).flatMap(([k,v])=>map(+k)===null?[]:[[map(+k),v]]));cfg.pagination=Object.fromEntries(Object.entries(cfg.pagination||{}).flatMap(([k,v])=>{const [kind,num]=k.split(':');const j=map(+num);return j===null?[]:[[kind+':'+j,v]];}));}
+        }else{
+            const widths=wxColumnWidths(t),group=t.querySelector(':scope > colgroup');
+            if(cfg){
+                if(!add){wxSetColumnVisibility(t,cfg,i,false);historyCommit();updateImageSelection();placeTableOverlay();wxSyncTable();mergeSync();return;}
+                cfg.ColumnIsVisible=Object.fromEntries(Array.from({length:cols},(_,k)=>[k>=i?k+1:k,cfg.ColumnIsVisible?.[k]!==false]));
+                cfg.ColumnIsVisible[i]=true;
+                fields.splice(i,0,c.field??'');cfg.selectedFields={...cfg.selectedFields,[JSON.stringify(cfg.path)]:fields};
+            }
+            const roles=cfg?mergeRoles(cfg.path,cfg.detail,rows.length,cfg):null;
+            rows.forEach((r,k)=>{const cells=[...r.cells],hit=cells.find(x=>wxColumnIndex(x)<=i&&i<wxColumnIndex(x)+x.colSpan);
+                if(add){const full=cells.length===1&&((cols>1&&!cfg)||(cfg&&(roles[k].free||roles[k].label.startsWith('GroupHeader')||(k!==mergeColumnHeaderIndex(roles)&&cfg.path.length>1&&roles[k].label==='TableHeader'))));
+                    if(full||(hit&&wxColumnIndex(hit)<i)){(hit||cells[0]).colSpan++;return;}
+                    let v=c.cells?.[k]||'';
+                    if(cfg){const role=roles[k];if(role.label==='Detail')v=c.field?'{{'+c.field+'}}':'';else if(k===mergeColumnHeaderIndex(roles))v=c.title??c.field??'';else if(c.field&&role.footer&&cfg.totals?.[k]){const names=mergeFields(mergeRecordsAt(role.path).flatMap(r=>mergeItems(mergeOwn(r,cfg.totals[k]))));const match=names.find(x=>x===c.field+'Sum')||names.find(x=>x===c.field||['Count','Min','Max','Avg'].some(a=>x===c.field+a));if(match)v='{{'+match+'}}';}}
+                    r.insertBefore(aiNewCell(hit||cells.at(-1),v),hit||null);
+                }else if(hit){if(hit.colSpan>1)hit.colSpan--;else hit.remove();}
+            });
+            if(group)group.remove();if(add)widths.splice(i,0,widths[Math.min(i,widths.length-1)]||1);else widths.splice(i,1);const sum=widths.reduce((a,b)=>a+b,0);if(sum>0){const g=document.createElement('colgroup');widths.forEach(w=>{const x=document.createElement('col');x.style.width=100*w/sum+'%';g.append(x);});t.prepend(g);}
+        }
+        if(cfg)t.dataset.mergeConfig=JSON.stringify(cfg);activateSection(aiSection(c.section));focusParagraph(t.rows[0].cells[0].querySelector('.paragraph'));rememberDocumentSelection();historyCommit();updateImageSelection();placeTableOverlay();wxSyncTable();mergeSync();
+    }
+    function aiCellMerge(c,apply=false,plannedVisibility){
+        const p=aiTarget(c),t=p.querySelector(':scope > table, :scope > .object-host > table');
+        if(!t)throw Error('ID deve identificar uma tabela.');
+        const merge=c.op==='mergeCells';
+        if(Object.keys(c).some(k=>!['op','section','id','row','col',...(merge?['colSpan']:[])].includes(k)))throw Error('Parâmetro desconhecido.');
+        if(!Number.isInteger(c.row)||c.row<0||c.row>=t.rows.length||!Number.isInteger(c.col)||c.col<0)throw Error('Índice inválido.');
+        const r=t.rows[c.row],cfg=mergeConfigOf(t);
+        if(cfg&&(plannedVisibility?.has(r)?!plannedVisibility.get(r):cfg.IsVisible?.[c.row]===false))throw Error('Linha invisível: reexiba antes de editar.');
+        if([...t.rows].some(r=>[...r.cells].some(x=>x.rowSpan!==1)))throw Error('Mesclagem vertical não suportada.');
+        const first=[...r.cells].find(x=>wxColumnIndex(x)===c.col);
+        if(!first)throw Error('Coluna deve coincidir com o início de uma célula.');
+        if(merge){const end=c.col+c.colSpan,cols=[...r.cells].reduce((n,x)=>n+x.colSpan,0);if(!Number.isInteger(c.colSpan)||c.colSpan<2||end>cols||!(end===cols||[...r.cells].some(x=>wxColumnIndex(x)===end)))throw Error('Intervalo inválido: respeite os limites das células.');}
+        else if(first.colSpan<2)throw Error('Célula não mesclada.');
+        if(!apply)return;
+        historyRemember();wxUnlockStructural();wxTableSelection=null;
+        if(merge)aiMergeRange(r,c.col,c.colSpan);
+        else wxUnmergeCell(first);
+        activateSection(aiSection(c.section));focusParagraph(first.querySelector('.paragraph'));rememberDocumentSelection();historyCommit();updateImageSelection();placeTableOverlay();wxSyncTable();mergeSync();
+    }
+    function aiColumnVisibility(c,apply=false){
+        const p=aiTarget(c),t=p.querySelector(':scope > table, :scope > .object-host > table'),cfg=t&&mergeConfigOf(t);
+        if(!cfg)throw Error('Visibilidade de coluna requer tabela dinâmica.');
+        const count=wxColumnCount(t);
+        if(!Number.isInteger(c.index)||c.index<0||c.index>=count||typeof c.IsVisible!=='boolean'||Object.keys(c).some(k=>!['op','section','id','index','IsVisible'].includes(k)))throw Error('Parâmetros de visibilidade de coluna inválidos.');
+        if(!c.IsVisible&&!Array.from({length:count},(_,i)=>i).some(i=>i!==c.index&&cfg.ColumnIsVisible?.[i]!==false))throw Error('Mantenha pelo menos uma coluna visível.');
+        if(apply){historyRemember();wxUnlockStructural();wxTableSelection=null;wxSetColumnVisibility(t,cfg,c.index,c.IsVisible);historyCommit();placeTableOverlay();wxSyncTable();mergeSync();}
+    }
+    function aiRowVisibility(c, apply=false) {
+        const p=aiTarget(c), t=p.querySelector(':scope > table, :scope > .object-host > table'), cfg=t && mergeConfigOf(t);
+        if(!cfg) throw Error('Visibilidade de linha requer tabela dinâmica.');
+        if(!Number.isInteger(c.index)||c.index<0||c.index>=t.rows.length) throw Error('Índice de linha inválido: '+JSON.stringify(c.index)+' (esperado 0 a '+(t.rows.length-1)+').');
+        if(typeof c.IsVisible!=='boolean') throw Error('IsVisible inválido: '+JSON.stringify(c.IsVisible)+' (esperado true ou false).');
+        if(Object.keys(c).some(k=>!['op','section','id','index','IsVisible'].includes(k))) throw Error('Parâmetro desconhecido.');
+        if(apply){historyRemember();cfg.IsVisible=Object.fromEntries([...t.rows].map((_,i)=>[i,i===c.index?c.IsVisible:cfg.IsVisible?.[i]!==false]));t.dataset.mergeConfig=JSON.stringify(cfg);wxSyncRowVisibility();historyCommit();}
+        return t.rows[c.index];
+    }
+    function aiValidate(c, plannedVisibility) {
+        if (!c || typeof c !== 'object' || !Object.hasOwn(aiOperations,c.op)) throw Error('Operação desconhecida.');
+        aiSection(c.section);
+        if(c.anchor !== undefined) {
+            if(!['paragraph','table','dynamicTable','image','chart'].includes(c.op) || typeof c.anchor!=='string' || !['before','after'].includes(c.position)) throw Error('Posição de inserção inválida.');
+            const anchor=aiTarget({section:c.section,id:c.anchor});
+            if(c.op==='dynamicTable' && anchor.closest('td,.textbox')) throw Error('Tabela dinâmica deve ficar no corpo principal.');
+        }
+        if(c.op==='setColumnVisibility'){aiColumnVisibility(c);return;}
+        if(c.op==='setRowVisibility'){const row=aiRowVisibility(c);plannedVisibility?.set(row,c.IsVisible);return;}
+        if(['mergeCells','unmergeCells'].includes(c.op)){aiCellMerge(c,false,plannedVisibility);return;}
+        if(aiTableOps.includes(c.op)){aiTablePlan(c);return;}
+        if(c.op==='update' || c.op==='delete') {
+            if(typeof c.id!=='string') throw Error('ID obrigatório.');
+            const p=aiTarget(c, plannedVisibility), d=aiDescribeElement(p);
+            if(c.op==='delete') return;
+            const allowed=['op','section','id','text','align','bold','fontSize','color','widthCm','chartType','title'];
+            if(Object.keys(c).some(k=>!allowed.includes(k))) throw Error('Propriedade de alteração desconhecida.');
+            if(c.text!==undefined && (d.kind!=='text' || typeof c.text!=='string' || c.text.length>20000)) throw Error('Texto inválido para este elemento.');
+            if(c.align!==undefined && !['left','center','right','justify'].includes(c.align)) throw Error('Alinhamento inválido.');
+            if(c.bold!==undefined && (d.kind!=='text'||typeof c.bold!=='boolean')) throw Error('Negrito inválido.');
+            if(c.fontSize!==undefined && (d.kind!=='text'||!Number.isFinite(c.fontSize)||c.fontSize<6||c.fontSize>144)) throw Error('Fonte inválida.');
+            if(c.color!==undefined && (d.kind!=='text'||!/^#[0-9a-f]{6}$/i.test(c.color))) throw Error('Cor inválida.');
+            if(c.widthCm!==undefined && (!['image','chart'].includes(d.kind)||!Number.isFinite(c.widthCm)||c.widthCm<0.1||c.widthCm>100)) throw Error('Largura inválida.');
+            if(c.chartType!==undefined && (d.kind!=='chart'||!['bar','hbar','line','pie','doughnut','stacked','hstacked'].includes(c.chartType))) throw Error('Tipo de gráfico inválido.');
+            if(c.title!==undefined && (d.kind!=='chart'||typeof c.title!=='string'||c.title.length>500)) throw Error('Título inválido.');
+        } else if (c.op === 'paragraph') {
+            if (typeof c.text !== 'string' || c.text.length > 20000) throw Error('Texto inválido.');
+            if (c.align !== undefined && !['left','center','right','justify'].includes(c.align)) throw Error('Alinhamento inválido.');
+            if (c.bold !== undefined && typeof c.bold !== 'boolean') throw Error('Negrito inválido.');
+            if (c.fontSize !== undefined && (!Number.isFinite(c.fontSize) || c.fontSize < 6 || c.fontSize > 144)) throw Error('Tamanho inválido.');
+            if (c.color !== undefined && (typeof c.color !== 'string' || !/^#[0-9a-f]{6}$/i.test(c.color))) throw Error('Cor inválida.');
+        } else if (c.op === 'appendText') {
+            if (typeof c.text !== 'string' || c.text.length > 20000 || (c.paragraph !== undefined && (!Number.isInteger(c.paragraph) || c.paragraph < 0))) throw Error('Texto ou parágrafo inválido.');
+        } else if (c.op === 'macro') {
+            if (typeof c.name !== 'string' || !c.name || (c.paragraph !== undefined && (!Number.isInteger(c.paragraph) || c.paragraph < 0))) throw Error('Macro ou parágrafo inválido.');
+            const root = mergeData === null ? [] : Array.isArray(mergeData) ? mergeData : [mergeData];
+            if (![...aiSystemMacros, ...mergeFields(root)].includes(c.name)) throw Error('Macro indisponível no contexto raiz: ' + c.name);
+        } else if (c.op === 'image') {
+            aiImageValue(c);
+            if (c.align !== undefined && !['left','center','right'].includes(c.align)) throw Error('Alinhamento de imagem inválido.');
+            if (c.widthCm !== undefined && (!Number.isFinite(c.widthCm) || c.widthCm < 0.1 || c.widthCm > 100)) throw Error('Largura de imagem inválida.');
+        } else if (c.op === 'chart') {
+            aiChartConfig(c);
+        } else if (c.op === 'dynamicTable') {
+            aiDynamicConfig(c);
+        } else if (c.op === 'table') {
+            const a = c.cells;
+            if (!Array.isArray(a) || !a.length || a.length > 100 || !Array.isArray(a[0]) || !a[0].length || a[0].length > 30 || !a.every(r => Array.isArray(r) && r.length === a[0].length && r.every(v => typeof v === 'string' && v.length <= 20000))) throw Error('Matriz de tabela inválida.');
+            if (c.widths !== undefined && (!Array.isArray(c.widths) || c.widths.length !== a[0].length || c.widths.some(w => !Number.isFinite(w) || w <= 0) || Math.abs(c.widths.reduce((x,y)=>x+y,0)-100)>0.001)) throw Error('Larguras inválidas.');
+            if (c.styles !== undefined && (!Array.isArray(c.styles) || c.styles.length !== a.length || !c.styles.every(r => Array.isArray(r) && r.length === a[0].length && r.every(v => v && typeof v === 'object' && (v.align === undefined || ['left','center','right','justify'].includes(v.align)) && (v.bold === undefined || typeof v.bold === 'boolean') && (v.fontSize === undefined || Number.isFinite(v.fontSize) && v.fontSize >= 6 && v.fontSize <= 144) && (v.verticalAlign === undefined || ['top','middle','bottom'].includes(v.verticalAlign)))))) throw Error('Estilos inválidos.');
+            const roots = mergeData === null ? [] : Array.isArray(mergeData) ? mergeData : [mergeData];
+            for (const row of a) for (const value of row) for (const m of value.matchAll(/\{\{\s*([^{}]+?)\s*\}\}/g)) if (![...aiSystemMacros,...mergeFields(roots)].includes(m[1])) throw Error('Macro indisponível: '+m[1]);
+            if (c.images !== undefined) {
+                if (!Array.isArray(c.images) || c.images.length > a.length*a[0].length) throw Error('Imagens inválidas.');
+                const seen = new Set();
+                for (const im of c.images) {
+                    if (!im || !Number.isInteger(im.row) || !Number.isInteger(im.col) || im.row < 0 || im.row >= a.length || im.col < 0 || im.col >= a[0].length || a[im.row][im.col] !== '' || seen.has(im.row+':'+im.col) || !Number.isFinite(im.widthCm) || im.widthCm < 0.1 || im.widthCm > 100) throw Error('Destino ou largura de imagem inválido.');
+                    seen.add(im.row+':'+im.col); aiImageValue(im);
+                }
+            }
+
+        }
+    }
+    function aiImageValue(c) {
+        const roots = mergeData === null ? [] : Array.isArray(mergeData) ? mergeData : [mergeData];
+        if (typeof c.name !== 'string' || !c.name || !roots.some(r => mergeKind(mergeOwn(r,c.name)) === 'image')) throw Error('Campo de imagem indisponível nos dados principais.');
+        const value = roots.map(r => mergeOwn(r,c.name)).find(v => mergeKind(v) === 'image' && v.Value)?.Value;
+        return value || imagePlaceholder;
+    }
+    // Cabeçalho convencional: logotipo | título | emissão/páginas.
+    // Mantém a largura total e a terceira coluna, transferindo a diferença ao título.
+    function aiFitHeaderLogo(p, img) {
+        const cell = p.closest('td'), table = cell?.closest('table.wordex-table');
+        if (!table || !aiSection('header').contains(table) || table.dataset.mergeConfig ||
+            table.rows.length !== 1 || table.rows[0].cells.length !== 3 || cell.cellIndex !== 0 ||
+            [...table.rows[0].cells].some(c => c.colSpan !== 1 || c.rowSpan !== 1) ||
+            cell.textContent.trim() || cell.querySelectorAll('img').length !== 1) return;
+        const scale = wxViewScale(), widths = wxColumnWidths(table).map(n => n / scale);
+        if (widths.length !== 3 || widths.some(n => !Number.isFinite(n) || n <= 0)) return;
+        const css = getComputedStyle(cell), ps = getComputedStyle(p);
+        const px = (style, name) => parseFloat(style[name]) || 0;
+        const extra = px(css,'paddingLeft') + px(css,'paddingRight') +
+            (px(css,'borderLeftWidth') + px(css,'borderRightWidth')) / 2 +
+            px(ps,'marginLeft') + px(ps,'marginRight') + px(ps,'paddingLeft') + px(ps,'paddingRight');
+        const desired = Math.ceil(img.getBoundingClientRect().width / scale + extra + 1);
+        const next = Math.max(18, Math.min(desired, widths[0] + widths[1] - 18));
+        widths[1] += widths[0] - next; widths[0] = next;
+        let group = table.querySelector(':scope > colgroup');
+        if (!group) { group = document.createElement('colgroup'); table.prepend(group); }
+        const total = widths.reduce((a,b)=>a+b,0);
+        group.replaceChildren(...widths.map(n=>{const col=document.createElement('col');col.style.width=(n/total*100)+'%';return col;}));
+        for (const c of table.rows[0].cells) c.style.removeProperty('width');
+    }
+    function aiModify(c) {
+        const p=aiTarget(c), section=aiSection(c.section), d=aiDescribeElement(p);
+        activateSection(section); historyRemember();
+        if(c.op==='delete') {
+            const container=p.parentElement;
+            const next=p.nextElementSibling?.classList.contains('paragraph') ? p.nextElementSibling : p.previousElementSibling?.classList.contains('paragraph') ? p.previousElementSibling : null;
+            p.remove();
+            let target=next;
+            if(!target) {target=document.createElement('div');target.className='paragraph';target.append(document.createElement('br'));container.append(target);}
+            focusParagraph(target);rememberDocumentSelection();mergeSync();historyCommit();return;
+        }
+        if(d.kind==='chart' && (c.chartType!==undefined || c.title!==undefined)) {
+            const img=p.querySelector('img[data-chart]'), cfg=chartRead(img);
+            if(c.chartType!==undefined) cfg.chartType=c.chartType;
+            if(c.title!==undefined) cfg.title=c.title;
+            const roots=mergeData===null?[]:Array.isArray(mergeData)?mergeData:[mergeData];
+            const items=cfg.source?chartItems(roots,cfg.source):[];
+            if(chartSingle(cfg) && (chartSelected(cfg).length!==1 || chartMaterialize(cfg,items).series.some(a=>a.values.some(v=>v!=null&&v<0)))) throw Error('Pizza e rosca exigem uma série não negativa.');
+            img.dataset.chart=JSON.stringify(cfg);chartPaint(img,cfg,items);
+        }
+        if(c.text!==undefined) {p.textContent=c.text;if(!c.text)p.append(document.createElement('br'));}
+        // Apply text formatting also to existing inline spans (not to images or macros).
+        const formatting=[['align','textAlign',v=>v],['bold','fontWeight',v=>v?'bold':'normal'],['fontSize','fontSize',v=>v+'pt'],['color','color',v=>v]];
+        for(const [key,prop,convert] of formatting) if(c[key]!==undefined) {
+            p.style[prop]=convert(c[key]);
+            if(key!=='align') for(const span of p.querySelectorAll('span,b,strong,font')) span.style[prop]=convert(c[key]);
+        }
+        if(c.widthCm!==undefined) {
+            const img=p.querySelector('img'), rect=img.getBoundingClientRect();
+            const ratio=(parseFloat(img.style.height)||rect.height)/(parseFloat(img.style.width)||rect.width)||0.625;
+            const w=Math.min(c.widthCm*96/2.54,imageLimit(p));img.style.width=w+'px';img.style.height=w*ratio+'px';
+            if(d.kind==='image') aiFitHeaderLogo(p,img);
+        }
+        if(['chart','image'].includes(d.kind)) selectImageParagraph(p,false); else focusParagraph(p);
+        rememberDocumentSelection();mergeSync();historyCommit();
+    }
+    let aiBusy = false;
+    function aiPreValidationError(c,i,cause) {
+        const error=Error(`Operação ${i+1} (${c?.op ?? '?'}; section: ${JSON.stringify(c?.section) ?? 'ausente'}): ${cause.message}`);
+        error.wordexPreValidation=true;
+        error.rejected=c;
+        return error;
+    }
+    function aiCorrectionExpected(c) {
+        const choices=aiContext().reportChoices;
+        if(c?.op==='table') return {contract:aiOperations.table, example:choices.headerExample,
+            expectedStyles:{rows:Array.isArray(c.cells)?c.cells.length:null,columns:Array.isArray(c.cells?.[0])?c.cells[0].length:null,cell:{align:'center',bold:true,fontSize:16,verticalAlign:'middle'}}};
+        if(c?.op==='dynamicTable') return {contract:aiOperations.dynamicTable,choices:choices.dynamicTables.filter(x=>JSON.stringify(x.path)===JSON.stringify(c.path)).length?choices.dynamicTables.filter(x=>JSON.stringify(x.path)===JSON.stringify(c.path)):choices.dynamicTables};
+        if(c?.op==='chart') return {contract:aiOperations.chart,choices:choices.chartSources};
+        return {contract:aiOperations[c?.op]||aiOperations};
+    }
+    // Consecutive deletions of the same dimension and table use pre-block indices.
+    function aiOrderDeletionBlocks(commands) {
+        const result=[], structuralTargets=new Set(), deletionTargets=new Set();
+        const key=c=>JSON.stringify([c.section,c.id,c.op.endsWith("Row")?"row":"column"]);
+        for(let i=0;i<commands.length;){
+            const first=commands[i];
+            if(!first || !['deleteRow','deleteColumn'].includes(first.op)){if(first && ['insertRow','insertColumn'].includes(first.op)){if(deletionTargets.has(key(first)))throw aiPreValidationError(first,i,Error('Separe a inserção de outras alterações estruturais na mesma dimensão da tabela.'));structuralTargets.add(key(first));}result.push(first);i++;continue;}
+            let end=i+1;
+            while(end<commands.length && commands[end]?.op===first.op && commands[end].section===first.section && commands[end].id===first.id)end++;
+            const block=commands.slice(i,end), seen=new Set();
+            if(structuralTargets.has(key(first)))throw aiPreValidationError(first,i,Error('Envie exclusões da mesma dimensão e tabela em um único bloco, antes de outras alterações estruturais nessa dimensão.'));
+            structuralTargets.add(key(first)); deletionTargets.add(key(first));
+            for(let j=0;j<block.length;j++){
+                const c=block[j];
+                try {
+                    const plan=aiTablePlan(c), limit=plan.row?plan.rows.length:plan.cols;
+                    if(seen.has(c.index))throw Error('Índice de exclusão duplicado no bloco: '+c.index+'.');
+                    seen.add(c.index);
+                    if(block.length>=limit)throw Error('O bloco não pode excluir todas as linhas ou colunas.');
+                    if(plan.cfg&&!plan.row&&!Array.from({length:limit},(_,k)=>k).some(k=>plan.cfg.ColumnIsVisible?.[k]!==false&&!block.some(x=>x.index===k)))throw Error('Mantenha pelo menos uma coluna visível.');
+                } catch(e){throw aiPreValidationError(c,i+j,e);}
+            }
+            result.push(...block.sort((a,b)=>b.index-a.index));i=end;
+        }
+        return result;
+    }
+    async function aiExecute(commands) {
+        if (aiBusy) throw Error('Já existe uma execução em andamento.');
+        aiBusy = true;
+        try { return await aiExecuteBatch(commands); } finally { aiBusy = false; }
+    }
+    async function aiExecuteBatch(commands) {
+        if (!Array.isArray(commands) || !commands.length || commands.length > 100) throw Error('Informe uma lista de 1 a 100 operações.');
+        if (document.querySelector('dialog[open]') || document.getElementById('mergePreview')?.classList.contains('is-active')) throw Error('Feche a caixa de diálogo ou a visualização antes de editar.');
+        commands = commands.map(c => c && ['chart','dynamicTable'].includes(c.op) && c.section === undefined ? {...c,section:'body'} : c);
+        // Normalize only unambiguous aliases emitted by language models.
+        commands = commands.map(c => {
+            if(c?.op!=='setRowVisibility') return c;
+            const out={...c};
+            for(const key of ['row','rowIndex']) if(Object.hasOwn(out,key)){if(out.index===undefined)out.index=out[key];else if(String(out.index)!==String(out[key]))throw Error('Índices de linha conflitantes.');delete out[key];}
+            for(const key of ['visible','isVisible','visibility']) if(Object.hasOwn(out,key)){if(out.IsVisible===undefined)out.IsVisible=out[key];else if(String(out.IsVisible)!==String(out[key]))throw Error('Valores de visibilidade conflitantes.');delete out[key];}
+            if(typeof out.index==='string' && /^\d+$/.test(out.index))out.index=Number(out.index);
+            if(out.IsVisible==='true'||out.IsVisible==='false')out.IsVisible=out.IsVisible==='true';
+            return out;
+        });
+        const plannedVisibility=new Map();
+        commands = commands.map((c,i) => {
+            try { return aiNormalizeTable(c); }
+            catch(e) { throw aiPreValidationError(c,i,e); }
+        });
+        commands.forEach((c,i) => { try { aiValidate(c,plannedVisibility); } catch(e) { throw aiPreValidationError(c,i,e); } });
+        commands = aiOrderDeletionBlocks(commands);
+        let done = 0;
+        for (const c of commands) {
+            try {
+                const section = aiSection(c.section);
+                if(c.op==='setColumnVisibility'){aiColumnVisibility(c,true);}else if(c.op==='setRowVisibility'){aiRowVisibility(c,true);}else if(['mergeCells','unmergeCells'].includes(c.op)){aiCellMerge(c,true);}else if(aiTableOps.includes(c.op)){aiTableModify(c);}else if(c.op==='update'||c.op==='delete') {
+                    aiModify(c);
+                } else if (c.op === 'paragraph') {
+                    const p = aiAppendParagraph(section,c);
+                    p.textContent = c.text; if (!c.text) p.append(document.createElement('br'));
+                    if (c.align !== undefined) p.style.textAlign = c.align;
+                    if (c.bold !== undefined) p.style.fontWeight = c.bold ? 'bold' : 'normal';
+                    if (c.fontSize !== undefined) p.style.fontSize = c.fontSize + 'pt';
+                    if (c.color !== undefined) p.style.color = c.color;
+                    focusParagraph(p); rememberDocumentSelection(); historyCommit();
+                } else if (c.op === 'macro' || c.op === 'appendText') {
+                    activateSection(section);
+                    const ps = containerParagraphs(section).filter(p => !p.classList.contains('object-paragraph'));
+                    const p = c.paragraph === undefined ? ps.at(-1) : ps[c.paragraph];
+                    if (!p) throw Error('Parágrafo de texto inexistente.');
+                    focusParagraph(p); const range = document.createRange(); range.selectNodeContents(p); range.collapse(false);
+                    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range); rememberDocumentSelection(); mergeSync();
+                    if (c.op === 'appendText') {
+                        historyRemember();
+                        p.append(document.createTextNode(c.text));
+                        range.selectNodeContents(p); range.collapse(false); sel.removeAllRanges(); sel.addRange(range);
+                        rememberDocumentSelection(); historyCommit();
+                    } else {
+                        if (![...mg('Field').options].some(o => o.value === c.name)) throw Error('Macro indisponível na posição selecionada.');
+                        mergeCaptureFieldTarget(); mg('Field').value = c.name; mg('Field').dispatchEvent(new Event('change'));
+                    }
+                } else if (c.op === 'image') {
+                    const p = aiAppendParagraph(section,c);
+                    await new Promise((resolve,reject) => insertImageSource(aiImageValue(c), c.name, p, c.name, null, (err, paragraph, img) => {
+                        if (err) { reject(err); return; }
+                        try {
+                            historyRemember();
+                            if (c.align !== undefined) paragraph.style.textAlign = c.align;
+                            if (c.widthCm !== undefined) {
+                                const w = Math.min(c.widthCm * 96 / 2.54, parseFloat(img.style.width) > 0 ? imageLimit(paragraph) : Infinity);
+                                img.style.width = w + 'px';
+                                img.style.height = w * img.naturalHeight / img.naturalWidth + 'px';
+                            }
+                            selectImageParagraph(paragraph, false); historyCommit(); resolve();
+                        } catch (e) { reject(e); }
+                    }));
+                } else if (c.op === 'chart') {
+                    const {cfg,items} = aiChartConfig(c);
+                    const p = aiAppendParagraph(section,c);
+                    clearParagraphList(p); p.classList.add('object-paragraph'); p.contentEditable = 'false';
+                    const img = new Image(); img.draggable = false;
+                    const w = Math.min(c.widthCm === undefined ? 480 : c.widthCm*96/2.54, imageLimit(p));
+                    img.style.width = w+'px'; img.style.height = w*300/480+'px';
+                    p.style.textAlign = c.align || 'center';
+                    img.dataset.chart = JSON.stringify(cfg); chartPaint(img,cfg,items);
+                    p.replaceChildren(img); selectImageParagraph(p,false); historyCommit();
+                } else if (c.op === 'dynamicTable') {
+                    const {count,cols,config} = aiDynamicConfig(c);
+                    const p = aiAppendParagraph(section,c); insertTable(p,count,cols,config);
+                    if (!p.querySelector('table[data-merge-config]')) throw Error('Tabela dinâmica não inserida.');
+                    mergeSync();
+                } else {
+                    const p = aiAppendParagraph(section,c); insertTable(p,c.cells.length,c.cells[0].length);
+                    const table = p.querySelector('table'); if (!table) throw Error('Tabela não inserida.');
+                    if (c.widths) {
+                        const group = document.createElement('colgroup');
+                        c.widths.forEach(w => { const col = document.createElement('col'); col.style.width = w+'%'; group.append(col); });
+                        table.prepend(group);
+                    }
+                    c.cells.forEach((r,i) => r.forEach((v,j) => {
+                        const td = table.rows[i].cells[j], first = td.firstElementChild, st = c.styles?.[i]?.[j] || {};
+                        if (st.verticalAlign) td.style.verticalAlign = st.verticalAlign;
+                        v.split('\n').forEach((line,k) => {
+                            const para = k ? document.createElement('div') : first;
+                            para.className = 'paragraph'; para.textContent = line;
+                            if (!line) para.append(document.createElement('br'));
+                            if (st.align) para.style.textAlign = st.align;
+                            if (st.bold !== undefined) para.style.fontWeight = st.bold ? 'bold' : 'normal';
+                            if (st.fontSize) para.style.fontSize = st.fontSize+'pt';
+                            if (k) td.append(para);
+                        });
+                    }));
+                    for (const im of c.images || []) {
+                        const target = table.rows[im.row].cells[im.col].firstElementChild;
+                        await new Promise((resolve,reject) => insertImageSource(aiImageValue(im),im.name,target,im.name,null,(err,para,img)=>{
+                            if (err) return reject(err);
+                            const w = Math.min(im.widthCm*96/2.54,Math.max(1,target.clientWidth));
+                            img.style.width = w+'px'; img.style.height = w*img.naturalHeight/img.naturalWidth+'px';
+                            historyCommit(); resolve();
+                        }));
+                    }
+                    historyCommit();
+                }
+                done++;
+            } catch (e) { throw Error(`${done} operação(ões) concluída(s); ${e.message}`); }
+        }
+        // Ao concluir as operações da IA, sair do modo de edição de cabeçalho/rodapé.
+        if (activeSection.id !== 'body') activateSection(document.getElementById('body'));
+        return { completed: done };
+    }
+    window.WordexAI = Object.freeze({ context: aiContext, execute: aiExecute });
+    function buildContext() {
+        return 'CONTEXTO DO WORDEX\n' + JSON.stringify(aiContext(), null, 2) + '\nResponda com uma lista JSON de operações, cada uma com op e os parâmetros descritos. Não invente macros nem operações. reportChoices.headerExample é um comando table pronto: copie sua estrutura, adapte texto e medidas ao pedido. Em reportChoices.dynamicTables escolha um path exato, copie a quantidade e ordem de groups; cada grupo usa somente fields e subtotalChoices daquele nível (subtotalChoices é lista de opções, não parâmetro da operação). Escolha total em totalChoices. Não use path dentro de groups. Em gráficos use somente reportChoices.chartSources da raiz: category em categoryChoices (ou vazio), series[].field em metricChoices. Não copie os metadados de opções como parâmetros. Todas as linhas dinâmicas enxergam ROOT e seus totais configurados, mais campos e totais configurados dos grupos ancestrais e do próprio grupo. GroupHeader e GroupFooter do mesmo nível têm o mesmo escopo, mesmo quando invisíveis. Detail inclui seus próprios campos. Linhas sem tipo na abertura enxergam os grupos anteriores; no fechamento enxergam os grupos dos totalizadores posteriores. Consulte rowFields e rowsInfo para usar apenas tags disponíveis. insertRow em dinâmica cria linha sem tipo, sem alterar os tipos das outras linhas. Toda operação deve informar section exatamente como header, body ou footer, nunca traduzir esses valores. Para dynamicTable use body e para gráficos no corpo use body. Em dynamicTable, quando houver subtotais e total geral solicitados, informe os nomes exatos em groups[].subtotal e total conforme sources[].totals; use pageBreak:false salvo pedido explícito de quebra por grupo. Para alterar a estrutura de tabelas use insertRow/deleteRow/insertColumn/deleteColumn com ID da tabela e índice lógico base zero. Para inserir coluna dinâmica sem campo JSON, omita field e informe title com o texto literal do cabeçalho, se desejado. Em dinâmica, deleteColumn somente oculta; setColumnVisibility permite ocultar ou reexibir pelo índice lógico original, conforme columnVisibility. Nunca exclua todas as colunas visíveis. Em fields de tabelas existentes, string vazia representa uma coluna física sem vínculo com JSON; não é um campo disponível para macros. Em tabela dinâmica, use deleteRow para excluir efetivamente linhas sem tipo (rowsInfo[].role vazio), inclusive invisíveis. Nunca exclua linhas tipadas: use setRowVisibility com IsVisible:false para ocultar e true para mostrar, inclusive Detail. Não substitua exclusão solicitada de linha sem tipo por ocultação. Copie o índice numérico de rowsInfo da tabela (base zero) e use o ID da tabela, não da célula. Exemplo: {"op":"setRowVisibility","section":"body","id":"e1","index":2,"IsVisible":true} (IDs e índices apenas ilustrativos). Para alterar texto de uma linha invisível, primeiro envie setRowVisibility com true, depois update com o ID do parágrafo da célula, na mesma lista de operações. Para modificar o documento existente use update ou delete com id exato de sections; os parágrafos internos de tabelas têm ids próprios e row/col iniciando em zero. Para inserir um novo elemento antes/depois de outro, nas operações paragraph/table/image/chart/dynamicTable informe anchor (id existente) e position (before/after). Sem anchor, acrescente ao final. Não recrie o documento se o pedido é alterar apenas um elemento. Para relatórios simples, salvo instrução contrária, use uma tabela estática de uma linha e três colunas no header, dimensionando a primeira coluna pelo logotipo, a terceira pelo maior texto de emissão ou paginação (considerando as macros resolvidas e a margem interna), e reservando todo o espaço restante ao título: logotipo se disponível, título centralizado e Emissão: {{@Date}} e Página: {{@PageNumber}} de {{@PageCount}} em linhas separadas alinhadas à direita. Coloque o conteúdo no body e não repita a numeração no footer.' + '\n' + excelCreateContract;
     }
 
     async function copyContext() {
@@ -8850,79 +9754,301 @@ ${JSON.stringify(context, null, 2)}`;
         }
     }
 
-    function runAssistantCommand(text) {
-        const prompt = (text || '').trim();
-        if (!prompt) {
-            addAssistantMessage('assistant', 'Digite um pedido para o assistente.');
-            return;
+    // Excel pertence ao copiloto; o motor do documento continua recebendo somente JSON.
+    // O copiloto especifica a planilha; o navegador serializa XLSX sem depender da IA.
+    const excelCreateContract = 'Para criar um arquivo Excel novo, use exclusivamente uma operação {"op":"createExcel","filename":"Controle.xlsx","sheets":[{"name":"Produtos","headers":["Id","Descrição"],"formats":{},"rows":[]}]}. Não informe section. Cada aba tem uma única tabela, cabeçalhos na primeira linha e rows opcionais (vetores de valores JSON string, number, boolean ou null, na mesma ordem dos cabeçalhos). formats é um objeto opcional por aba, com nomes exatos de cabeçalhos como chaves e formatos "currency" (reais), "date" (dd/mm/yyyy), "integer", "decimal" (duas casas) ou "general". Preencha formats conforme o pedido; preços e valores monetários devem usar currency quando solicitado. Datas em colunas date devem ser strings ISO YYYY-MM-DD, que o motor converterá em datas reais do Excel. Valores numéricos devem permanecer números JSON. Sem dados solicitados, deixe rows vazio. Não invente registros reais. Se o usuário solicitar exemplos, crie dados fictícios coerentes. Grave somente valores explícitos, nunca fórmulas ou objetos de fórmula. Preserve os valores registrados fornecidos pelo usuário, sem recalculá-los nem arredondá-los por conta própria. O aplicativo oferecerá o download do XLSX e carregará automaticamente um JSON com os mesmos dados, sem modificar o documento.';
+    function excelCreateRequested(prompt){
+        // Comando explícito de criação, inclusive com uma planilha pendente de relatório.
+        return /\b(?:gere|crie|monte|elabore|produza|prepare|construa|faça|exporte|genere|create|generate)\s+(?:(?:para mim|por favor)\s+)?(?:(?:uma|um|a|o|nova|novo|new|an?)\s+){0,3}(?:(?:arquivo|planilha|pasta de trabalho|workbook|spreadsheet)\b|excel\b|xlsx\b)/iu.test(prompt);
+    }
+    function excelZipStore(parts){
+        const enc=new TextEncoder(), chunks=[], central=[];let offset=0,centralSize=0;
+        const crcTable=Uint32Array.from({length:256},(_,n)=>{for(let i=0;i<8;i++)n=(n>>>1)^((n&1)?0xedb88320:0);return n>>>0;});
+        const crc32=b=>{let c=0xffffffff;for(const v of b)c=(c>>>8)^crcTable[(c^v)&255];return (c^0xffffffff)>>>0;};
+        for(const [name,content] of parts){
+            const n=enc.encode(name), b=enc.encode(content), crc=crc32(b), l=new Uint8Array(30+n.length), d=new DataView(l.buffer);
+            d.setUint32(0,0x04034b50,true);d.setUint16(4,20,true);d.setUint16(6,0x800,true);d.setUint16(12,33,true);d.setUint32(14,crc,true);d.setUint32(18,b.length,true);d.setUint32(22,b.length,true);d.setUint16(26,n.length,true);l.set(n,30);
+            const c=new Uint8Array(46+n.length), v=new DataView(c.buffer);v.setUint32(0,0x02014b50,true);v.setUint16(4,20,true);v.setUint16(6,20,true);v.setUint16(8,0x800,true);v.setUint16(14,33,true);v.setUint32(16,crc,true);v.setUint32(20,b.length,true);v.setUint32(24,b.length,true);v.setUint16(28,n.length,true);v.setUint32(42,offset,true);c.set(n,46);
+            chunks.push(l,b);central.push(c);offset+=l.length+b.length;centralSize+=c.length;
         }
-        addAssistantMessage('user', prompt);
-        const lower = prompt.toLowerCase();
-        if ((/parágrafo|paragrafo|novo texto|novo parágrafo/.test(lower)) && insertLocalParagraph()) {
-            addAssistantMessage('assistant', 'Inseri um novo parágrafo no corpo do documento.');
-            return;
+        const end=new Uint8Array(22), d=new DataView(end.buffer);d.setUint32(0,0x06054b50,true);d.setUint16(8,parts.length,true);d.setUint16(10,parts.length,true);d.setUint32(12,centralSize,true);d.setUint32(16,offset,true);
+        return new Blob([...chunks,...central,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    }
+    function excelCreateFile(plan){
+        if(!plan||plan.op!=='createExcel'||!Array.isArray(plan.sheets)||!plan.sheets.length||plan.sheets.length>100)throw Error('Informe de 1 a 100 abas para o Excel.');
+        const str=v=>typeof v==='string'&&v.length<=32767&&!/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/u.test(v);
+        const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;').replace(/\r/g,'&#13;');
+        const xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main', rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships', pkg='http://schemas.openxmlformats.org/package/2006/relationships';
+        const names=new Set(), parts=[];let total=0;
+        const col=i=>{let s='';for(i++;i;i=Math.floor((i-1)/26))s=String.fromCharCode(65+(i-1)%26)+s;return s;};
+        for(const [i,s] of plan.sheets.entries()){
+            if(!s||!str(s.name)||!s.name.trim()||s.name.length>31||/[\\/:*?\[\]]/.test(s.name)||/^'|'$/.test(s.name)||names.has(s.name.toLocaleLowerCase()))throw Error('Nome de aba inválido ou repetido: '+s?.name);
+            names.add(s.name.toLocaleLowerCase());const h=s.headers, rows=s.rows??[];
+            if(!Array.isArray(h)||!h.length||h.length>1024||h.some(x=>!str(x)||!x.trim()||x!==x.trim())||new Set(h).size!==h.length)throw Error('Cabeçalhos inválidos na aba '+s.name+'.');
+            if(!Array.isArray(rows)||rows.some(r=>!Array.isArray(r)||r.length!==h.length||r.some(v=>v!==null&&typeof v!=='boolean'&&!(typeof v==='number'&&Number.isFinite(v))&&!str(v))))throw Error('Valores ou dimensões inválidos na aba '+s.name+'.');
+            total+=(rows.length+1)*h.length;if(total>200000)throw Error('Limite de 200.000 células na criação.');
+            const formats=s.formats??{};const styleIds={general:0,currency:2,date:3,integer:4,decimal:5};
+            if(!formats||typeof formats!=='object'||Array.isArray(formats)||Object.entries(formats).some(([f,t])=>!h.includes(f)||!Object.hasOwn(styleIds,t)))throw Error('Formatos inválidos na aba '+s.name+'.');
+            const cell=(v,j,k)=>{const a=col(j)+(k+1), fmt=k===0?'general':(Object.hasOwn(formats,h[j])?formats[h[j]]:'general'), st=k===0?' s="1"':` s="${styleIds[fmt]}"`;if(v===null)return '';
+                if(fmt==='date'){if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v))throw Error('Data ISO inválida em '+a);const d=new Date(v+'T00:00:00Z');if(!Number.isFinite(+d)||d.toISOString().slice(0,10)!==v||v<'1900-01-01')throw Error('Data inválida em '+a);v=(+d-Date.UTC(1899,11,30))/86400000-(v<'1900-03-01'?1:0);}
+                if(['currency','integer','decimal'].includes(fmt)&&typeof v!=='number')throw Error('Valor numérico esperado em '+a);if(typeof v==='number')return `<c r="${a}"${st}><v>${v}</v></c>`;if(typeof v==='boolean')return `<c r="${a}" t="b"${st}><v>${v?1:0}</v></c>`;return `<c r="${a}" t="inlineStr"${st}><is><t xml:space="preserve">${esc(v)}</t></is></c>`;};
+            const data=[h,...rows].map((r,k)=>`<row r="${k+1}">${r.map((v,j)=>cell(v,j,k)).join('')}</row>`).join('');
+            const last=col(h.length-1)+(rows.length+1), widths=h.map((v,j)=>`<col min="${j+1}" max="${j+1}" width="${Math.min(48,Math.max(13,v.length+4,...rows.slice(0,1000).map(r=>String(r[j]??'').length+2)))}" customWidth="1"/>`).join('');
+            parts.push([`xl/worksheets/sheet${i+1}.xml`,`${xml}<worksheet xmlns="${ns}"><dimension ref="A1:${last}"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths}</cols><sheetData>${data}</sheetData><autoFilter ref="A1:${last}"/></worksheet>`]);
         }
-        if (/tabela/.test(lower)) {
-            openRibbonTab('insert');
-            clickControl('insertTable');
-            addAssistantMessage('assistant', 'Abri o comando de inserção de tabela.');
-            return;
-        }
-        if (/(gráfico|grafico|chart)/.test(lower)) {
-            openRibbonTab('insert');
-            clickControl('insertChart');
-            addAssistantMessage('assistant', 'Abri o comando de inserção de gráfico.');
-            return;
-        }
-        if (/(imagem|foto|figura|logo)/.test(lower)) {
-            openRibbonTab('insert');
-            clickControl('insertImage');
-            addAssistantMessage('assistant', 'Abri o comando de inserção de imagem.');
-            return;
-        }
-        if (/(caixa de texto|textbox)/.test(lower)) {
-            openRibbonTab('insert');
-            const btn = document.getElementById('insertTextBox');
-            if (!btn || btn.disabled) { addAssistantMessage('assistant', 'Selecione um objeto antes de inserir uma caixa de texto.'); return; }
-            clickControl('insertTextBox');
-            addAssistantMessage('assistant', 'Abri o comando de caixa de texto.');
-            return;
-        }
-        if (/cabeçalho|cabecalho/.test(lower)) {
-            openRibbonTab('insert');
-            clickControl('wxInsertHeader');
-            addAssistantMessage('assistant', 'Ativei a edição de cabeçalho.');
-            return;
-        }
-        if (/rodapé|rodape/.test(lower)) {
-            openRibbonTab('insert');
-            clickControl('wxInsertFooter');
-            addAssistantMessage('assistant', 'Ativei a edição de rodapé.');
-            return;
-        }
-        if (/(json|dados)/.test(lower) && /(carreg|abr)/.test(lower)) {
-            openRibbonTab('file');
-            clickControl('mergeLoad');
-            addAssistantMessage('assistant', 'Abri o carregamento de JSON.');
-            return;
-        }
-        if (/(salvar|grave)/.test(lower) && /(template|documento|arquivo)/.test(lower)) {
-            openRibbonTab('file');
-            clickControl('templateSave');
-            addAssistantMessage('assistant', 'Abri o salvamento do template.');
-            return;
-        }
-        if (/(visualizar resultados|resultado|mala direta|mesclagem)/.test(lower)) {
-            clickControl('mergePreview');
-            addAssistantMessage('assistant', 'Acionei a visualização de resultados.');
-            return;
-        }
-        addAssistantMessage('assistant', 'Este primeiro assistente já está embutido e recolhível, mas ainda não chama um backend de IA. No momento ele pode: inserir parágrafo, abrir Tabela, Gráfico, Imagem, Caixa de Texto, Cabeçalho, Rodapé, carregar JSON, salvar template e copiar o contexto do documento.');
+        const sh=plan.sheets.map((s,i)=>`<sheet name="${esc(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join(''), relationships=plan.sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="${rel}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('');
+        parts.push(['[Content_Types].xml',`${xml}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${plan.sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],['_rels/.rels',`${xml}<Relationships xmlns="${pkg}"><Relationship Id="rId1" Type="${rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],['xl/workbook.xml',`${xml}<workbook xmlns="${ns}" xmlns:r="${rel}"><bookViews><workbookView/></bookViews><sheets>${sh}</sheets></workbook>`],['xl/_rels/workbook.xml.rels',`${xml}<Relationships xmlns="${pkg}">${relationships}<Relationship Id="rId${plan.sheets.length+1}" Type="${rel}/styles" Target="styles.xml"/></Relationships>`],['xl/styles.xml',`${xml}<styleSheet xmlns="${ns}"><numFmts count="2"><numFmt numFmtId="164" formatCode="&quot;R$&quot; #,##0.00"/><numFmt numFmtId="165" formatCode="dd/mm/yyyy"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF203864"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="6"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="1" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="4" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`]);
+        const filename=(typeof plan.filename==='string'?plan.filename:'Planilha').replace(/\.xlsx$/i,'').replace(/[\\/:*?"<>|\x00-\x1f]/g,'_').trim().slice(0,120)||'Planilha';
+        return {blob:excelZipStore(parts),filename:filename+'.xlsx'};
+    }
+    function excelDownload(file){
+        const url=URL.createObjectURL(file.blob), a=document.createElement('a');a.href=url;a.download=file.filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);return file.filename;
     }
 
+    const excelButton = document.getElementById('wxAssistantExcel');
+    const excelFile = document.getElementById('wxAssistantExcelFile');
+    async function excelRead(file){
+        const bytes=new Uint8Array(await file.arrayBuffer()), dv=new DataView(bytes.buffer), dec=new TextDecoder();
+        if(bytes.length>30*1024*1024)throw Error('Planilha excede 30 MB.');
+        let end=-1;for(let i=bytes.length-22;i>=Math.max(0,bytes.length-65557);i--)if(dv.getUint32(i,true)===0x06054b50&&i+22+dv.getUint16(i+20,true)===bytes.length){end=i;break;}
+        if(end<0)throw Error('Arquivo XLSX/XLSM inválido.');
+        const entries=new Map();let pos=dv.getUint32(end+16,true), total=0;
+        for(let i=0;i<dv.getUint16(end+10,true);i++){
+            if(dv.getUint32(pos,true)!==0x02014b50)throw Error('ZIP inválido.');
+            const flags=dv.getUint16(pos+8,true), method=dv.getUint16(pos+10,true), size=dv.getUint32(pos+20,true), raw=dv.getUint32(pos+24,true), n=dv.getUint16(pos+28,true), e=dv.getUint16(pos+30,true), c=dv.getUint16(pos+32,true), offset=dv.getUint32(pos+42,true);
+            const name=dec.decode(bytes.subarray(pos+46,pos+46+n));total+=raw;if(total>150*1024*1024)throw Error('Planilha descompactada muito grande.');
+            entries.set(name,{flags,method,size,raw,offset});pos+=46+n+e+c;
+        }
+        async function xml(name,optional=false){const f=entries.get(name);if(!f){if(optional)return null;throw Error('Parte Excel ausente: '+name);}if(f.flags&1)throw Error('Planilha criptografada não suportada.');
+            if(dv.getUint32(f.offset,true)!==0x04034b50)throw Error('ZIP inválido.');const start=f.offset+30+dv.getUint16(f.offset+26,true)+dv.getUint16(f.offset+28,true);let b=bytes.subarray(start,start+f.size);
+            if(f.method===8){const stream=new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'));b=new Uint8Array(await new Response(stream).arrayBuffer());}else if(f.method!==0)throw Error('Compressão não suportada.');
+            if(b.length!==f.raw)throw Error('Parte Excel corrompida.');const doc=new DOMParser().parseFromString(dec.decode(b),'application/xml');if(doc.getElementsByTagName('parsererror').length)throw Error('XML inválido.');return doc;}
+        const all=(el,tag)=>el?[...el.getElementsByTagNameNS('*',tag)]:[], first=(el,tag)=>all(el,tag)[0], txt=(el,tag)=>first(el,tag)?.textContent??'';
+        const book=await xml('xl/workbook.xml'), rel=await xml('xl/_rels/workbook.xml.rels'), shared=await xml('xl/sharedStrings.xml',true), styles=await xml('xl/styles.xml',true);
+        const strings=all(shared,'si').map(s=>all(s,'t').map(t=>t.textContent).join(''));
+        const targets=new Map(all(rel,'Relationship').filter(r=>!r.getAttribute('TargetMode')).map(r=>[r.getAttribute('Id'),r.getAttribute('Target')]));
+        const fmts=new Map(all(styles,'numFmt').map(n=>[Number(n.getAttribute('numFmtId')),n.getAttribute('formatCode')]));
+        const xfs=all(first(styles,'cellXfs'),'xf').map(x=>Number(x.getAttribute('numFmtId')||0));
+        const date1904=first(book,'workbookPr')?.getAttribute('date1904')==='1';
+        const dateFmt=id=>[14,15,16,17,22,27,28,29,30,31,34,35,36,50,51,52,53,54,55,56,57,58].includes(id)||/[dy]/i.test((fmts.get(id)||'').replace(/"[^"]*"|\\.|\[[^\]]*\]/g,''));
+        const sheets=Object.create(null);let rowCount=0;
+        for(const sh of all(book,'sheet')){
+            const name=sh.getAttribute('name'), rid=sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id')||sh.getAttribute('r:id'), target=targets.get(rid);
+            if(!target)continue;const pathname=new URL(target,'https://excel.local/xl/').pathname.slice(1);if(!pathname.startsWith('xl/worksheets/'))continue;
+            const doc=await xml(pathname), rows=[], currencyCols=new Set(), columnFormats=new Map();
+            for(const row of all(first(doc,'sheetData'),'row')){const cells=[];for(const cell of all(row,'c')){
+                const ref=cell.getAttribute('r')||'', letters=ref.match(/^[A-Z]+/)?.[0];if(!letters)continue;let col=0;for(const l of letters)col=col*26+l.charCodeAt(0)-64;col--;if(col>1023)throw Error('Mais de 1024 colunas.');
+                const type=cell.getAttribute('t'), value=txt(cell,'v');let v=null;const fmtId=xfs[Number(cell.getAttribute('s')||0)];if(/R\$/i.test(fmts.get(fmtId)||'')){currencyCols.add(col);columnFormats.set(col,'currency');}else if(dateFmt(fmtId))columnFormats.set(col,'date');else if([2,4].includes(fmtId)&&!columnFormats.has(col))columnFormats.set(col,'decimal');else if(fmtId===1&&!columnFormats.has(col))columnFormats.set(col,'integer');
+                if(type==='s')v=strings[Number(value)]??'';else if(type==='inlineStr')v=all(first(cell,'is'),'t').map(t=>t.textContent).join('');else if(type==='b')v=value==='1';else if(type==='e')throw Error('Célula com erro em '+name+'!'+ref);else if(type==='str'||type==='d')v=value;else if(value!==''){v=Number(value);if(!Number.isFinite(v))throw Error('Número inválido em '+ref);if(dateFmt(xfs[Number(cell.getAttribute('s')||0)])){const days=date1904?v+1462:v+(v<60?1:0);v=new Date(Date.UTC(1899,11,30)+days*86400000).toISOString().slice(0,10);}}
+                if(first(cell,'f')&&v===null)throw Error('Fórmula sem resultado salvo em '+name+'!'+ref+'. Recalcule e salve no Excel.');cells[col]=v;
+            }if(cells.some(v=>v!==null&&v!==undefined&&v!==''))rows.push(cells);}
+            if(!rows.length)continue;const headers=Array.from(rows.shift(),v=>String(v??'').trim());if(headers.some(h=>!h)||new Set(headers).size!==headers.length)throw Error('Cabeçalhos vazios ou repetidos na aba '+name+'.');
+            if(rows.some(r=>r.slice(headers.length).some(v=>v!==null&&v!==undefined&&v!=='')))throw Error('Dados sem cabeçalho na aba '+name+'.');
+            rowCount+=rows.length;if(rowCount>200000)throw Error('Limite de 200.000 registros.');
+            sheets[name]={headers,formats:Object.fromEntries(headers.map((h,i)=>[h,columnFormats.get(i)??'general'])),currencyFields:headers.filter((h,i)=>currencyCols.has(i)),rows:rows.map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]??null])))};
+        }
+        if(!Object.keys(sheets).length)throw Error('Nenhuma aba tabular encontrada.');return {name:file.name,sheets};
+    }
+    function excelSchema(book){return Object.entries(book.sheets).map(([name,s])=>({name,count:s.rows.length,fields:s.headers.map(h=>({name:h,currency:s.currencyFields?.includes(h)||false,types:[...new Set(s.rows.map(r=>r[h]===null?'null':typeof r[h]))]}))}));}
+    const excelFmt=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:12});
+    const excelMoneyFmt=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+    function excelScalar(v,format='general'){const raw=v;const fmt=format==='currency'?excelMoneyFmt:format==='decimal'?new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):format==='integer'?new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0}):excelFmt;if(format==='date'&&typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v))v=v.split('-').reverse().join('/');return typeof v==='number'?{Kind:'number',Alignment:'right',Value:fmt.format(v),RawValue:raw}:{Alignment:'left',Value:v==null?'':typeof v==='boolean'?(v?'Sim':'Não'):String(v),RawValue:raw};}
+    // A única fonte persistente é mergeData. As coleções importadas conservam
+    // cabeçalhos e valores tipados no próprio JSON, inclusive para novas junções.
+    function excelToJson(book){
+        const root=Object.create(null);
+        for(const [name,s] of Object.entries(book.sheets)){
+            const formats=Object.fromEntries(s.headers.map(h=>[h,s.formats?.[h]??(s.currencyFields?.includes(h)?'currency':'general')]));
+            root[name]={Kind:'details',ExcelHeaders:[...s.headers],ExcelFormats:formats,Items:s.rows.map(r=>Object.fromEntries(s.headers.map(h=>[h,excelScalar(r[h],formats[h])])))};
+        }
+        return [root];
+    }
+    function excelPlanToJson(plan){
+        return excelToJson({sheets:Object.fromEntries(plan.sheets.map(s=>[s.name,{headers:s.headers,formats:s.formats??{},rows:(s.rows??[]).map(r=>Object.fromEntries(s.headers.map((h,i)=>[h,r[i]])))}]))});
+    }
+    // Adaptador temporário para reutilizar o planejador local já homologado.
+    // Não retém dados da planilha fora do JSON nem depende do nome do arquivo.
+    function excelSourceFromJson(data){
+        const roots=Array.isArray(data)?data:[data];
+        if(roots.length!==1||!roots[0]||typeof roots[0]!=='object')return null;
+        const entries=Object.entries(roots[0]);
+        if(!entries.length||entries.some(([,c])=>!mergeDetails(c)||!Array.isArray(c.ExcelHeaders)||!c.ExcelHeaders.length||!Array.isArray(c.Items)||c.Items.some(r=>c.ExcelHeaders.some(h=>!Object.hasOwn(r[h]??{},'RawValue')))))return null;
+        return {sheets:Object.fromEntries(entries.map(([name,c])=>[name,{headers:c.ExcelHeaders,formats:c.ExcelFormats??{},currencyFields:c.ExcelHeaders.filter(h=>c.ExcelFormats?.[h]==='currency'),rows:c.Items.map(r=>Object.fromEntries(c.ExcelHeaders.map(h=>[h,r[h].RawValue])))}]))};
+    }
+    function excelLoadData(parsed,filename,token){
+        return mergeLoadJson(parsed,filename.replace(/\.(xlsx|xlsm)$/i,'.json'),token);
+    }
+    function excelBuild(book,plan){
+        if(!plan||plan.op!=='excelPlan')throw Error('Plano Excel inválido.');const source=book.sheets[plan.sheet];if(!source)throw Error('Aba inexistente.');
+        let rows=source.rows, fields=[...source.headers];const sourceFormats=new Map(Object.entries(source.formats??{}));const moneyFields=new Set(source.currencyFields||[]);
+        const joins=plan.joins??[];if(!Array.isArray(joins)||joins.length>10)throw Error('Junções inválidas.');
+        for(const j of joins){const target=book.sheets[j.sheet];if(!target||!fields.includes(j.local)||!target.headers.includes(j.remote)||!Array.isArray(j.fields))throw Error('Junção inválida.');const lookup=new Map();for(const r of target.rows){const k=r[j.remote];if(k===null)continue;if(lookup.has(k))throw Error('Chave não exclusiva na aba '+j.sheet+': '+j.remote);lookup.set(k,r);}
+            for(const f of j.fields){if(!target.headers.includes(f.field)||typeof f.as!=='string'||!f.as||fields.includes(f.as))throw Error('Campo de junção inválido.');fields.push(f.as);if(Object.hasOwn(target.formats??{},f.field))sourceFormats.set(f.as,target.formats[f.field]);if(target.currencyFields?.includes(f.field))moneyFields.add(f.as);}
+            rows=rows.map(r=>({...r,...Object.fromEntries(j.fields.map(f=>[f.as,lookup.get(r[j.local])?.[f.field]??null]))}));}
+        const formats=plan.formats??{};if(!formats||typeof formats!=='object'||Array.isArray(formats)||Object.entries(formats).some(([f,t])=>!fields.includes(f)||!['currency','general','integer','decimal','date'].includes(t)))throw Error('Formatos de campos inválidos.');
+        const formatFor=f=>Object.hasOwn(formats,f)?formats[f]:(sourceFormats.get(f)??(moneyFields.has(f)?'currency':'general'));
+        const names=xs=>Array.isArray(xs)&&xs.every(k=>fields.includes(k))&&new Set(xs).size===xs.length;
+        const safeName=n=>typeof n==='string'&&n.trim()&&n.length<=100&&!/[{}]/.test(n);
+        const detail=plan.detail, groups=plan.groups??[], totals=plan.totals??[], charts=plan.charts??[];
+        if(!detail||!safeName(detail.name)||!names(detail.fields)||!detail.fields.length||!Array.isArray(groups)||groups.length>5||!Array.isArray(totals)||!Array.isArray(charts)||charts.length>10)throw Error('Estrutura Excel inválida.');
+        const groupNames=[...groups.map(g=>g.name),detail.name];if(new Set(groupNames).size!==groupNames.length)throw Error('Nomes de coleções repetidos.');
+        for(const g of groups)if(!safeName(g.name)||!names(g.fields)||!g.fields.length)throw Error('Grupo inválido.');
+        function metrics(list){if(!Array.isArray(list)||list.length>30)throw Error('Agregações inválidas.');const seen=new Set();for(const m of list){if(!safeName(m.name)||seen.has(m.name)||!fields.includes(m.field)||!['sum','count','avg','min','max'].includes(m.op))throw Error('Agregação inválida.');seen.add(m.name);if(m.op!=='count'&&rows.some(r=>r[m.field]!==null&&typeof r[m.field]!=='number'))throw Error('Campo não numérico: '+m.field);}return list;}
+        metrics(totals);const suffix={sum:'Sum',count:'Count',avg:'Avg',min:'Min',max:'Max'};function values(rs,ms,canonical=false){const result=Object.create(null);for(const m of ms){const a=rs.map(r=>r[m.field]).filter(v=>v!==null);let v=null;if(m.op==='count')v=a.length;else if(m.op==='sum')v=a.reduce((s,x)=>s+x,0);else if(a.length){if(m.op==='avg')v=a.reduce((s,x)=>s+x,0)/a.length;else v=a.reduce((s,x)=>m.op==='min'?Math.min(s,x):Math.max(s,x));}const key=canonical?m.field+suffix[m.op]:m.name;if(Object.hasOwn(result,key))throw Error('Agregação repetida: '+key);result[key]=excelScalar(v,m.op==='count'?'integer':formatFor(m.field));}return result;}
+        const project=(r,fs)=>Object.fromEntries(fs.map(f=>[f,excelScalar(r[f],formatFor(f))]));
+        function partition(rs,fs){const map=new Map();for(const r of rs){const key=JSON.stringify(fs.map(f=>r[f]));if(!map.has(key))map.set(key,[]);map.get(key).push(r);}return [...map.values()];}
+        function put(obj,key,val){if(Object.hasOwn(obj,key))throw Error('Nome conflitante: '+key);Object.defineProperty(obj,key,{value:val,enumerable:true,writable:true,configurable:true});}
+        function walk(rs,i){if(i===groups.length)return {Kind:'details',Items:rs.map(r=>project(r,detail.fields))};const g=groups[i], child=groupNames[i+1], ms=metrics(g.totals??[]);return {Kind:'details',Items:partition(rs,g.fields).map(part=>{const r=project(part[0],g.fields);put(r,child,walk(part,i+1));if(ms.length)put(r,'Subtotal',{Kind:'subtotals',Items:[values(part,ms,true)]});return r;})};}
+        const root={};put(root,groupNames[0],walk(rows,0));if(totals.length)put(root,'TotalGeral',{Kind:'totals',Items:[values(rows,totals,true)]});
+        for(const c of charts){if(!safeName(c.name)||!names(c.fields)||!c.fields.length)throw Error('Gráfico inválido.');const ms=metrics(c.metrics);if(!ms.length)throw Error('Gráfico sem métricas.');put(root,c.name,{Kind:'graph',Items:partition(rows,c.fields).map(part=>{const r=project(part[0],c.fields);for(const [k,v] of Object.entries(values(part,ms)))put(r,k,v);return r;})});}
+        return [root];
+    }
+    async function excelPlanRequest(book,prompt){
+        const contract={operation:{op:'excelPlan',report:'boolean: false quando o pedido solicita somente preparar/transformar JSON sem montar relatório; true nos demais casos',sheet:'nome exato da aba de origem (detalhes)',formats:{'nome exato de campo ou alias após junção':'currency|general|integer|decimal|date'},joins:[{sheet:'aba de referência',local:'campo na origem',remote:'chave única na referência',fields:[{field:'campo da referência',as:'novo nome sem conflito'}]}],groups:[{name:'nome da coleção de grupo',fields:['campos de agrupamento'],totals:[{name:'nome do total',field:'campo',op:'sum|count|avg|min|max'}]}],detail:{name:'nome da coleção de detalhes',fields:['campos existentes']},totals:[{name:'nome do total geral',field:'campo',op:'sum|count|avg|min|max'}],charts:[{name:'nome da coleção de gráfico',fields:['campos de categoria'],metrics:[{name:'nome da métrica',field:'campo numérico',op:'sum|count|avg|min|max'}]}]}};
+        const context='PLANEJAMENTO DOS DADOS TABULARES DO JSON DO WORDEX. Sua responsabilidade nesta chamada é SOMENTE preparar os dados para o relatório. Quando houver pedido de relatório, ele será atendido em duas chamadas independentes. Cabeçalhos e rodapés de página, títulos, fontes, cores, alinhamento, paginação e aparência dos gráficos serão tratados na etapa 2, que receberá o pedido original e o JSON produzido. Não rejeite o pedido por conter esses requisitos: eles estão fora do escopo desta etapa e não precisam ser executados nem mencionados agora. A formatação dos valores do JSON É responsabilidade desta etapa. Informe formats com os campos exatos da origem ou aliases de junção, especialmente currency para preços e valores monetários quando o pedido exigir reais, mesmo que a planilha esteja em General. decimal significa duas casas, integer significa zero casas, date significa dd/mm/yyyy para datas ISO. A formatação acompanha detalhes, totais e métricas dos gráficos; count permanece inteiro. Para gráficos, planeje apenas os agrupamentos e métricas necessários. Retorne exatamente uma operação excelPlan conforme o contrato abaixo, dentro de operations, sempre que os dados permitirem. Se o pedido solicitar somente a transformação dos dados/JSON sem relatório, informe report:false; caso contrário report:true. Não gere operações de edição nem valores de dados. Use apenas nomes de abas e campos reais do esquema; não invente chaves. joins, groups, totals e charts podem ser listas vazias. Agrupamentos preservam todos os registros. Quando o pedido solicitar subtotais e total geral, inclua as métricas numéricas solicitadas em totals de CADA grupo e em totals da raiz. Inclua também os respectivos campos na lista detail.fields para que o rodapé possa posicionar os valores. Use nomes de grupos curtos e naturais (ex.: Regiões, Categorias), não nomes de subtotais. As métricas de grupos e raiz serão nomeadas automaticamente como campo+Sum/Count/Avg/Min/Max. COUNT conta valores não nulos. Somente se os campos ou relacionamentos necessários ao planejamento dos dados estiverem ausentes ou não puderem ser representados pelo contrato excelPlan, devolva operations: [] e explique qual requisito de dados impede o plano. Requisitos de apresentação nunca são motivo de rejeição nesta etapa. O navegador executará localmente o plano sobre os dados do JSON e carregará o JSON resultante.\n'+JSON.stringify({schema:excelSchema(book),contract});
+        const response=await assistantMeteredFetch('/api/wordex',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:'Planeje exclusivamente os dados necessários para o relatório descrito a seguir. Retorne uma operação excelPlan; planeje também a formatação dos valores em formats; ignore apenas instruções de layout visual, que serão atendidas na etapa 2. Não rejeite o plano por essas instruções. Pedido original do relatório: '+prompt,context}),signal:AbortSignal.timeout(1860000)});const result=await response.json();if(!response.ok)throw Error(result.error||'Falha ao planejar Excel.');if(!Array.isArray(result.operations)||result.operations.length!==1||result.operations[0].op!=='excelPlan')throw Error(result.message||'A IA não retornou um plano Excel.');return {data:excelBuild(book,result.operations[0]),report:result.operations[0].report!==false};
+    }
+    excelButton.addEventListener('click',()=>{if(!assistantRequestBusy)excelFile.click();});
+    excelFile.addEventListener('change',async()=>{
+        const f=excelFile.files[0];excelFile.value='';if(!f||assistantRequestBusy)return;
+        assistantRequestBusy=true;runButton.disabled=true;excelButton.disabled=true;
+        const token=++mergeLoadToken;
+        try{
+            const book=await excelRead(f);
+            const parsed=excelToJson(book);
+            if(!excelLoadData(parsed,f.name,token))throw Error('A fonte de dados mudou durante a importação.');
+            addAssistantMessage('assistant','Dados do Excel importados: '+mergeFilename+'. Abas: '+Object.keys(book.sheets).join(', ')+'.');
+        }catch(e){addAssistantMessage('assistant','Erro Excel: '+e.message);alert('Não foi possível importar o Excel: '+e.message);}
+        finally{assistantRequestBusy=false;runButton.disabled=false;excelButton.disabled=false;restoreDocumentSelection();}
+    });
+
+    // Retry only errors raised before any document operation is executed.
+    async function aiExecuteWithCorrection(commands, prompt, context) {
+        const maxAttempts = 2;
+        for (let attempt = 1; ; attempt++) {
+            if (context !== null && context !== buildContext()) throw Error('O contexto do documento mudou durante a consulta. Envie o pedido novamente.');
+            try { return await aiExecute(commands); }
+            catch (error) {
+                if (context === null || !error.wordexPreValidation || attempt >= maxAttempts) throw error;
+                addAssistantMessage('assistant', `Validação rejeitou os comandos. Corrigindo automaticamente (${attempt + 1}/${maxAttempts})… ${error.message}`);
+                const correction = 'PEDIDO ORIGINAL:\n' + prompt + '\n\nRESPOSTA ANTERIOR REJEITADA (nenhuma operação foi executada):\n' + JSON.stringify(commands) + '\n\nERRO EXATO DO VALIDADOR WORDEX:\n' + error.message + '\n\nOPERAÇÃO REJEITADA APÓS NORMALIZAÇÃO:\n' + JSON.stringify(error.rejected) + '\n\nFORMATO ESPERADO E OPÇÕES VÁLIDAS:\n' + JSON.stringify(aiCorrectionExpected(error.rejected)) + '\n\nCorrija o erro indicado respeitando o contrato e os dados do contexto. Retorne a lista COMPLETA de operações corrigidas para o pedido original, preservando os demais requisitos. Não invente campos, grupos ou coleções. Não retorne apenas a operação corrigida.';
+                const response = await assistantMeteredFetch('/api/wordex', {
+                    method: 'POST', headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({prompt: correction, context}), signal: AbortSignal.timeout(1860000)
+                });
+                const result = await response.json();
+                if (!response.ok) throw Error(result.error || 'Falha na comunicação com a IA durante a correção.');
+                if (!Array.isArray(result.operations) || !result.operations.length) throw Error(result.message || 'A IA não retornou operações corrigidas.');
+                if (result.operations.some(c => c?.op === 'createExcel' || c?.op === 'excelPlan')) throw Error('A correção deve conter somente operações de edição do documento.');
+                commands = result.operations;
+            }
+        }
+    }
+
+    // Contabilidade de todas as consultas de um pedido, inclusive planejamento e correção.
+    let assistantUsage = null;
+    const assistantSession = {calls:0,input:0,output:0,missing:0};
+    async function assistantMeteredFetch(url, options) {
+        const meter = assistantUsage;
+        if (meter) meter.calls++;
+        let u;
+        try {
+            const response = await fetch(url, options);
+            try { u = (await response.clone().json()).usage; } catch (_) {}
+            return response;
+        } finally {
+            if (meter) {
+                if (Number.isFinite(u?.inputTokens) && Number.isFinite(u?.outputTokens)) {
+                    meter.input += u.inputTokens; meter.output += u.outputTokens;
+                } else meter.missing++;
+            }
+        }
+    }
+    function assistantUsageSummary(m) {
+        for (const k of Object.keys(assistantSession)) assistantSession[k] += m[k];
+        const n = v => v.toLocaleString('pt-BR');
+        const partial = x => x.missing ? ' (contagem parcial)' : '';
+        return 'Consultas: '+n(m.calls)+' | Tokens de entrada: '+n(m.input)+' | Saída: '+n(m.output)+' | Total do pedido: '+n(m.input+m.output)+partial(m)+' | Total da sessão: '+n(assistantSession.input+assistantSession.output)+partial(assistantSession);
+    }
+    let assistantRequestBusy = false;
+    async function runAssistantCommand(text) {
+        const prompt = (text || '').trim();
+        if (!prompt || assistantRequestBusy) return;
+        if (!prompt.startsWith('[') && mergeData === null && !excelCreateRequested(prompt)) {
+            if (!window.confirm('Nenhum dado está carregado. Deseja prosseguir com a criação ou edição de um documento estático?')) {
+                input.value = text;
+                input.focus();
+                return;
+            }
+        }
+        assistantRequestBusy = true; runButton.disabled = true; hintButton.disabled = true; historyButton.disabled = true;
+        assistantUsage = {calls:0,input:0,output:0,missing:0};
+        const requestStartedAt = new Date();
+        const requestStartedTick = performance.now();
+        const requestClock = date => date.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false});
+        addAssistantMessage('user', prompt);
+        try {
+            addAssistantMessage('assistant', 'Início: ' + requestClock(requestStartedAt));
+            if (['http:', 'https:'].includes(location.protocol)) {
+                try { await historyRequest(prompt); } catch(e) { addAssistantMessage('assistant','Não foi possível salvar o pedido no histórico: '+e.message); }
+            }
+            let commands, retryContext = null;
+            if (prompt.startsWith('[')) {
+                commands = JSON.parse(prompt);
+            } else {
+                if (!['http:', 'https:'].includes(location.protocol)) throw Error('Abra o Wordex pelo servidor local (wordex.bat) para usar a IA.');
+                addAssistantMessage('assistant', 'Consultando a IA…');
+                const creatingExcel = excelCreateRequested(prompt);
+                if (!creatingExcel && !prompt.startsWith('[')) {
+                    const book=excelSourceFromJson(mergeData);
+                    if(book){
+                        const token=mergeLoadToken;
+                        const planned=await excelPlanRequest(book,prompt);
+                        if(token!==mergeLoadToken)throw Error('A fonte de dados mudou durante a consulta.');
+                        mergeLoadJson(planned.data,mergeFilename,++mergeLoadToken);
+                        if(!planned.report){addAssistantMessage('assistant','Dados estruturados e carregados conforme o pedido.');return;}
+                        addAssistantMessage('assistant','Dados estruturados conforme o pedido. Gerando o relatório…');
+                    }
+                }
+                const sourceToken=mergeLoadToken;
+                const context = creatingExcel ? 'ETAPA DE CRIAÇÃO DE EXCEL. ' + excelCreateContract : buildContext();
+                const response = await assistantMeteredFetch('/api/wordex', {
+                    method: 'POST', headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({prompt, context}), signal: AbortSignal.timeout(1860000)
+                });
+                const result = await response.json();
+                if (!response.ok) throw Error(result.error || 'Falha na comunicação com a IA.');
+                if (!Array.isArray(result.operations)) throw Error('Resposta da IA inválida.');
+                if (!result.operations.length) { addAssistantMessage('assistant', result.message || 'Nenhuma operação proposta.'); return; }
+                commands = result.operations;
+                if (commands.some(c=>c?.op==='createExcel')&&sourceToken!==mergeLoadToken)throw Error('A fonte de dados mudou durante a consulta.');
+                if (!creatingExcel && context !== buildContext()) throw Error('O contexto do documento mudou durante a consulta. Envie o pedido novamente.');
+                if (!creatingExcel) retryContext = context;
+            }
+            if (commands.some(c=>c?.op==='createExcel')) {
+                if(commands.length!==1||commands[0].op!=='createExcel')throw Error('A criação de Excel deve ser uma operação exclusiva.');
+                const file=excelCreateFile(commands[0]);
+                const parsed=excelPlanToJson(commands[0]);
+                if(!excelLoadData(parsed,file.filename,++mergeLoadToken))throw Error('Não foi possível carregar os dados gerados.');
+                addAssistantMessage('assistant','Dados carregados: '+mergeFilename+' ('+commands[0].sheets.length+' aba(s)).');
+                try{excelDownload(file);addAssistantMessage('assistant','Planilha gerada: '+file.filename+'. Download oferecido.');}
+                catch(e){addAssistantMessage('assistant','Não foi possível oferecer o download do Excel: '+e.message+'. Os dados permanecem carregados.');}
+                return;
+            }
+            const result = await aiExecuteWithCorrection(commands, prompt, retryContext);
+            addAssistantMessage('assistant', result.completed + ' operação(ões) executada(s).');
+        } catch (e) { addAssistantMessage('assistant', 'Erro: ' + e.message); }
+        finally {
+            const elapsed = Math.max(0, Math.floor((performance.now() - requestStartedTick) / 1000));
+            const duration = [Math.floor(elapsed / 3600), Math.floor(elapsed / 60) % 60, elapsed % 60].map(v => String(v).padStart(2, '0')).join(':');
+            assistantRequestBusy = false; runButton.disabled = false; hintButton.disabled = false; historyButton.disabled = false;
+            if (assistantUsage) { addAssistantMessage('assistant', assistantUsageSummary(assistantUsage)); assistantUsage = null; }
+            addAssistantMessage('assistant', 'Fim: ' + requestClock(new Date()) + ' | Tempo decorrido: ' + duration);
+        }
+    }
     function seedConversation() {
         messages.innerHTML = '';
-        addAssistantMessage('assistant', 'Sou o assistente do Wordex. Já posso ser recolhido, copiar o contexto do documento e executar alguns comandos locais. Depois você poderá ligar aqui um backend real de IA.');
+        addAssistantMessage('assistant', 'Wordex v228. Você também pode pedir a criação de uma planilha Excel. Digite o que deseja criar ou modificar. Com dados carregados posso usar campos, tabelas dinâmicas e gráficos existentes. Sem dados carregados posso criar documentos estáticos e usar macros sistêmicas. Exemplo testa o motor local sem consumir a API.');
     }
 
     openButton.addEventListener('click', () => setAssistantCollapsed(false));
@@ -8930,13 +10056,27 @@ ${JSON.stringify(context, null, 2)}`;
     clearButton.addEventListener('click', seedConversation);
     contextButton.addEventListener('click', copyContext);
     hintButton.addEventListener('click', () => {
-        input.value = 'Abra a inserção de tabela e depois copie o contexto do documento.';
+        const header = aiHeaderExample();
+        let body = {op:'paragraph',section:'body',text:'Conteúdo do relatório.'};
+        if (mergeData !== null && mergePaths(Array.isArray(mergeData) ? mergeData : [mergeData]).some(x => JSON.stringify(x.path) === '["Clientes","Produtos"]')) {
+            const demo = {op:'dynamicTable',section:'body',path:['Clientes','Produtos'],fields:['Nome','Preço','Quantidade'],groups:[{fields:['Nome'],subtotal:'TotaisProdutos',pageBreak:false,repeatHeader:true}],total:'TotaisProdutosGerais'};
+            try { aiDynamicConfig(demo); header.cells[0][1] = 'Relatório de Produtos por Cliente'; body = demo; } catch {}
+        }
+        const already = [...aiSection('header').querySelectorAll('table')].some(t => /\{\{@PageNumber\}\}/.test(t.textContent) && /\{\{@PageCount\}\}/.test(t.textContent));
+        const commands = already ? [body] : [header,body];
+        if (mergeData !== null) {
+            const graph = {op:'chart',section:'body',chartType:'bar',title:'Soma dos preços por cliente',source:'TotaisProdutosGrafico',category:'ClienteNome',series:[{field:'PreçoSum'}],align:'center',widthCm:12};
+            try { aiChartConfig(graph); commands.push(graph); } catch {}
+        }
+        input.value = JSON.stringify(commands,null,2);
         input.focus();
         input.setSelectionRange(input.value.length, input.value.length);
     });
     runButton.addEventListener('click', () => {
-        runAssistantCommand(input.value);
+        if (assistantRequestBusy) return;
+        const request = input.value;
         input.value = '';
+        runAssistantCommand(request);
     });
     input.addEventListener('keydown', event => {
         if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {

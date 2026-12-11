@@ -1,0 +1,65 @@
+[
+  {
+    "Name": "OpenAI",
+    "BaseUrl": "https://api.openai.com/v1",
+    "Protocol": "openai",
+    "Model": "gpt-4.1-mini",
+    "RequiresApiKey": true,
+    "KeyEnv": "OPENAI_API_KEY",
+    "ApiKeyUrl": "https://platform.openai.com/api-keys"
+  },
+  {
+    "Name": "Google Gemini",
+    "BaseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "Protocol": "openai",
+    "Model": "",
+    "RequiresApiKey": true,
+    "KeyEnv": "GEMINI_API_KEY",
+    "ApiKeyUrl": "https://aistudio.google.com/app/apikey"
+  },
+  {
+    "Name": "Anthropic Claude",
+    "BaseUrl": "https://api.anthropic.com/v1",
+    "Protocol": "anthropic",
+    "Model": "",
+    "RequiresApiKey": true,
+    "KeyEnv": "ANTHROPIC_API_KEY",
+    "ApiKeyUrl": "https://platform.claude.com/settings/keys"
+  },
+  {
+    "Name": "DeepSeek",
+    "BaseUrl": "https://api.deepseek.com",
+    "Protocol": "openai",
+    "Model": "deepseek-flash",
+    "RequiresApiKey": true,
+    "KeyEnv": "DEEPSEEK_API_KEY",
+    "ApiKeyUrl": "https://platform.deepseek.com/api_keys"
+  },
+  {
+    "Name": "Groq",
+    "BaseUrl": "https://api.groq.com/openai/v1",
+    "Protocol": "openai",
+    "Model": "openai/gpt-oss-120b",
+    "RequiresApiKey": true,
+    "KeyEnv": "GROQ_API_KEY",
+    "ApiKeyUrl": "https://console.groq.com/keys"
+  },
+  {
+    "Name": "OpenRouter",
+    "BaseUrl": "https://openrouter.ai/api/v1",
+    "Protocol": "openai",
+    "Model": "",
+    "RequiresApiKey": true,
+    "KeyEnv": "OPENROUTER_API_KEY",
+    "ApiKeyUrl": "https://openrouter.ai/settings/keys"
+  },
+  {
+    "Name": "Ollama (local)",
+    "BaseUrl": "http://127.0.0.1:11434/v1",
+    "Protocol": "openai",
+    "Model": "",
+    "RequiresApiKey": false,
+    "KeyEnv": "",
+    "ApiKeyUrl": ""
+  }
+]

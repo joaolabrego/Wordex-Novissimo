@@ -1,0 +1,2921 @@
+[
+  {
+    "Clientes": {
+      "Kind": "details",
+      "ExcelHeaders": [
+        "Código",
+        "Nome",
+        "Cidade",
+        "Estado"
+      ],
+      "ExcelFormats": {
+        "Código": "integer",
+        "Nome": "general",
+        "Cidade": "general",
+        "Estado": "general"
+      },
+      "Items": [
+        {
+          "Código": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1",
+            "RawValue": 1
+          },
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Empresa Alpha Ltda",
+            "RawValue": "Empresa Alpha Ltda"
+          },
+          "Cidade": {
+            "Alignment": "left",
+            "Value": "São Paulo",
+            "RawValue": "São Paulo"
+          },
+          "Estado": {
+            "Alignment": "left",
+            "Value": "SP",
+            "RawValue": "SP"
+          }
+        },
+        {
+          "Código": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "2",
+            "RawValue": 2
+          },
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Beta Comercial S.A.",
+            "RawValue": "Beta Comercial S.A."
+          },
+          "Cidade": {
+            "Alignment": "left",
+            "Value": "Rio de Janeiro",
+            "RawValue": "Rio de Janeiro"
+          },
+          "Estado": {
+            "Alignment": "left",
+            "Value": "RJ",
+            "RawValue": "RJ"
+          }
+        },
+        {
+          "Código": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "3",
+            "RawValue": 3
+          },
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Gama Tecnologia",
+            "RawValue": "Gama Tecnologia"
+          },
+          "Cidade": {
+            "Alignment": "left",
+            "Value": "Belo Horizonte",
+            "RawValue": "Belo Horizonte"
+          },
+          "Estado": {
+            "Alignment": "left",
+            "Value": "MG",
+            "RawValue": "MG"
+          }
+        },
+        {
+          "Código": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "4",
+            "RawValue": 4
+          },
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Delta Distribuidora",
+            "RawValue": "Delta Distribuidora"
+          },
+          "Cidade": {
+            "Alignment": "left",
+            "Value": "Curitiba",
+            "RawValue": "Curitiba"
+          },
+          "Estado": {
+            "Alignment": "left",
+            "Value": "PR",
+            "RawValue": "PR"
+          }
+        },
+        {
+          "Código": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "5",
+            "RawValue": 5
+          },
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Epsilon Serviços",
+            "RawValue": "Epsilon Serviços"
+          },
+          "Cidade": {
+            "Alignment": "left",
+            "Value": "Porto Alegre",
+            "RawValue": "Porto Alegre"
+          },
+          "Estado": {
+            "Alignment": "left",
+            "Value": "RS",
+            "RawValue": "RS"
+          }
+        },
+        {
+          "Código": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "6",
+            "RawValue": 6
+          },
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Zeta Indústria",
+            "RawValue": "Zeta Indústria"
+          },
+          "Cidade": {
+            "Alignment": "left",
+            "Value": "Salvador",
+            "RawValue": "Salvador"
+          },
+          "Estado": {
+            "Alignment": "left",
+            "Value": "BA",
+            "RawValue": "BA"
+          }
+        },
+        {
+          "Código": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "7",
+            "RawValue": 7
+          },
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Eta Logística",
+            "RawValue": "Eta Logística"
+          },
+          "Cidade": {
+            "Alignment": "left",
+            "Value": "Brasília",
+            "RawValue": "Brasília"
+          },
+          "Estado": {
+            "Alignment": "left",
+            "Value": "DF",
+            "RawValue": "DF"
+          }
+        },
+        {
+          "Código": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "8",
+            "RawValue": 8
+          },
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Theta Varejo",
+            "RawValue": "Theta Varejo"
+          },
+          "Cidade": {
+            "Alignment": "left",
+            "Value": "Fortaleza",
+            "RawValue": "Fortaleza"
+          },
+          "Estado": {
+            "Alignment": "left",
+            "Value": "CE",
+            "RawValue": "CE"
+          }
+        },
+        {
+          "Código": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "9",
+            "RawValue": 9
+          },
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Iota Consultoria",
+            "RawValue": "Iota Consultoria"
+          },
+          "Cidade": {
+            "Alignment": "left",
+            "Value": "Recife",
+            "RawValue": "Recife"
+          },
+          "Estado": {
+            "Alignment": "left",
+            "Value": "PE",
+            "RawValue": "PE"
+          }
+        },
+        {
+          "Código": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "10",
+            "RawValue": 10
+          },
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Kappa Soluções",
+            "RawValue": "Kappa Soluções"
+          },
+          "Cidade": {
+            "Alignment": "left",
+            "Value": "Campinas",
+            "RawValue": "Campinas"
+          },
+          "Estado": {
+            "Alignment": "left",
+            "Value": "SP",
+            "RawValue": "SP"
+          }
+        }
+      ]
+    },
+    "Produtos": {
+      "Kind": "details",
+      "ExcelHeaders": [
+        "Código",
+        "Produto",
+        "Categoria",
+        "Preço Unitário"
+      ],
+      "ExcelFormats": {
+        "Código": "integer",
+        "Produto": "general",
+        "Categoria": "general",
+        "Preço Unitário": "currency"
+      },
+      "Items": [
+        {
+          "Código": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "101",
+            "RawValue": 101
+          },
+          "Produto": {
+            "Alignment": "left",
+            "Value": "Notebook Pro 15",
+            "RawValue": "Notebook Pro 15"
+          },
+          "Categoria": {
+            "Alignment": "left",
+            "Value": "Eletrônicos",
+            "RawValue": "Eletrônicos"
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 4.500,00",
+            "RawValue": 4500
+          }
+        },
+        {
+          "Código": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "102",
+            "RawValue": 102
+          },
+          "Produto": {
+            "Alignment": "left",
+            "Value": "Mouse Sem Fio",
+            "RawValue": "Mouse Sem Fio"
+          },
+          "Categoria": {
+            "Alignment": "left",
+            "Value": "Periféricos",
+            "RawValue": "Periféricos"
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 89,90",
+            "RawValue": 89.9
+          }
+        },
+        {
+          "Código": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "103",
+            "RawValue": 103
+          },
+          "Produto": {
+            "Alignment": "left",
+            "Value": "Teclado Mecânico",
+            "RawValue": "Teclado Mecânico"
+          },
+          "Categoria": {
+            "Alignment": "left",
+            "Value": "Periféricos",
+            "RawValue": "Periféricos"
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 250,00",
+            "RawValue": 250
+          }
+        },
+        {
+          "Código": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "104",
+            "RawValue": 104
+          },
+          "Produto": {
+            "Alignment": "left",
+            "Value": "Monitor 24 IPS",
+            "RawValue": "Monitor 24 IPS"
+          },
+          "Categoria": {
+            "Alignment": "left",
+            "Value": "Monitores",
+            "RawValue": "Monitores"
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 899,00",
+            "RawValue": 899
+          }
+        },
+        {
+          "Código": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "105",
+            "RawValue": 105
+          },
+          "Produto": {
+            "Alignment": "left",
+            "Value": "Cadeira Ergonômica",
+            "RawValue": "Cadeira Ergonômica"
+          },
+          "Categoria": {
+            "Alignment": "left",
+            "Value": "Móveis",
+            "RawValue": "Móveis"
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 1.200,00",
+            "RawValue": 1200
+          }
+        },
+        {
+          "Código": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "106",
+            "RawValue": 106
+          },
+          "Produto": {
+            "Alignment": "left",
+            "Value": "Mesa para Escritório",
+            "RawValue": "Mesa para Escritório"
+          },
+          "Categoria": {
+            "Alignment": "left",
+            "Value": "Móveis",
+            "RawValue": "Móveis"
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 650,00",
+            "RawValue": 650
+          }
+        },
+        {
+          "Código": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "107",
+            "RawValue": 107
+          },
+          "Produto": {
+            "Alignment": "left",
+            "Value": "Headset USB",
+            "RawValue": "Headset USB"
+          },
+          "Categoria": {
+            "Alignment": "left",
+            "Value": "Áudio",
+            "RawValue": "Áudio"
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 199,90",
+            "RawValue": 199.9
+          }
+        },
+        {
+          "Código": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "108",
+            "RawValue": 108
+          },
+          "Produto": {
+            "Alignment": "left",
+            "Value": "Webcam Full HD",
+            "RawValue": "Webcam Full HD"
+          },
+          "Categoria": {
+            "Alignment": "left",
+            "Value": "Periféricos",
+            "RawValue": "Periféricos"
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 320,00",
+            "RawValue": 320
+          }
+        },
+        {
+          "Código": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "109",
+            "RawValue": 109
+          },
+          "Produto": {
+            "Alignment": "left",
+            "Value": "Impressora Laser",
+            "RawValue": "Impressora Laser"
+          },
+          "Categoria": {
+            "Alignment": "left",
+            "Value": "Escritório",
+            "RawValue": "Escritório"
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 1.450,00",
+            "RawValue": 1450
+          }
+        },
+        {
+          "Código": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "110",
+            "RawValue": 110
+          },
+          "Produto": {
+            "Alignment": "left",
+            "Value": "Suporte para Monitor",
+            "RawValue": "Suporte para Monitor"
+          },
+          "Categoria": {
+            "Alignment": "left",
+            "Value": "Acessórios",
+            "RawValue": "Acessórios"
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 115,00",
+            "RawValue": 115
+          }
+        },
+        {
+          "Código": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "111",
+            "RawValue": 111
+          },
+          "Produto": {
+            "Alignment": "left",
+            "Value": "HD Externo 1TB",
+            "RawValue": "HD Externo 1TB"
+          },
+          "Categoria": {
+            "Alignment": "left",
+            "Value": "Armazenamento",
+            "RawValue": "Armazenamento"
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 350,00",
+            "RawValue": 350
+          }
+        },
+        {
+          "Código": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "112",
+            "RawValue": 112
+          },
+          "Produto": {
+            "Alignment": "left",
+            "Value": "SSD NVMe 500GB",
+            "RawValue": "SSD NVMe 500GB"
+          },
+          "Categoria": {
+            "Alignment": "left",
+            "Value": "Armazenamento",
+            "RawValue": "Armazenamento"
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 280,00",
+            "RawValue": 280
+          }
+        },
+        {
+          "Código": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "113",
+            "RawValue": 113
+          },
+          "Produto": {
+            "Alignment": "left",
+            "Value": "Roteador Wi-Fi 6",
+            "RawValue": "Roteador Wi-Fi 6"
+          },
+          "Categoria": {
+            "Alignment": "left",
+            "Value": "Redes",
+            "RawValue": "Redes"
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 420,00",
+            "RawValue": 420
+          }
+        },
+        {
+          "Código": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "114",
+            "RawValue": 114
+          },
+          "Produto": {
+            "Alignment": "left",
+            "Value": "Nobreak 600VA",
+            "RawValue": "Nobreak 600VA"
+          },
+          "Categoria": {
+            "Alignment": "left",
+            "Value": "Energia",
+            "RawValue": "Energia"
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 580,00",
+            "RawValue": 580
+          }
+        },
+        {
+          "Código": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "115",
+            "RawValue": 115
+          },
+          "Produto": {
+            "Alignment": "left",
+            "Value": "Cabo HDMI 2m",
+            "RawValue": "Cabo HDMI 2m"
+          },
+          "Categoria": {
+            "Alignment": "left",
+            "Value": "Cabos",
+            "RawValue": "Cabos"
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 35,00",
+            "RawValue": 35
+          }
+        },
+        {
+          "Código": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "116",
+            "RawValue": 116
+          },
+          "Produto": {
+            "Alignment": "left",
+            "Value": "Hub USB-C",
+            "RawValue": "Hub USB-C"
+          },
+          "Categoria": {
+            "Alignment": "left",
+            "Value": "Acessórios",
+            "RawValue": "Acessórios"
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 149,00",
+            "RawValue": 149
+          }
+        },
+        {
+          "Código": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "117",
+            "RawValue": 117
+          },
+          "Produto": {
+            "Alignment": "left",
+            "Value": "Luminária de Mesa LED",
+            "RawValue": "Luminária de Mesa LED"
+          },
+          "Categoria": {
+            "Alignment": "left",
+            "Value": "Iluminação",
+            "RawValue": "Iluminação"
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 89,00",
+            "RawValue": 89
+          }
+        },
+        {
+          "Código": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "118",
+            "RawValue": 118
+          },
+          "Produto": {
+            "Alignment": "left",
+            "Value": "Adaptador Bluetooth",
+            "RawValue": "Adaptador Bluetooth"
+          },
+          "Categoria": {
+            "Alignment": "left",
+            "Value": "Acessórios",
+            "RawValue": "Acessórios"
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 45,00",
+            "RawValue": 45
+          }
+        },
+        {
+          "Código": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "119",
+            "RawValue": 119
+          },
+          "Produto": {
+            "Alignment": "left",
+            "Value": "Mochila para Notebook",
+            "RawValue": "Mochila para Notebook"
+          },
+          "Categoria": {
+            "Alignment": "left",
+            "Value": "Acessórios",
+            "RawValue": "Acessórios"
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 180,00",
+            "RawValue": 180
+          }
+        },
+        {
+          "Código": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "120",
+            "RawValue": 120
+          },
+          "Produto": {
+            "Alignment": "left",
+            "Value": "Filtro de Linha 6 Tomadas",
+            "RawValue": "Filtro de Linha 6 Tomadas"
+          },
+          "Categoria": {
+            "Alignment": "left",
+            "Value": "Energia",
+            "RawValue": "Energia"
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 65,00",
+            "RawValue": 65
+          }
+        }
+      ]
+    },
+    "Vendas": {
+      "Kind": "details",
+      "ExcelHeaders": [
+        "Código da Venda",
+        "Data",
+        "Código do Cliente",
+        "Código do Produto",
+        "Quantidade",
+        "Preço Unitário",
+        "Valor Total"
+      ],
+      "ExcelFormats": {
+        "Código da Venda": "integer",
+        "Data": "date",
+        "Código do Cliente": "integer",
+        "Código do Produto": "integer",
+        "Quantidade": "integer",
+        "Preço Unitário": "currency",
+        "Valor Total": "currency"
+      },
+      "Items": [
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.001",
+            "RawValue": 1001
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "05/01/2024",
+            "RawValue": "2024-01-05"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1",
+            "RawValue": 1
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "101",
+            "RawValue": 101
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "2",
+            "RawValue": 2
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 4.500,00",
+            "RawValue": 4500
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 9.000,00",
+            "RawValue": 9000
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.002",
+            "RawValue": 1002
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "06/01/2024",
+            "RawValue": "2024-01-06"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "2",
+            "RawValue": 2
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "102",
+            "RawValue": 102
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "5",
+            "RawValue": 5
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 89,90",
+            "RawValue": 89.9
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 449,50",
+            "RawValue": 449.5
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.003",
+            "RawValue": 1003
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "07/01/2024",
+            "RawValue": "2024-01-07"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "3",
+            "RawValue": 3
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "103",
+            "RawValue": 103
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "3",
+            "RawValue": 3
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 250,00",
+            "RawValue": 250
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 750,00",
+            "RawValue": 750
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.004",
+            "RawValue": 1004
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "08/01/2024",
+            "RawValue": "2024-01-08"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "4",
+            "RawValue": 4
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "104",
+            "RawValue": 104
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1",
+            "RawValue": 1
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 899,00",
+            "RawValue": 899
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 899,00",
+            "RawValue": 899
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.005",
+            "RawValue": 1005
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "09/01/2024",
+            "RawValue": "2024-01-09"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "5",
+            "RawValue": 5
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "105",
+            "RawValue": 105
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "4",
+            "RawValue": 4
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 1.200,00",
+            "RawValue": 1200
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 4.800,00",
+            "RawValue": 4800
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.006",
+            "RawValue": 1006
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "10/01/2024",
+            "RawValue": "2024-01-10"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "6",
+            "RawValue": 6
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "106",
+            "RawValue": 106
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "2",
+            "RawValue": 2
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 650,00",
+            "RawValue": 650
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 1.300,00",
+            "RawValue": 1300
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.007",
+            "RawValue": 1007
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "11/01/2024",
+            "RawValue": "2024-01-11"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "7",
+            "RawValue": 7
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "107",
+            "RawValue": 107
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "10",
+            "RawValue": 10
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 199,90",
+            "RawValue": 199.9
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 1.999,00",
+            "RawValue": 1999
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.008",
+            "RawValue": 1008
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "12/01/2024",
+            "RawValue": "2024-01-12"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "8",
+            "RawValue": 8
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "108",
+            "RawValue": 108
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "3",
+            "RawValue": 3
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 320,00",
+            "RawValue": 320
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 960,00",
+            "RawValue": 960
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.009",
+            "RawValue": 1009
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "13/01/2024",
+            "RawValue": "2024-01-13"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "9",
+            "RawValue": 9
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "109",
+            "RawValue": 109
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1",
+            "RawValue": 1
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 1.450,00",
+            "RawValue": 1450
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 1.450,00",
+            "RawValue": 1450
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.010",
+            "RawValue": 1010
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "14/01/2024",
+            "RawValue": "2024-01-14"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "10",
+            "RawValue": 10
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "110",
+            "RawValue": 110
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "5",
+            "RawValue": 5
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 115,00",
+            "RawValue": 115
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 575,00",
+            "RawValue": 575
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.011",
+            "RawValue": 1011
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "15/01/2024",
+            "RawValue": "2024-01-15"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1",
+            "RawValue": 1
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "111",
+            "RawValue": 111
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "2",
+            "RawValue": 2
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 350,00",
+            "RawValue": 350
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 700,00",
+            "RawValue": 700
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.012",
+            "RawValue": 1012
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "16/01/2024",
+            "RawValue": "2024-01-16"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "2",
+            "RawValue": 2
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "112",
+            "RawValue": 112
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "4",
+            "RawValue": 4
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 280,00",
+            "RawValue": 280
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 1.120,00",
+            "RawValue": 1120
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.013",
+            "RawValue": 1013
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "17/01/2024",
+            "RawValue": "2024-01-17"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "3",
+            "RawValue": 3
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "113",
+            "RawValue": 113
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1",
+            "RawValue": 1
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 420,00",
+            "RawValue": 420
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 420,00",
+            "RawValue": 420
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.014",
+            "RawValue": 1014
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "18/01/2024",
+            "RawValue": "2024-01-18"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "4",
+            "RawValue": 4
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "114",
+            "RawValue": 114
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "2",
+            "RawValue": 2
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 580,00",
+            "RawValue": 580
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 1.160,00",
+            "RawValue": 1160
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.015",
+            "RawValue": 1015
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "19/01/2024",
+            "RawValue": "2024-01-19"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "5",
+            "RawValue": 5
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "115",
+            "RawValue": 115
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "10",
+            "RawValue": 10
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 35,00",
+            "RawValue": 35
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 350,00",
+            "RawValue": 350
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.016",
+            "RawValue": 1016
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "20/01/2024",
+            "RawValue": "2024-01-20"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "6",
+            "RawValue": 6
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "116",
+            "RawValue": 116
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "3",
+            "RawValue": 3
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 149,00",
+            "RawValue": 149
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 447,00",
+            "RawValue": 447
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.017",
+            "RawValue": 1017
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "21/01/2024",
+            "RawValue": "2024-01-21"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "7",
+            "RawValue": 7
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "117",
+            "RawValue": 117
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "4",
+            "RawValue": 4
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 89,00",
+            "RawValue": 89
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 356,00",
+            "RawValue": 356
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.018",
+            "RawValue": 1018
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "22/01/2024",
+            "RawValue": "2024-01-22"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "8",
+            "RawValue": 8
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "118",
+            "RawValue": 118
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "5",
+            "RawValue": 5
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 45,00",
+            "RawValue": 45
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 225,00",
+            "RawValue": 225
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.019",
+            "RawValue": 1019
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "23/01/2024",
+            "RawValue": "2024-01-23"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "9",
+            "RawValue": 9
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "119",
+            "RawValue": 119
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "2",
+            "RawValue": 2
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 180,00",
+            "RawValue": 180
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 360,00",
+            "RawValue": 360
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.020",
+            "RawValue": 1020
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "24/01/2024",
+            "RawValue": "2024-01-24"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "10",
+            "RawValue": 10
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "120",
+            "RawValue": 120
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "6",
+            "RawValue": 6
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 65,00",
+            "RawValue": 65
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 390,00",
+            "RawValue": 390
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.021",
+            "RawValue": 1021
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "25/01/2024",
+            "RawValue": "2024-01-25"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1",
+            "RawValue": 1
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "102",
+            "RawValue": 102
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "10",
+            "RawValue": 10
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 89,90",
+            "RawValue": 89.9
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 899,00",
+            "RawValue": 899
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.022",
+            "RawValue": 1022
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "26/01/2024",
+            "RawValue": "2024-01-26"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "2",
+            "RawValue": 2
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "104",
+            "RawValue": 104
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "2",
+            "RawValue": 2
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 899,00",
+            "RawValue": 899
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 1.798,00",
+            "RawValue": 1798
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.023",
+            "RawValue": 1023
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "27/01/2024",
+            "RawValue": "2024-01-27"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "3",
+            "RawValue": 3
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "101",
+            "RawValue": 101
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1",
+            "RawValue": 1
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 4.500,00",
+            "RawValue": 4500
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 4.500,00",
+            "RawValue": 4500
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.024",
+            "RawValue": 1024
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "28/01/2024",
+            "RawValue": "2024-01-28"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "4",
+            "RawValue": 4
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "105",
+            "RawValue": 105
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1",
+            "RawValue": 1
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 1.200,00",
+            "RawValue": 1200
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 1.200,00",
+            "RawValue": 1200
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.025",
+            "RawValue": 1025
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "29/01/2024",
+            "RawValue": "2024-01-29"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "5",
+            "RawValue": 5
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "107",
+            "RawValue": 107
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "2",
+            "RawValue": 2
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 199,90",
+            "RawValue": 199.9
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 399,80",
+            "RawValue": 399.8
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.026",
+            "RawValue": 1026
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "30/01/2024",
+            "RawValue": "2024-01-30"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "6",
+            "RawValue": 6
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "109",
+            "RawValue": 109
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "2",
+            "RawValue": 2
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 1.450,00",
+            "RawValue": 1450
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 2.900,00",
+            "RawValue": 2900
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.027",
+            "RawValue": 1027
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "31/01/2024",
+            "RawValue": "2024-01-31"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "7",
+            "RawValue": 7
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "111",
+            "RawValue": 111
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "3",
+            "RawValue": 3
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 350,00",
+            "RawValue": 350
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 1.050,00",
+            "RawValue": 1050
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.028",
+            "RawValue": 1028
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "01/02/2024",
+            "RawValue": "2024-02-01"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "8",
+            "RawValue": 8
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "113",
+            "RawValue": 113
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "2",
+            "RawValue": 2
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 420,00",
+            "RawValue": 420
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 840,00",
+            "RawValue": 840
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.029",
+            "RawValue": 1029
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "02/02/2024",
+            "RawValue": "2024-02-02"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "9",
+            "RawValue": 9
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "115",
+            "RawValue": 115
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "8",
+            "RawValue": 8
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 35,00",
+            "RawValue": 35
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 280,00",
+            "RawValue": 280
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.030",
+            "RawValue": 1030
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "03/02/2024",
+            "RawValue": "2024-02-03"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "10",
+            "RawValue": 10
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "117",
+            "RawValue": 117
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "3",
+            "RawValue": 3
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 89,00",
+            "RawValue": 89
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 267,00",
+            "RawValue": 267
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.031",
+            "RawValue": 1031
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "04/02/2024",
+            "RawValue": "2024-02-04"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1",
+            "RawValue": 1
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "103",
+            "RawValue": 103
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "4",
+            "RawValue": 4
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 250,00",
+            "RawValue": 250
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 1.000,00",
+            "RawValue": 1000
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.032",
+            "RawValue": 1032
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "05/02/2024",
+            "RawValue": "2024-02-05"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "2",
+            "RawValue": 2
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "106",
+            "RawValue": 106
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1",
+            "RawValue": 1
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 650,00",
+            "RawValue": 650
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 650,00",
+            "RawValue": 650
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.033",
+            "RawValue": 1033
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "06/02/2024",
+            "RawValue": "2024-02-06"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "3",
+            "RawValue": 3
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "108",
+            "RawValue": 108
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "2",
+            "RawValue": 2
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 320,00",
+            "RawValue": 320
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 640,00",
+            "RawValue": 640
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.034",
+            "RawValue": 1034
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "07/02/2024",
+            "RawValue": "2024-02-07"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "4",
+            "RawValue": 4
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "110",
+            "RawValue": 110
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "4",
+            "RawValue": 4
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 115,00",
+            "RawValue": 115
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 460,00",
+            "RawValue": 460
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.035",
+            "RawValue": 1035
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "08/02/2024",
+            "RawValue": "2024-02-08"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "5",
+            "RawValue": 5
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "112",
+            "RawValue": 112
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "5",
+            "RawValue": 5
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 280,00",
+            "RawValue": 280
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 1.400,00",
+            "RawValue": 1400
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.036",
+            "RawValue": 1036
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "09/02/2024",
+            "RawValue": "2024-02-09"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "6",
+            "RawValue": 6
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "114",
+            "RawValue": 114
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1",
+            "RawValue": 1
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 580,00",
+            "RawValue": 580
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 580,00",
+            "RawValue": 580
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.037",
+            "RawValue": 1037
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "10/02/2024",
+            "RawValue": "2024-02-10"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "7",
+            "RawValue": 7
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "116",
+            "RawValue": 116
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "2",
+            "RawValue": 2
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 149,00",
+            "RawValue": 149
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 298,00",
+            "RawValue": 298
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.038",
+            "RawValue": 1038
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "11/02/2024",
+            "RawValue": "2024-02-11"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "8",
+            "RawValue": 8
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "118",
+            "RawValue": 118
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "10",
+            "RawValue": 10
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 45,00",
+            "RawValue": 45
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 450,00",
+            "RawValue": 450
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.039",
+            "RawValue": 1039
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "12/02/2024",
+            "RawValue": "2024-02-12"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "9",
+            "RawValue": 9
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "120",
+            "RawValue": 120
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "4",
+            "RawValue": 4
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 65,00",
+            "RawValue": 65
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 260,00",
+            "RawValue": 260
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.040",
+            "RawValue": 1040
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "13/02/2024",
+            "RawValue": "2024-02-13"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "10",
+            "RawValue": 10
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "101",
+            "RawValue": 101
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1",
+            "RawValue": 1
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 4.500,00",
+            "RawValue": 4500
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 4.500,00",
+            "RawValue": 4500
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.041",
+            "RawValue": 1041
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "14/02/2024",
+            "RawValue": "2024-02-14"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1",
+            "RawValue": 1
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "105",
+            "RawValue": 105
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "2",
+            "RawValue": 2
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 1.200,00",
+            "RawValue": 1200
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 2.400,00",
+            "RawValue": 2400
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.042",
+            "RawValue": 1042
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "15/02/2024",
+            "RawValue": "2024-02-15"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "2",
+            "RawValue": 2
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "107",
+            "RawValue": 107
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "3",
+            "RawValue": 3
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 199,90",
+            "RawValue": 199.9
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 599,70",
+            "RawValue": 599.7
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.043",
+            "RawValue": 1043
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "16/02/2024",
+            "RawValue": "2024-02-16"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "3",
+            "RawValue": 3
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "109",
+            "RawValue": 109
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1",
+            "RawValue": 1
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 1.450,00",
+            "RawValue": 1450
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 1.450,00",
+            "RawValue": 1450
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.044",
+            "RawValue": 1044
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "17/02/2024",
+            "RawValue": "2024-02-17"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "4",
+            "RawValue": 4
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "111",
+            "RawValue": 111
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "2",
+            "RawValue": 2
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 350,00",
+            "RawValue": 350
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 700,00",
+            "RawValue": 700
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.045",
+            "RawValue": 1045
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "18/02/2024",
+            "RawValue": "2024-02-18"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "5",
+            "RawValue": 5
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "113",
+            "RawValue": 113
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "3",
+            "RawValue": 3
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 420,00",
+            "RawValue": 420
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 1.260,00",
+            "RawValue": 1260
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.046",
+            "RawValue": 1046
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "19/02/2024",
+            "RawValue": "2024-02-19"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "6",
+            "RawValue": 6
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "115",
+            "RawValue": 115
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "5",
+            "RawValue": 5
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 35,00",
+            "RawValue": 35
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 175,00",
+            "RawValue": 175
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.047",
+            "RawValue": 1047
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "20/02/2024",
+            "RawValue": "2024-02-20"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "7",
+            "RawValue": 7
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "117",
+            "RawValue": 117
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "2",
+            "RawValue": 2
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 89,00",
+            "RawValue": 89
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 178,00",
+            "RawValue": 178
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.048",
+            "RawValue": 1048
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "21/02/2024",
+            "RawValue": "2024-02-21"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "8",
+            "RawValue": 8
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "119",
+            "RawValue": 119
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "4",
+            "RawValue": 4
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 180,00",
+            "RawValue": 180
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 720,00",
+            "RawValue": 720
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.049",
+            "RawValue": 1049
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "22/02/2024",
+            "RawValue": "2024-02-22"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "9",
+            "RawValue": 9
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "102",
+            "RawValue": 102
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "6",
+            "RawValue": 6
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 89,90",
+            "RawValue": 89.9
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 539,40",
+            "RawValue": 539.4
+          }
+        },
+        {
+          "Código da Venda": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1.050",
+            "RawValue": 1050
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "23/02/2024",
+            "RawValue": "2024-02-23"
+          },
+          "Código do Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "10",
+            "RawValue": 10
+          },
+          "Código do Produto": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "104",
+            "RawValue": 104
+          },
+          "Quantidade": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "2",
+            "RawValue": 2
+          },
+          "Preço Unitário": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 899,00",
+            "RawValue": 899
+          },
+          "Valor Total": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 1.798,00",
+            "RawValue": 1798
+          }
+        }
+      ]
+    }
+  }
+]
