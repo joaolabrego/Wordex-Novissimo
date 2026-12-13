@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "+nOO8zhkhtM=",
+  "success": true,
+  "projectFilePath": "D:\\Wordex-Novissimo\\Wordex\\Wordex.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\joaol\\.nuget\\packages\\microsoft.web.webview2\\1.0.3537.50\\microsoft.web.webview2.1.0.3537.50.nupkg.sha512"
+  ],
+  "logs": []
+}

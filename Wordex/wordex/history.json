@@ -1,0 +1,495 @@
+[
+  {
+    "Id": "de52f04c-5d59-4bee-8125-10ac6ac6dd67",
+    "Command": "Gere um relatório de vendas utilizando os dados das três abas da planilha carregada: Clientes, Produtos e Vendas.\n\nRelacione as vendas aos respectivos clientes e produtos por meio de seus códigos.\n\nAgrupe as vendas por cliente e categoria de produto.\n\nApresente nos detalhes a data da venda, o nome do produto, a quantidade, o preço unitário e o valor total.\n\nApresente subtotais por categoria, subtotais por cliente e total geral.\n\nInclua um gráfico de barras horizontais com o faturamento por cliente e um gráfico de pizza com o faturamento por categoria de produto.\n\nNo cabeçalho, coloque o título \"RELATÓRIO COMERCIAL DE VENDAS\", centralizado, em negrito e azul-escuro.\n\nNo rodapé, coloque a numeração das páginas.\n\nFormate os valores monetários em reais.\n\nUtilize exclusivamente os dados existentes na planilha. Não invente dados.",
+    "StartedAt": "2026-12-13T02:15:09.654Z",
+    "Result": {
+      "Messages": [
+        "Início: 23:15:09",
+        "Consultando a IA…",
+        "Dados estruturados conforme o pedido. Gerando o relatório…",
+        "5 operação(ões) executada(s).",
+        "Consultas: 2 | Tokens de entrada: 6.420 | Saída: 5.255 | Total do pedido: 11.675 | Total da sessão: 11.675",
+        "Fim: 23:15:39 | Tempo decorrido: 00:00:29"
+      ],
+      "Operations": 5,
+      "Status": "Success",
+      "FinishedAt": "2026-12-13T02:15:39.074Z",
+      "ElapsedSeconds": 29,
+      "Queries": 2,
+      "InputTokens": 6420,
+      "OutputTokens": 5255,
+      "TotalTokens": 11675,
+      "SessionTotalTokens": 11675,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "26a8b2c2-2340-40ee-8b06-260f8b3e0205",
+    "Command": "Gere um relatório de vendas utilizando os dados das três abas da planilha carregada: Clientes, Produtos e Vendas.\n\nRelacione as vendas aos respectivos clientes e produtos por meio de seus códigos.\n\nAgrupe as vendas por cliente e categoria de produto.\n\nApresente nos detalhes a data da venda, o nome do produto, a quantidade, o preço unitário e o valor total.\n\nApresente subtotais por categoria, subtotais por cliente e total geral.\n\nInclua um gráfico de barras horizontais com o faturamento por cliente e um gráfico de pizza com o faturamento por categoria de produto.\n\nNo cabeçalho, coloque o título \"RELATÓRIO COMERCIAL DE VENDAS\", centralizado, em negrito e azul-escuro.\n\nNo rodapé, coloque a numeração das páginas.\n\nFormate os valores monetários em reais.\n\nUtilize exclusivamente os dados existentes na planilha. Não invente dados.",
+    "StartedAt": "2026-12-13T02:04:29.407Z",
+    "Result": {
+      "Messages": [
+        "Início: 23:04:29",
+        "Consultando a IA…",
+        "Dados estruturados conforme o pedido. Gerando o relatório…",
+        "6 operação(ões) executada(s).",
+        "Consultas: 2 | Tokens de entrada: 6.420 | Saída: 3.506 | Total do pedido: 9.926 | Total da sessão: 9.926",
+        "Fim: 23:04:50 | Tempo decorrido: 00:00:21"
+      ],
+      "Operations": 6,
+      "Status": "Success",
+      "FinishedAt": "2026-12-13T02:04:50.517Z",
+      "ElapsedSeconds": 21,
+      "Queries": 2,
+      "InputTokens": 6420,
+      "OutputTokens": 3506,
+      "TotalTokens": 9926,
+      "SessionTotalTokens": 9926,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "034253e3-9e5f-49fd-a9f5-40517844cd28",
+    "Command": "Gere um relatório de vendas utilizando os dados das três abas da planilha carregada: Clientes, Produtos e Vendas.\n\nRelacione as vendas aos respectivos clientes e produtos por meio de seus códigos.\n\nAgrupe as vendas por cliente e categoria de produto.\n\nApresente nos detalhes a data da venda, o nome do produto, a quantidade, o preço unitário e o valor total.\n\nApresente subtotais por categoria, subtotais por cliente e total geral.\n\nInclua um gráfico de barras horizontais com o faturamento por cliente e um gráfico de pizza com o faturamento por categoria de produto.\n\nNo cabeçalho, coloque o título \"RELATÓRIO COMERCIAL DE VENDAS\", centralizado, em negrito e azul-escuro.\n\nNo rodapé, coloque a numeração das páginas.\n\nFormate os valores monetários em reais.\n\nUtilize exclusivamente os dados existentes na planilha. Não invente dados.",
+    "StartedAt": "2026-12-13T01:59:56.142Z",
+    "Result": {
+      "Messages": [
+        "Início: 22:59:56",
+        "Consultando a IA…",
+        "Dados estruturados conforme o pedido. Gerando o relatório…",
+        "6 operação(ões) executada(s).",
+        "Consultas: 2 | Tokens de entrada: 6.404 | Saída: 4.030 | Total do pedido: 10.434 | Total da sessão: 10.434",
+        "Fim: 23:00:20 | Tempo decorrido: 00:00:23"
+      ],
+      "Operations": 6,
+      "Status": "Success",
+      "FinishedAt": "2026-12-13T02:00:20.012Z",
+      "ElapsedSeconds": 23,
+      "Queries": 2,
+      "InputTokens": 6404,
+      "OutputTokens": 4030,
+      "TotalTokens": 10434,
+      "SessionTotalTokens": 10434,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "8fe2a925-e6ee-4422-b506-2cb5b5e41de6",
+    "Command": "Gere um relatório de vendas utilizando os dados das três abas da planilha carregada: Clientes, Produtos e Vendas.\n\nRelacione as vendas aos respectivos clientes e produtos por meio de seus códigos.\n\nAgrupe as vendas por cliente e categoria de produto.\n\nApresente nos detalhes a data da venda, o nome do produto, a quantidade, o preço unitário e o valor total.\n\nApresente subtotais por categoria, subtotais por cliente e total geral.\n\nInclua um gráfico de barras horizontais com o faturamento por cliente e um gráfico de pizza com o faturamento por categoria de produto.\n\nNo cabeçalho, coloque o título \"RELATÓRIO COMERCIAL DE VENDAS\", centralizado, em negrito e azul-escuro.\n\nNo rodapé, coloque a numeração das páginas.\n\nFormate os valores monetários em reais.\n\nUtilize exclusivamente os dados existentes na planilha. Não invente dados.",
+    "StartedAt": "2026-12-13T01:31:58.255Z",
+    "Result": {
+      "Messages": [
+        "Início: 22:31:58",
+        "Consultando a IA…",
+        "Dados estruturados conforme o pedido. Gerando o relatório…",
+        "6 operação(ões) executada(s).",
+        "Consultas: 2 | Tokens de entrada: 6.404 | Saída: 4.293 | Total do pedido: 10.697 | Total da sessão: 10.697",
+        "Fim: 22:32:24 | Tempo decorrido: 00:00:26"
+      ],
+      "Operations": 6,
+      "Status": "Success",
+      "FinishedAt": "2026-12-13T01:32:24.290Z",
+      "ElapsedSeconds": 26,
+      "Queries": 2,
+      "InputTokens": 6404,
+      "OutputTokens": 4293,
+      "TotalTokens": 10697,
+      "SessionTotalTokens": 10697,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "6e5c9561-39f8-4d78-99ca-394a0c2fc2b7",
+    "Command": "Gere um relatório de vendas utilizando os dados das três abas da planilha carregada: Clientes, Produtos e Vendas.\n\nRelacione as vendas aos respectivos clientes e produtos por meio de seus códigos.\n\nAgrupe as vendas por cliente e categoria de produto.\n\nApresente nos detalhes a data da venda, o nome do produto, a quantidade, o preço unitário e o valor total.\n\nApresente subtotais por categoria, subtotais por cliente e total geral.\n\nInclua um gráfico de barras horizontais com o faturamento por cliente e um gráfico de pizza com o faturamento por categoria de produto.\n\nNo cabeçalho, coloque o título \"RELATÓRIO COMERCIAL DE VENDAS\", centralizado, em negrito e azul-escuro.\n\nNo rodapé, coloque a numeração das páginas.\n\nFormate os valores monetários em reais.\n\nUtilize exclusivamente os dados existentes na planilha. Não invente dados.",
+    "StartedAt": "2026-12-13T01:14:10.015Z",
+    "Result": {
+      "Messages": [
+        "Início: 22:14:10",
+        "Consultando a IA…",
+        "Dados estruturados conforme o pedido. Gerando o relatório…",
+        "6 operação(ões) executada(s).",
+        "Consultas: 2 | Tokens de entrada: 6.404 | Saída: 4.133 | Total do pedido: 10.537 | Total da sessão: 10.537",
+        "Fim: 22:14:34 | Tempo decorrido: 00:00:24"
+      ],
+      "Operations": 6,
+      "Status": "Success",
+      "FinishedAt": "2026-12-13T01:14:34.948Z",
+      "ElapsedSeconds": 24,
+      "Queries": 2,
+      "InputTokens": 6404,
+      "OutputTokens": 4133,
+      "TotalTokens": 10537,
+      "SessionTotalTokens": 10537,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "04a70468-a674-4c61-a93d-dbb19c204ccb",
+    "Command": "Gere um relatório de vendas utilizando os dados das três abas da planilha carregada: Clientes, Produtos e Vendas.\n\nRelacione as vendas aos respectivos clientes e produtos por meio de seus códigos.\n\nAgrupe as vendas por cliente e categoria de produto.\n\nApresente nos detalhes a data da venda, o nome do produto, a quantidade, o preço unitário e o valor total.\n\nApresente subtotais por categoria, subtotais por cliente e total geral.\n\nInclua um gráfico de barras horizontais com o faturamento por cliente e um gráfico de pizza com o faturamento por categoria de produto.\n\nNo cabeçalho, coloque o título \"RELATÓRIO COMERCIAL DE VENDAS\", centralizado, em negrito e azul-escuro.\n\nNo rodapé, coloque a numeração das páginas.\n\nFormate os valores monetários em reais.\n\nUtilize exclusivamente os dados existentes na planilha. Não invente dados.",
+    "StartedAt": "2026-12-13T01:00:26.679Z",
+    "Result": {
+      "Messages": [
+        "Início: 22:00:26",
+        "Consultando a IA…",
+        "Dados estruturados conforme o pedido. Gerando o relatório…",
+        "5 operação(ões) executada(s).",
+        "Consultas: 2 | Tokens de entrada: 6.400 | Saída: 12.605 | Total do pedido: 19.005 | Total da sessão: 19.005",
+        "Fim: 22:01:41 | Tempo decorrido: 00:01:15"
+      ],
+      "Operations": 5,
+      "Status": "Success",
+      "FinishedAt": "2026-12-13T01:01:41.796Z",
+      "ElapsedSeconds": 75,
+      "Queries": 2,
+      "InputTokens": 6400,
+      "OutputTokens": 12605,
+      "TotalTokens": 19005,
+      "SessionTotalTokens": 19005,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "d3bc03a7-a7fb-46b1-9f25-2c016e35260e",
+    "Command": "Gere um relatório de vendas utilizando os dados das três abas da planilha carregada: Clientes, Produtos e Vendas.\n\nRelacione as vendas aos respectivos clientes e produtos por meio de seus códigos.\n\nAgrupe as vendas por cliente e categoria de produto.\n\nApresente nos detalhes a data da venda, o nome do produto, a quantidade, o preço unitário e o valor total.\n\nApresente subtotais por categoria, subtotais por cliente e total geral.\n\nInclua um gráfico de barras horizontais com o faturamento por cliente e um gráfico de pizza com o faturamento por categoria de produto.\n\nNo cabeçalho, coloque o título \"RELATÓRIO COMERCIAL DE VENDAS\", centralizado, em negrito e azul-escuro.\n\nNo rodapé, coloque a numeração das páginas.\n\nFormate os valores monetários em reais.\n\nUtilize exclusivamente os dados existentes na planilha. Não invente dados.",
+    "StartedAt": "2026-12-13T00:55:11.791Z",
+    "Result": {
+      "Messages": [
+        "Início: 21:55:11",
+        "Consultando a IA…",
+        "Dados estruturados conforme o pedido. Gerando o relatório…",
+        "7 operação(ões) executada(s).",
+        "Consultas: 2 | Tokens de entrada: 6.420 | Saída: 3.855 | Total do pedido: 10.275 | Total da sessão: 10.275",
+        "Fim: 21:55:34 | Tempo decorrido: 00:00:22"
+      ],
+      "Operations": 7,
+      "Status": "Success",
+      "FinishedAt": "2026-12-13T00:55:34.170Z",
+      "ElapsedSeconds": 22,
+      "Queries": 2,
+      "InputTokens": 6420,
+      "OutputTokens": 3855,
+      "TotalTokens": 10275,
+      "SessionTotalTokens": 10275,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "c83ca98a-aa3a-496d-829d-5e5340000735",
+    "Command": "Gere um relatório de vendas utilizando os dados das três abas da planilha carregada: Clientes, Produtos e Vendas.\n\nRelacione as vendas aos respectivos clientes e produtos por meio de seus códigos.\n\nAgrupe as vendas por cliente e categoria de produto.\n\nApresente nos detalhes a data da venda, o nome do produto, a quantidade, o preço unitário e o valor total.\n\nApresente subtotais por categoria, subtotais por cliente e total geral.\n\nInclua um gráfico de barras horizontais com o faturamento por cliente e um gráfico de pizza com o faturamento por categoria de produto.\n\nNo cabeçalho, coloque o título \"RELATÓRIO COMERCIAL DE VENDAS\", centralizado, em negrito e azul-escuro.\n\nNo rodapé, coloque a numeração das páginas.\n\nFormate os valores monetários em reais.\n\nUtilize exclusivamente os dados existentes na planilha. Não invente dados.",
+    "StartedAt": "2026-12-13T00:42:41.048Z",
+    "Result": {
+      "Messages": [
+        "Início: 21:42:41",
+        "Consultando a IA…",
+        "Dados estruturados conforme o pedido. Gerando o relatório…",
+        "6 operação(ões) executada(s).",
+        "Consultas: 2 | Tokens de entrada: 6.404 | Saída: 5.464 | Total do pedido: 11.868 | Total da sessão: 11.868",
+        "Fim: 21:43:11 | Tempo decorrido: 00:00:30"
+      ],
+      "Operations": 6,
+      "Status": "Success",
+      "FinishedAt": "2026-12-13T00:43:11.329Z",
+      "ElapsedSeconds": 30,
+      "Queries": 2,
+      "InputTokens": 6404,
+      "OutputTokens": 5464,
+      "TotalTokens": 11868,
+      "SessionTotalTokens": 11868,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "ea963c03-af2c-481a-930a-d4e9a5a68207",
+    "Command": "Gere um relatório de vendas utilizando os dados das três abas da planilha carregada: Clientes, Produtos e Vendas.\n\nRelacione as vendas aos respectivos clientes e produtos por meio de seus códigos.\n\nAgrupe as vendas por cliente e categoria de produto.\n\nApresente nos detalhes a data da venda, o nome do produto, a quantidade, o preço unitário e o valor total.\n\nApresente subtotais por categoria, subtotais por cliente e total geral.\n\nInclua um gráfico de barras horizontais com o faturamento por cliente e um gráfico de pizza com o faturamento por categoria de produto.\n\nNo cabeçalho, coloque o título \"RELATÓRIO COMERCIAL DE VENDAS\", centralizado, em negrito e azul-escuro.\n\nNo rodapé, coloque a numeração das páginas.\n\nFormate os valores monetários em reais.\n\nUtilize exclusivamente os dados existentes na planilha. Não invente dados.",
+    "StartedAt": "2026-12-12T23:53:49.177Z",
+    "Result": {
+      "Messages": [
+        "Início: 20:53:49",
+        "Consultando a IA…",
+        "Dados estruturados conforme o pedido. Gerando o relatório…",
+        "6 operação(ões) executada(s).",
+        "Consultas: 2 | Tokens de entrada: 6.416 | Saída: 4.563 | Total do pedido: 10.979 | Total da sessão: 10.979",
+        "Fim: 20:54:17 | Tempo decorrido: 00:00:28"
+      ],
+      "Operations": 6,
+      "Status": "Success",
+      "FinishedAt": "2026-12-12T23:54:17.403Z",
+      "ElapsedSeconds": 28,
+      "Queries": 2,
+      "InputTokens": 6416,
+      "OutputTokens": 4563,
+      "TotalTokens": 10979,
+      "SessionTotalTokens": 10979,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "55bc73b7-7f63-40c3-b76f-b99cca453bc6",
+    "Command": "Gere um relatório de vendas utilizando os dados das três abas da planilha carregada: Clientes, Produtos e Vendas.\n\nRelacione as vendas aos respectivos clientes e produtos por meio de seus códigos.\n\nAgrupe as vendas por cliente e categoria de produto.\n\nApresente nos detalhes a data da venda, o nome do produto, a quantidade, o preço unitário e o valor total.\n\nApresente subtotais por categoria, subtotais por cliente e total geral.\n\nInclua um gráfico de barras horizontais com o faturamento por cliente e um gráfico de pizza com o faturamento por categoria de produto.\n\nNo cabeçalho, coloque o título \"RELATÓRIO COMERCIAL DE VENDAS\", centralizado, em negrito e azul-escuro.\n\nNo rodapé, coloque a numeração das páginas.\n\nFormate os valores monetários em reais.\n\nUtilize exclusivamente os dados existentes na planilha. Não invente dados.",
+    "StartedAt": "2026-12-12T23:49:57.849Z",
+    "Result": {
+      "Messages": [
+        "Início: 20:49:57",
+        "Consultando a IA…",
+        "Dados estruturados conforme o pedido. Gerando o relatório…",
+        "6 operação(ões) executada(s).",
+        "Consultas: 2 | Tokens de entrada: 6.420 | Saída: 4.545 | Total do pedido: 10.965 | Total da sessão: 10.965",
+        "Fim: 20:50:25 | Tempo decorrido: 00:00:27"
+      ],
+      "Operations": 6,
+      "Status": "Success",
+      "FinishedAt": "2026-12-12T23:50:25.055Z",
+      "ElapsedSeconds": 27,
+      "Queries": 2,
+      "InputTokens": 6420,
+      "OutputTokens": 4545,
+      "TotalTokens": 10965,
+      "SessionTotalTokens": 10965,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "0d51b117-2b7b-4250-b6ce-84369776f29b",
+    "Command": "Gere um relatório de vendas utilizando os dados das três abas da planilha carregada: Clientes, Produtos e Vendas.\n\nRelacione as vendas aos respectivos clientes e produtos por meio de seus códigos.\n\nAgrupe as vendas por cliente e categoria de produto.\n\nApresente nos detalhes a data da venda, o nome do produto, a quantidade, o preço unitário e o valor total.\n\nApresente subtotais por categoria, subtotais por cliente e total geral.\n\nInclua um gráfico de barras horizontais com o faturamento por cliente e um gráfico de pizza com o faturamento por categoria de produto.\n\nNo cabeçalho, coloque o título \"RELATÓRIO COMERCIAL DE VENDAS\", centralizado, em negrito e azul-escuro.\n\nNo rodapé, coloque a numeração das páginas.\n\nFormate os valores monetários em reais.\n\nUtilize exclusivamente os dados existentes na planilha. Não invente dados.",
+    "StartedAt": "2026-12-12T23:48:04.042Z",
+    "Result": {
+      "Messages": [
+        "Início: 20:48:04",
+        "Consultando a IA…",
+        "Dados estruturados conforme o pedido. Gerando o relatório…",
+        "7 operação(ões) executada(s).",
+        "Consultas: 2 | Tokens de entrada: 6.400 | Saída: 6.078 | Total do pedido: 12.478 | Total da sessão: 12.478",
+        "Fim: 20:48:41 | Tempo decorrido: 00:00:37"
+      ],
+      "Operations": 7,
+      "Status": "Success",
+      "FinishedAt": "2026-12-12T23:48:41.408Z",
+      "ElapsedSeconds": 37,
+      "Queries": 2,
+      "InputTokens": 6400,
+      "OutputTokens": 6078,
+      "TotalTokens": 12478,
+      "SessionTotalTokens": 12478,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "a2a7070a-e896-4273-8bb5-068bb4f4b98f",
+    "Command": "Gere um relatório de vendas utilizando os dados das três abas da planilha carregada: Clientes, Produtos e Vendas.\n\nRelacione as vendas aos respectivos clientes e produtos por meio de seus códigos.\n\nAgrupe as vendas por cliente e categoria de produto.\n\nApresente nos detalhes a data da venda, o nome do produto, a quantidade, o preço unitário e o valor total.\n\nApresente subtotais por categoria, subtotais por cliente e total geral.\n\nInclua um gráfico de barras horizontais com o faturamento por cliente e um gráfico de pizza com o faturamento por categoria de produto.\n\nNo cabeçalho, coloque o título \"RELATÓRIO COMERCIAL DE VENDAS\", centralizado, em negrito e azul-escuro.\n\nNo rodapé, coloque a numeração das páginas.\n\nFormate os valores monetários em reais.\n\nUtilize exclusivamente os dados existentes na planilha. Não invente dados.",
+    "StartedAt": "2026-12-12T23:31:34.650Z",
+    "Result": {
+      "Messages": [
+        "Início: 20:31:34",
+        "Consultando a IA…",
+        "Dados estruturados conforme o pedido. Gerando o relatório…",
+        "5 operação(ões) executada(s).",
+        "Consultas: 2 | Tokens de entrada: 6.396 | Saída: 10.886 | Total do pedido: 17.282 | Total da sessão: 17.282",
+        "Fim: 20:32:38 | Tempo decorrido: 00:01:03"
+      ],
+      "Operations": 5,
+      "Status": "Success",
+      "FinishedAt": "2026-12-12T23:32:38.253Z",
+      "ElapsedSeconds": 63,
+      "Queries": 2,
+      "InputTokens": 6396,
+      "OutputTokens": 10886,
+      "TotalTokens": 17282,
+      "SessionTotalTokens": 17282,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "f7ee5596-3361-44dc-8b04-105a36bacf9e",
+    "Command": "Gere um relatório de vendas utilizando os dados das três abas da planilha carregada: Clientes, Produtos e Vendas.\n\nRelacione as vendas aos respectivos clientes e produtos por meio de seus códigos.\n\nAgrupe as vendas por cliente e categoria de produto.\n\nApresente nos detalhes a data da venda, o nome do produto, a quantidade, o preço unitário e o valor total.\n\nApresente subtotais por categoria, subtotais por cliente e total geral.\n\nInclua um gráfico de barras horizontais com o faturamento por cliente e um gráfico de pizza com o faturamento por categoria de produto.\n\nNo cabeçalho, coloque o título \"RELATÓRIO COMERCIAL DE VENDAS\", centralizado, em negrito e azul-escuro.\n\nNo rodapé, coloque a numeração das páginas.\n\nFormate os valores monetários em reais.\n\nUtilize exclusivamente os dados existentes na planilha. Não invente dados.",
+    "StartedAt": "2026-12-12T23:29:33.689Z",
+    "Result": {
+      "Messages": [
+        "Início: 20:29:33",
+        "Consultando a IA…",
+        "Erro: Google Gemini HTTP 503: The service is currently unavailable.",
+        "Consultas: 1 | Tokens de entrada: 0 | Saída: 0 | Total do pedido: 0 (contagem parcial) | Total da sessão: 0 (contagem parcial)",
+        "Fim: 20:29:39 | Tempo decorrido: 00:00:06"
+      ],
+      "Operations": 0,
+      "Status": "Error",
+      "FinishedAt": "2026-12-12T23:29:39.729Z",
+      "ElapsedSeconds": 6,
+      "Queries": 1,
+      "InputTokens": 0,
+      "OutputTokens": 0,
+      "TotalTokens": 0,
+      "SessionTotalTokens": 0,
+      "MissingUsageQueries": 1,
+      "SessionMissingUsageQueries": 1
+    }
+  },
+  {
+    "Id": "6122fea8-697d-431e-84d8-6a90bab1bae1",
+    "Command": "Gere um relatório de vendas utilizando os dados das três abas da planilha carregada: Clientes, Produtos e Vendas.\n\nRelacione as vendas aos respectivos clientes e produtos por meio de seus códigos.\n\nAgrupe as vendas por cliente e categoria de produto.\n\nApresente nos detalhes a data da venda, o nome do produto, a quantidade, o preço unitário e o valor total.\n\nApresente subtotais por categoria, subtotais por cliente e total geral.\n\nInclua um gráfico de barras horizontais com o faturamento por cliente e um gráfico de pizza com o faturamento por categoria de produto.\n\nNo cabeçalho, coloque o título \"RELATÓRIO COMERCIAL DE VENDAS\", centralizado, em negrito e azul-escuro.\n\nNo rodapé, coloque a numeração das páginas.\n\nFormate os valores monetários em reais.\n\nUtilize exclusivamente os dados existentes na planilha. Não invente dados.",
+    "StartedAt": "2026-12-12T23:15:54.539Z",
+    "Result": {
+      "Messages": [
+        "Início: 20:15:54",
+        "Consultando a IA…",
+        "Dados estruturados conforme o pedido. Gerando o relatório…",
+        "6 operação(ões) executada(s).",
+        "Consultas: 2 | Tokens de entrada: 6.422 | Saída: 4.840 | Total do pedido: 11.262 | Total da sessão: 11.262",
+        "Fim: 20:16:22 | Tempo decorrido: 00:00:27"
+      ],
+      "Operations": 6,
+      "Status": "Success",
+      "FinishedAt": "2026-12-12T23:16:22.438Z",
+      "ElapsedSeconds": 27,
+      "Queries": 2,
+      "InputTokens": 6422,
+      "OutputTokens": 4840,
+      "TotalTokens": 11262,
+      "SessionTotalTokens": 11262,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "53fab112-135e-44f7-8868-919feca5bd30",
+    "Command": "Gere um relatório de vendas utilizando os dados das três abas da planilha carregada: Clientes, Produtos e Vendas.\n\nRelacione as vendas aos respectivos clientes e produtos por meio de seus códigos.\n\nAgrupe as vendas por cliente e categoria de produto.\n\nApresente nos detalhes a data da venda, o nome do produto, a quantidade, o preço unitário e o valor total.\n\nApresente subtotais por categoria, subtotais por cliente e total geral.\n\nInclua um gráfico de barras horizontais com o faturamento por cliente e um gráfico de pizza com o faturamento por categoria de produto.\n\nNo cabeçalho, coloque o título \"RELATÓRIO COMERCIAL DE VENDAS\", centralizado, em negrito e azul-escuro.\n\nNo rodapé, coloque a numeração das páginas.\n\nFormate os valores monetários em reais.\n\nUtilize exclusivamente os dados existentes na planilha. Não invente dados.",
+    "StartedAt": "2026-12-12T23:10:28.794Z",
+    "Result": {
+      "Messages": [
+        "Início: 20:10:28",
+        "Consultando a IA…",
+        "Dados estruturados conforme o pedido. Gerando o relatório…",
+        "6 operação(ões) executada(s).",
+        "Consultas: 2 | Tokens de entrada: 6.404 | Saída: 4.934 | Total do pedido: 11.338 | Total da sessão: 11.338",
+        "Fim: 20:10:56 | Tempo decorrido: 00:00:27"
+      ],
+      "Operations": 6,
+      "Status": "Success",
+      "FinishedAt": "2026-12-12T23:10:56.385Z",
+      "ElapsedSeconds": 27,
+      "Queries": 2,
+      "InputTokens": 6404,
+      "OutputTokens": 4934,
+      "TotalTokens": 11338,
+      "SessionTotalTokens": 11338,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "a2609094-4376-41e5-b2eb-6e8b0f41d4d3",
+    "Command": "Crie um arquivo Excel denominado Controle Comercial, contendo três abas:\n\nClientes: Código, Nome, Cidade e Estado. Inclua 10 clientes fictícios.\n\nProdutos: Código, Produto, Categoria e Preço Unitário. Inclua 20 produtos fictícios.\n\nVendas: Código da Venda, Data, Código do Cliente, Código do Produto, Quantidade, Preço Unitário e Valor Total. Inclua 50 vendas fictícias, utilizando exclusivamente os códigos dos clientes e produtos cadastrados nas respectivas abas.\n\nMantenha a integridade dos relacionamentos entre os dados das três abas.\n\nUtilize valores numéricos para códigos, quantidades e valores monetários.\n\nDestaque os cabeçalhos em negrito.\n\nGere o arquivo Excel para download.\n\nNão crie um relatório no WORDEX.",
+    "StartedAt": "2026-12-12T11:15:45.325Z",
+    "Result": {
+      "Messages": [
+        "Início: 08:15:45",
+        "Consultando a IA…",
+        "Dados carregados: Controle Comercial.dataset.json (3 aba(s)).",
+        "Planilha gerada: Controle Comercial.workbook.xlsx. A gravação é opcional.",
+        "Consultas: 1 | Tokens de entrada: 679 | Saída: 4.155 | Total do pedido: 4.834 | Total da sessão: 4.834",
+        "Fim: 08:16:09 | Tempo decorrido: 00:00:24"
+      ],
+      "Operations": 1,
+      "Status": "Success",
+      "FinishedAt": "2026-12-12T11:16:09.931Z",
+      "ElapsedSeconds": 24,
+      "Queries": 1,
+      "InputTokens": 679,
+      "OutputTokens": 4155,
+      "TotalTokens": 4834,
+      "SessionTotalTokens": 4834,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "6c991041-d5b5-4ef0-8100-d5c970497d81",
+    "Command": "Crie um arquivo Excel denominado Controle Comercial, contendo três abas:\n\nClientes: Código, Nome, Cidade e Estado. Inclua 10 clientes fictícios.\n\nProdutos: Código, Produto, Categoria e Preço Unitário. Inclua 20 produtos fictícios.\n\nVendas: Código da Venda, Data, Código do Cliente, Código do Produto, Quantidade, Preço Unitário e Valor Total. Inclua 50 vendas fictícias, utilizando exclusivamente os códigos dos clientes e produtos cadastrados nas respectivas abas.\n\nMantenha a integridade dos relacionamentos entre os dados das três abas.\n\nUtilize valores numéricos para códigos, quantidades e valores monetários.\n\nDestaque os cabeçalhos em negrito.\n\nGere o arquivo Excel para download.\n\nNão crie um relatório no WORDEX.",
+    "StartedAt": "2026-12-12T11:00:41.157Z",
+    "Result": {
+      "Messages": [
+        "Início: 08:00:41",
+        "Consultando a IA…",
+        "Dados carregados: Controle_Comercial.dataset.json (3 aba(s)).",
+        "Planilha gerada: Controle_Comercial.workbook.xlsx. A gravação é opcional.",
+        "Consultas: 1 | Tokens de entrada: 679 | Saída: 3.718 | Total do pedido: 4.397 | Total da sessão: 24.469",
+        "Fim: 08:01:06 | Tempo decorrido: 00:00:24"
+      ],
+      "Operations": 1,
+      "Status": "Success",
+      "FinishedAt": "2026-12-12T11:01:06.007Z",
+      "ElapsedSeconds": 24,
+      "Queries": 1,
+      "InputTokens": 679,
+      "OutputTokens": 3718,
+      "TotalTokens": 4397,
+      "SessionTotalTokens": 24469,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "7a8c29db-cfaa-4ab2-b53e-540d6763f134",
+    "Command": "Gere um relatório de vendas utilizando os dados das três abas da planilha carregada: Clientes, Produtos e Vendas.\n\nRelacione as vendas aos respectivos clientes e produtos por meio de seus códigos.\n\nAgrupe as vendas por cliente e categoria de produto.\n\nApresente nos detalhes a data da venda, o nome do produto, a quantidade, o preço unitário e o valor total.\n\nApresente subtotais por categoria, subtotais por cliente e total geral.\n\nInclua um gráfico de barras horizontais com o faturamento por cliente e um gráfico de pizza com o faturamento por categoria de produto.\n\nNo cabeçalho, coloque o título \"RELATÓRIO COMERCIAL DE VENDAS\", centralizado, em negrito e azul-escuro.\n\nNo rodapé, coloque a numeração das páginas.\n\nFormate os valores monetários em reais.\n\nUtilize exclusivamente os dados existentes na planilha. Não invente dados.",
+    "StartedAt": "2026-12-12T10:45:44.260Z",
+    "Result": {
+      "Messages": [
+        "Início: 07:45:44",
+        "Consultando a IA…",
+        "Dados estruturados conforme o pedido. Gerando o relatório…",
+        "6 operação(ões) executada(s).",
+        "Consultas: 2 | Tokens de entrada: 6.400 | Saída: 8.788 | Total do pedido: 15.188 | Total da sessão: 20.072",
+        "Fim: 07:46:34 | Tempo decorrido: 00:00:49"
+      ],
+      "Operations": 6,
+      "Status": "Success",
+      "FinishedAt": "2026-12-12T10:46:34.222Z",
+      "ElapsedSeconds": 49,
+      "Queries": 2,
+      "InputTokens": 6400,
+      "OutputTokens": 8788,
+      "TotalTokens": 15188,
+      "SessionTotalTokens": 20072,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "39e83601-65b1-43a0-bbc2-bdb66714fd56",
+    "Command": "Crie um arquivo Excel denominado Controle Comercial, contendo três abas:\n\nClientes: Código, Nome, Cidade e Estado. Inclua 10 clientes fictícios.\n\nProdutos: Código, Produto, Categoria e Preço Unitário. Inclua 20 produtos fictícios.\n\nVendas: Código da Venda, Data, Código do Cliente, Código do Produto, Quantidade, Preço Unitário e Valor Total. Inclua 50 vendas fictícias, utilizando exclusivamente os códigos dos clientes e produtos cadastrados nas respectivas abas.\n\nMantenha a integridade dos relacionamentos entre os dados das três abas.\n\nUtilize valores numéricos para códigos, quantidades e valores monetários.\n\nDestaque os cabeçalhos em negrito.\n\nGere o arquivo Excel para download.\n\nNão crie um relatório no WORDEX.",
+    "StartedAt": "2026-12-12T10:43:54.244Z",
+    "Result": {
+      "Messages": [
+        "Início: 07:43:54",
+        "Consultando a IA…",
+        "Dados carregados: Controle Comercial.dataset.json (3 aba(s)).",
+        "Planilha gerada: Controle Comercial.workbook.xlsx. A gravação é opcional.",
+        "Consultas: 1 | Tokens de entrada: 679 | Saída: 4.205 | Total do pedido: 4.884 | Total da sessão: 4.884",
+        "Fim: 07:44:16 | Tempo decorrido: 00:00:22"
+      ],
+      "Operations": 1,
+      "Status": "Success",
+      "FinishedAt": "2026-12-12T10:44:16.480Z",
+      "ElapsedSeconds": 22,
+      "Queries": 1,
+      "InputTokens": 679,
+      "OutputTokens": 4205,
+      "TotalTokens": 4884,
+      "SessionTotalTokens": 4884,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  }
+]
