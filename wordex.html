@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wordex</title>
-<link rel="manifest" href="manifest.webmanifest?v=348">
-<link rel="icon" href="images/wordex-192.png?v=348" type="image/png">
+<link rel="manifest" href="manifest.webmanifest?v=350">
+<link rel="icon" href="images/wordex-192.png?v=350" type="image/png">
 <meta name="theme-color" content="#1755a0">
 <script src="js/wordex-config.js"></script>
 <script>
@@ -40,7 +40,7 @@ async function wxPwaRefreshOnOpen(){
             cache:'no-store',signal:AbortSignal.timeout(5000)
         });
         if(!response.ok || response.redirected || !/^text\/html\b/i.test(response.headers.get('Content-Type')||''))return false;
-        const cache=await caches.open('wordex-pwa-network-first-348');
+        const cache=await caches.open('wordex-pwa-network-first-350');
         await cache.put('/wordex.html',response);
         sessionStorage.setItem(marker,'1');
         location.reload();
@@ -76,7 +76,7 @@ async function wxPwaRefreshAI(){
 </script>
 
 <script>
-const WORDEX_VERSION = 348;
+const WORDEX_VERSION = 350;
 const IsEmbedded = window.self !== window.top;
 // Bloquear atalhos do editor antes dos demais listeners, se a inicialização abortar.
 for (const type of ['keydown','keyup']) window.addEventListener(type,event=>{
@@ -7694,7 +7694,7 @@ let chartTarget, chartEditing, chartDraft, chartContext;
 const chartDefault = () => ({ title: '', chartType: 'bar', source: '', category: '', categories: ['Bradesco', 'Itaú', 'Daycoval', 'Bamerindus'], series: [{ label: 'Série 1', color: chartPalette[0], values: ['100', '400', '700', '1000'] }, { label: 'Série 2', color: chartPalette[1], values: ['200', '500', '800', '-2000'] }] });
 function chartForm() { chartNormalizeSelection(chartDraft); if (colorTarget && chartDialog.contains(colorTarget))
     closePageColor(); const c = chartDraft, items = chartItems(chartContext, c.source), f = chartFields(items), esc = escapeHtml; const opts = (keys, v, blank) => (blank === null ? '' : `<option value="">${esc(blank)}</option>`) + keys.map(k => `<option value="${esc(k)}" ${k === v ? 'selected' : ''}>${esc(k)}</option>`).join(''); const sources = chartSources(chartContext); if (c.source && !sources.includes(c.source))
-    sources.push(c.source); chartDialog.innerHTML = `<form style="display:grid;gap:10px" method="dialog"><strong>${chartEditing ? 'Editar' : 'Inserir'} gráfico</strong><label>Título <input style="width:75%" data-c="title" value="${esc(c.title)}"></label><label>Tipo de gráfico <select data-c="chartType">${Object.entries(wordexChartTypes).map(([v, l]) => `<option value="${v}" ${c.chartType === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>${chartSingle(c) ? '<small>Selecione uma única série.</small>' : ''}${chartNonnegative(c) ? '<small>Valores negativos não são permitidos.</small>' : ''}${['scatterXY','bubble','candlestick'].includes(c.chartType)?'<small>Respeite a ordem das séries indicada no tipo de gráfico.</small>':''}<label>Origem dos dados <select data-c="source">${opts(sources, c.source, 'Valores informados manualmente')}</select></label>${!sources.length ? `<small>${mergeData ? 'Nenhum campo Kind: graph no contexto atual.' : 'Carregue o JSON na aba Arquivo para usar gráficos dinâmicos.'}</small>` : ''}${c.source ? `<label>Categoria <select data-c="category">${opts(f.groups, c.category, 'Sem agrupamento')}</select></label>` : ''}<div style="display:grid;gap:4px">${c.series.map((a, i) => `<div style="display:flex;gap:6px;align-items:center"><span>Série ${i + 1}</span>${c.source ? `<select data-field="${i}" style="flex:1">${opts(f.metrics.includes(a.field) ? f.metrics : [...f.metrics, ...(a.field ? [a.field] : [])], a.field, 'Selecione o campo')}</select><span>${esc(chartLabel(items, a.field || ''))}</span>` : `<input data-label="${i}" style="flex:1;min-width:0" value="${esc(a.label)}">`}<input type="color" data-color="${i}" value="${a.color}"><input type="checkbox" data-series-enabled="${i}" ${a.enabled !== false ? 'checked' : ''} title="Utilizar esta série" aria-label="Utilizar série ${i + 1}"></div>`).join('')}</div><div><button type="button" data-add-series>Adicionar série</button> ${c.source ? '' : '<button type="button" data-add-category>Adicionar categoria</button>'}</div>${c.source ? '' : `<div style="overflow:auto;max-height:300px"><table style="width:100%"><thead><tr><th>Categoria</th>${c.series.map(a => `<th>${esc(a.label)}</th>`).join('')}<th></th></tr></thead><tbody>${c.categories.map((k, i) => `<tr><td><input style="width:100%;min-width:90px" data-category="${i}" value="${esc(k)}"></td>${c.series.map((a, j) => `<td><input type="number" step="any" style="width:100%;min-width:70px" data-value="${j}:${i}" value="${esc(String(a.values[i] ?? ''))}"></td>`).join('')}<td><button type="button" data-remove-category="${i}" ${c.categories.length === 1 ? 'disabled' : ''}>×</button></td></tr>`).join('')}</tbody></table></div>`}<div style="display:flex;justify-content:flex-end;gap:8px"><button value="cancel" formnovalidate>Cancelar</button><button value="ok">OK</button></div></form>`; for (const input of chartDialog.querySelectorAll('input[type="color"][data-color]'))
+    sources.push(c.source); chartDialog.innerHTML = `<form style="display:grid;gap:10px" method="dialog"><strong>${chartEditing ? 'Editar' : 'Inserir'} gráfico</strong><label>Título <input style="width:75%" data-c="title" value="${esc(c.title)}"></label><label>Tipo de gráfico <select data-c="chartType">${Object.entries(wordexChartTypes).sort((a, b) => a[1].localeCompare(b[1], 'pt-BR')).map(([v, l]) => `<option value="${v}" ${c.chartType === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>${chartSingle(c) ? '<small>Selecione uma única série.</small>' : ''}${chartNonnegative(c) ? '<small>Valores negativos não são permitidos.</small>' : ''}${['scatterXY','bubble','candlestick'].includes(c.chartType)?'<small>Respeite a ordem das séries indicada no tipo de gráfico.</small>':''}<label>Origem dos dados <select data-c="source">${opts(sources, c.source, 'Valores informados manualmente')}</select></label>${!sources.length ? `<small>${mergeData ? 'Nenhum campo Kind: graph no contexto atual.' : 'Carregue o JSON na aba Arquivo para usar gráficos dinâmicos.'}</small>` : ''}${c.source ? `<label>Categoria <select data-c="category">${opts(f.groups, c.category, 'Sem agrupamento')}</select></label>` : ''}<div style="display:grid;gap:4px">${c.series.map((a, i) => `<div style="display:flex;gap:6px;align-items:center"><span>Série ${i + 1}</span>${c.source ? `<select data-field="${i}" style="flex:1">${opts(f.metrics.includes(a.field) ? f.metrics : [...f.metrics, ...(a.field ? [a.field] : [])], a.field, 'Selecione o campo')}</select><span>${esc(chartLabel(items, a.field || ''))}</span>` : `<input data-label="${i}" style="flex:1;min-width:0" value="${esc(a.label)}">`}<input type="color" data-color="${i}" value="${a.color}"><input type="checkbox" data-series-enabled="${i}" ${a.enabled !== false ? 'checked' : ''} title="Utilizar esta série" aria-label="Utilizar série ${i + 1}"></div>`).join('')}</div><div><button type="button" data-add-series>Adicionar série</button> ${c.source ? '' : '<button type="button" data-add-category>Adicionar categoria</button>'}</div>${c.source ? '' : `<div style="overflow:auto;max-height:300px"><table style="width:100%"><thead><tr><th>Categoria</th>${c.series.map(a => `<th>${esc(a.label)}</th>`).join('')}<th></th></tr></thead><tbody>${c.categories.map((k, i) => `<tr><td><input style="width:100%;min-width:90px" data-category="${i}" value="${esc(k)}"></td>${c.series.map((a, j) => `<td><input type="number" step="any" style="width:100%;min-width:70px" data-value="${j}:${i}" value="${esc(String(a.values[i] ?? ''))}"></td>`).join('')}<td><button type="button" data-remove-category="${i}" ${c.categories.length === 1 ? 'disabled' : ''}>×</button></td></tr>`).join('')}</tbody></table></div>`}<div style="display:flex;justify-content:flex-end;gap:8px"><button value="cancel" formnovalidate>Cancelar</button><button value="ok">OK</button></div></form>`; for (const input of chartDialog.querySelectorAll('input[type="color"][data-color]'))
     bindPaletteInput(input); }
 chartDialog.addEventListener('input', e => { const t = e.target, d = t.dataset, c = chartDraft; if (d.c === 'title')
     c.title = t.value;
@@ -8540,8 +8540,8 @@ function templateBlob(name, report = false) {
     const reportHtml = html
         .replace(/^<script src="(?:\.\.\/\.\.\/)?js\/wordex-config\.js"><\/script>$/m,
             '<script src="../../js/wordex-config.js"></' + 'script>')
-        .replace('href="manifest.webmanifest?v=348"','href="../../manifest.webmanifest?v=348"')
-        .replace('href="images/wordex-192.png?v=348"','href="../../images/wordex-192.png?v=348"');
+        .replace('href="manifest.webmanifest?v=350"','href="../../manifest.webmanifest?v=350"')
+        .replace('href="images/wordex-192.png?v=350"','href="../../images/wordex-192.png?v=350"');
     return new Blob([reportHtml], {type:'text/html;charset=utf-8'});
 }
 // O conteúdo de um arquivo importado nunca substitui o código do motor corrente.
@@ -11445,7 +11445,7 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
             const ds=section(body,'Detail');row(ds,'Nome',input(draft.detail.name,v=>draft.detail.name=v));fieldList(ds,fs,draft.detail.fields,v=>draft.detail.fields=v);
             const cs=section(body,'Gráficos'),ct=table(cs,['Nome','Tipo','']);draft.charts.forEach((c,i)=>{
                 const type=document.createElement('select');type.setAttribute('aria-label','Tipo do gráfico '+(i+1));
-                for(const [key,label] of Object.entries(excelChartTypes))type.add(new Option(label,key));
+                for(const [key,label] of Object.entries(excelChartTypes).sort((a, b) => a[1].localeCompare(b[1], 'pt-BR')))type.add(new Option(label,key));
                 type.value=c.chartType??'hbar';type.onchange=()=>{
                     c.chartType=type.value;render();
                 };
