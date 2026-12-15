@@ -4,8 +4,8 @@
   "sheet": "Vendas",
   "formats": {
     "DataVenda": "date",
-    "Quantidade": "integer",
     "PrecoUnitario": "currency",
+    "Quantidade": "integer",
     "ValorTotal": "currency"
   },
   "joins": [
@@ -66,7 +66,6 @@
     "fields": [
       "IdVenda",
       "DataVenda",
-      "CodigoProduto",
       "NomeProduto",
       "Categoria",
       "PrecoUnitario",
