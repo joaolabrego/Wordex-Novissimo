@@ -15,7 +15,7 @@
             "Value": "Empresa Alpha Ltda",
             "RawValue": "Empresa Alpha Ltda"
           },
-          "VendasDetalhes": {
+          "VendasDetalhe": {
             "Kind": "details",
             "Items": [
               {
@@ -29,6 +29,12 @@
                   "Alignment": "left",
                   "Value": "05/03/2024",
                   "RawValue": "2024-03-05"
+                },
+                "CodigoProduto": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "101",
+                  "RawValue": 101
                 },
                 "NomeProduto": {
                   "Alignment": "left",
@@ -71,6 +77,12 @@
                   "Value": "08/03/2024",
                   "RawValue": "2024-03-08"
                 },
+                "CodigoProduto": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "102",
+                  "RawValue": 102
+                },
                 "NomeProduto": {
                   "Alignment": "left",
                   "Value": "Mouse Sem Fio",
@@ -111,6 +123,12 @@
                   "Alignment": "left",
                   "Value": "12/03/2024",
                   "RawValue": "2024-03-12"
+                },
+                "CodigoProduto": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "103",
+                  "RawValue": 103
                 },
                 "NomeProduto": {
                   "Alignment": "left",
@@ -175,7 +193,7 @@
             "Value": "Beta Comércio S.A.",
             "RawValue": "Beta Comércio S.A."
           },
-          "VendasDetalhes": {
+          "VendasDetalhe": {
             "Kind": "details",
             "Items": [
               {
@@ -189,6 +207,12 @@
                   "Alignment": "left",
                   "Value": "15/03/2024",
                   "RawValue": "2024-03-15"
+                },
+                "CodigoProduto": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "101",
+                  "RawValue": 101
                 },
                 "NomeProduto": {
                   "Alignment": "left",
@@ -231,6 +255,12 @@
                   "Value": "18/03/2024",
                   "RawValue": "2024-03-18"
                 },
+                "CodigoProduto": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "104",
+                  "RawValue": 104
+                },
                 "NomeProduto": {
                   "Alignment": "left",
                   "Value": "Mesa de Escritório",
@@ -271,6 +301,12 @@
                   "Alignment": "left",
                   "Value": "20/03/2024",
                   "RawValue": "2024-03-20"
+                },
+                "CodigoProduto": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "105",
+                  "RawValue": 105
                 },
                 "NomeProduto": {
                   "Alignment": "left",
@@ -335,7 +371,7 @@
             "Value": "Gama Serviços Eireli",
             "RawValue": "Gama Serviços Eireli"
           },
-          "VendasDetalhes": {
+          "VendasDetalhe": {
             "Kind": "details",
             "Items": [
               {
@@ -349,6 +385,12 @@
                   "Alignment": "left",
                   "Value": "22/03/2024",
                   "RawValue": "2024-03-22"
+                },
+                "CodigoProduto": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "103",
+                  "RawValue": 103
                 },
                 "NomeProduto": {
                   "Alignment": "left",
@@ -390,6 +432,12 @@
                   "Alignment": "left",
                   "Value": "25/03/2024",
                   "RawValue": "2024-03-25"
+                },
+                "CodigoProduto": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "105",
+                  "RawValue": 105
                 },
                 "NomeProduto": {
                   "Alignment": "left",
@@ -444,6 +492,25 @@
         }
       ]
     },
+    "TotalGeral": {
+      "Kind": "totals",
+      "Items": [
+        {
+          "QuantidadeGeneralSum": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "19",
+            "RawValue": 19
+          },
+          "ValorTotalGeneralSum": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 24.400,00",
+            "RawValue": 24400
+          }
+        }
+      ]
+    },
     "FaturamentoPorCliente": {
       "Kind": "graph",
       "Items": [
@@ -453,7 +520,7 @@
             "Value": "Empresa Alpha Ltda",
             "RawValue": "Empresa Alpha Ltda"
           },
-          "Faturamento": {
+          "ValorTotalGraphSum": {
             "Kind": "number",
             "Alignment": "right",
             "Value": "R$ 9.300,00",
@@ -466,7 +533,7 @@
             "Value": "Beta Comércio S.A.",
             "RawValue": "Beta Comércio S.A."
           },
-          "Faturamento": {
+          "ValorTotalGraphSum": {
             "Kind": "number",
             "Alignment": "right",
             "Value": "R$ 7.700,00",
@@ -479,7 +546,7 @@
             "Value": "Gama Serviços Eireli",
             "RawValue": "Gama Serviços Eireli"
           },
-          "Faturamento": {
+          "ValorTotalGraphSum": {
             "Kind": "number",
             "Alignment": "right",
             "Value": "R$ 7.400,00",
@@ -497,7 +564,7 @@
             "Value": "Informática",
             "RawValue": "Informática"
           },
-          "Faturamento": {
+          "ValorTotalGraphSum": {
             "Kind": "number",
             "Alignment": "right",
             "Value": "R$ 10.900,00",
@@ -510,7 +577,7 @@
             "Value": "Mobiliário",
             "RawValue": "Mobiliário"
           },
-          "Faturamento": {
+          "ValorTotalGraphSum": {
             "Kind": "number",
             "Alignment": "right",
             "Value": "R$ 8.100,00",
@@ -523,7 +590,7 @@
             "Value": "Equipamentos",
             "RawValue": "Equipamentos"
           },
-          "Faturamento": {
+          "ValorTotalGraphSum": {
             "Kind": "number",
             "Alignment": "right",
             "Value": "R$ 5.400,00",

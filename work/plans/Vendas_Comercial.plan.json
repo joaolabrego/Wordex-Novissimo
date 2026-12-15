@@ -2,7 +2,12 @@
   "op": "excelPlan",
   "report": true,
   "sheet": "Vendas",
-  "formats": {},
+  "formats": {
+    "DataVenda": "date",
+    "Quantidade": "integer",
+    "PrecoUnitario": "currency",
+    "ValorTotal": "currency"
+  },
   "joins": [
     {
       "sheet": "Clientes",
@@ -46,23 +51,22 @@
         {
           "name": "QuantidadeSum",
           "field": "Quantidade",
-          "op": "sum",
-          "general": false
+          "op": "sum"
         },
         {
           "name": "ValorTotalSum",
           "field": "ValorTotal",
-          "op": "sum",
-          "general": false
+          "op": "sum"
         }
       ]
     }
   ],
   "detail": {
-    "name": "VendasDetalhes",
+    "name": "VendasDetalhe",
     "fields": [
       "IdVenda",
       "DataVenda",
+      "CodigoProduto",
       "NomeProduto",
       "Categoria",
       "PrecoUnitario",
@@ -70,7 +74,18 @@
       "ValorTotal"
     ]
   },
-  "totals": [],
+  "totals": [
+    {
+      "name": "QuantidadeGeneralSum",
+      "field": "Quantidade",
+      "op": "sum"
+    },
+    {
+      "name": "ValorTotalGeneralSum",
+      "field": "ValorTotal",
+      "op": "sum"
+    }
+  ],
   "charts": [
     {
       "name": "FaturamentoPorCliente",
@@ -79,7 +94,7 @@
       ],
       "metrics": [
         {
-          "name": "Faturamento",
+          "name": "ValorTotalGraphSum",
           "field": "ValorTotal",
           "op": "sum"
         }
@@ -92,7 +107,7 @@
       ],
       "metrics": [
         {
-          "name": "Faturamento",
+          "name": "ValorTotalGraphSum",
           "field": "ValorTotal",
           "op": "sum"
         }

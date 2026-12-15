@@ -40,7 +40,7 @@ async function wxPwaRefreshOnOpen(){
             cache:'no-store',signal:AbortSignal.timeout(5000)
         });
         if(!response.ok || response.redirected || !/^text\/html\b/i.test(response.headers.get('Content-Type')||''))return false;
-        const cache=await caches.open('wordex-pwa-network-first-1');
+        const cache=await caches.open('wordex-pwa-network-first-2');
         await cache.put('/wordex.html',response);
         sessionStorage.setItem(marker,'1');
         location.reload();
@@ -76,7 +76,7 @@ async function wxPwaRefreshAI(){
 </script>
 
 <script>
-const WORDEX_VERSION = 322;
+const WORDEX_VERSION = 336;
 const IsEmbedded = window.self !== window.top;
 // Bloquear atalhos do editor antes dos demais listeners, se a inicialização abortar.
 for (const type of ['keydown','keyup']) window.addEventListener(type,event=>{
@@ -2997,6 +2997,7 @@ body:not(.assistant-collapsed) #wxAssistantOpen { display: none; }
 <div class="ribbon-content" id="filePanel" hidden><div class="group"><div class="controls">
 <button type="button" class="control image-tool" id="templateNew" title="Novo relatório"><svg viewBox="0 0 28 28"><path d="M5 3h12l6 6v16H5z M17 3v6h6"/><path d="M10 16h8 M14 12v8"/></svg><span>Novo</span></button>
 <button type="button" class="control image-tool" id="templateOpen" title="Abrir (Ctrl+A)"><svg viewBox="0 0 28 28"><path d="M2 8h10l3 3h11l-4 13H2z M2 8V5h10l3 3h8v3"/></svg><span>Abrir</span></button>
+<button type="button" class="control image-tool" id="datasetOpen" title="Carregar dados"><svg viewBox="0 0 28 28"><ellipse cx="14" cy="6" rx="10" ry="4"/><path d="M4 6v14c0 5 20 5 20 0V6M4 13c0 5 20 5 20 0"/></svg><span>Carregar dados</span></button><input type="file" id="datasetFile" accept=".dataset.json" hidden>
 <button type="button" class="control image-tool" id="templateSave" title="Salvar (Ctrl+B)"><svg viewBox="0 0 28 28"><path d="M4 3h17l3 3v19H4z M9 3v8h10V3 M8 25V15h12v10"/></svg><span>Salvar</span></button>
 <button type="button" class="control image-tool" id="reportSave" title="Exportar (F12)" aria-haspopup="true" aria-expanded="false" hidden><svg viewBox="0 0 28 28"><path d="M4 3h17l3 3v19H4z M9 3v8h10V3 M8 25V15h12v10"/></svg><span>Exportar ▾</span></button>
 <button type="button" class="control image-tool" id="wxAssistantExcel" title="Importar dados de uma planilha Excel"><svg viewBox="0 0 28 28"><path d="M5 2h12l6 6v18H5zM17 2v6h6M8 12h12v10H8zM8 17h12M14 12v10"/></svg><span>Importar Excel</span></button><input type="file" id="wxAssistantExcelFile" accept=".xlsx,.xlsm" hidden></div><div class="group-name">Arquivo</div></div><input type="file" id="templateFile" accept=".template.json,.report.html,.dataset.json" hidden></div>
@@ -3407,7 +3408,7 @@ async function wxWorkWorkbook(base){
     return matches.length?await matches[0].handle.getFile():null;
 }
 async function wxWorkSelect(kinds){
-    const labels={workbooks:'Importar workbook',templates:'Carregar template',reports:'Carregar report'};
+    const labels={workbooks:'Importar workbook',templates:'Carregar template',reports:'Carregar report',datasets:'Carregar dados'};
     const lists=await Promise.all(kinds.map(wxWorkList));
     const d=document.createElement('dialog');d.id='wxWorkSelect';
     d.innerHTML='<form><div class="dialog-title">'+(kinds.length===1?labels[kinds[0]]:'Abrir Wordex')+'</div><div class="dialog-body" style="display:grid;gap:12px;min-width:320px"></div><div class="dialog-actions"><button type="submit">OK</button><button type="button" data-cancel>Cancelar</button></div></form>';
@@ -3449,12 +3450,11 @@ function wxWorkAbort(error){
 }
 async function wxWorkInitialize(){
     if(IsEmbedded)return;
-    const d=document.createElement('dialog');d.id='wxWorkDialog';d.innerHTML='<div class="dialog-title">Pasta do WORDEX</div><div class="dialog-body"><div id="wxWorkInstruction">Autorize a pasta que contém o arquivo wordex.html. O WORDEX criará a pasta work e administrará seus arquivos automaticamente.</div><div id="wxWorkStatus" role="status">Verificando autorização…</div></div><div class="dialog-actions"><button type="button" id="wxWorkCancel">Cancelar</button><button type="button" id="wxWorkAuthorize">Autorizar pasta</button></div>';
-    document.body.append(d);const button=d.querySelector('#wxWorkAuthorize'),cancel=d.querySelector('#wxWorkCancel'),status=d.querySelector('#wxWorkStatus');
+    const d=document.createElement('dialog');d.id='wxWorkDialog';d.innerHTML='<div class="dialog-title">Pasta do WORDEX</div><div class="dialog-body"><div id="wxWorkInstruction">Autorize a pasta que contém o arquivo wordex.html. O WORDEX criará a pasta work e administrará seus arquivos automaticamente.</div><div id="wxWorkStatus" role="status">Verificando autorização…</div></div>';
+    document.body.append(d);const status=d.querySelector('#wxWorkStatus');
     let busy=true, previous=null;
-    button.disabled=cancel.disabled=true;
     const abort=()=>{if(!busy)wxWorkAbort(new DOMException('Seleção cancelada.','AbortError'));};
-    cancel.onclick=abort;d.addEventListener('cancel',e=>{e.preventDefault();abort();});
+    d.addEventListener('cancel',e=>{e.preventDefault();abort();});
     d.showModal();
     // O IndexedDB guarda somente o handle da pasta, nunca os arquivos do WORDEX.
     try{previous=await wxWorkRecall();}catch(e){console.warn('Não foi possível recuperar a pasta de trabalho.',e);}
@@ -3473,9 +3473,11 @@ async function wxWorkInitialize(){
         d.querySelector('#wxWorkInstruction').textContent='Renove a autorização de leitura e gravação da pasta do WORDEX.';
         status.textContent='A pasta já está registrada. Não é necessário selecioná-la novamente.';
     }else status.textContent='Selecione a pasta do WORDEX para continuar.';
-    busy=false;button.disabled=cancel.disabled=false;
-    button.onclick=async()=>{
-        if(busy)return;busy=true;button.disabled=cancel.disabled=true;status.textContent='Autorizando a pasta de trabalho…';
+    busy=false;
+    const authorize=async()=>{
+        if(busy)return;
+        busy=true;status.textContent='Autorizando a pasta de trabalho…';
+        const hadActivation=navigator.userActivation?.isActive;
         try{
             const root=previous||await window.showDirectoryPicker({mode:'readwrite',id:'wordex-root'});
             if(previous&&await root.requestPermission({mode:'readwrite'})!=='granted')throw Error('A permissão de leitura e gravação não foi concedida.');
@@ -3483,8 +3485,21 @@ async function wxWorkInitialize(){
             await wxWorkPrepare(root);
             try{await wxWorkRemember(root);}catch(e){console.warn('Autorização válida nesta sessão; não foi possível lembrar a pasta.',e);}
             d.close();d.remove();
-        }catch(e){wxWorkAbort(e);}
+        }catch(e){
+            if(e.name==='SecurityError'&&hadActivation!==true){busy=false;awaitGesture();return;}
+            wxWorkAbort(e);
+        }
     };
+    function awaitGesture(){
+        status.textContent=(previous?'A pasta já está registrada. ':'')+'Clique neste aviso ou pressione Enter para abrir a janela do navegador.';
+        d.style.cursor='pointer';
+        status.tabIndex=0;status.focus();
+        d.onclick=authorize;
+        d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();authorize();}};
+    }
+    // A API de acesso à pasta exige ativação do usuário quando a permissão ainda não existe.
+    if(navigator.userActivation?.isActive===false)awaitGesture();
+    else await authorize();
 }
 window.wxPickerOptions=wxPickerOptions;
 
@@ -5042,7 +5057,7 @@ tableDialog.addEventListener('close', () => {
     const form = tableDialog.querySelector('form');
     insertTable(tableTarget, Number(form.elements.rows.value), Number(form.elements.cols.value));
 });
-function insertTable(target, rows, cols, mergeConfig = null) {
+function insertTable(target, rows, cols, mergeConfig = null, titleText) {
     if (!activeSection.contains(target) || !Number.isInteger(rows) || !Number.isInteger(cols) || rows < 1 || cols < 1 || rows > 100 || cols > (mergeConfig ? 1000 : 30))
         return;
     historyRemember();
@@ -5075,6 +5090,7 @@ function insertTable(target, rows, cols, mergeConfig = null) {
     }
     if (mergeConfig?.autoTemplate)
         mergePopulateTemplate(table, mergeConfig);
+    if (titleText !== undefined) mergeWriteTitle(table, mergeConfig, titleText);
     p.replaceChildren(table);
     if (mergeConfig?.autoTemplate) mergeFitTemplateColumns(table, mergeConfig);
     wxSyncRowVisibility();
@@ -6573,7 +6589,7 @@ function mergeSync() { mg('Preview').disabled = false; const sel = mg('Field'); 
     for (const k of keys)
         sel.add(new Option(k, k));
     sel.dataset.keys = sig;
-} sel.disabled = !keys.length; const openButton=document.getElementById('templateOpen'); openButton.title='Abrir (Ctrl+A) — '+(mergeData===null?'Nenhum dado carregado':mergeFilename); }
+} sel.disabled = !keys.length; const openButton=document.getElementById('templateOpen'); openButton.title='Abrir (Ctrl+A) — '+(mergeData===null?'Nenhum dado carregado':mergeFilename); document.getElementById('datasetOpen').title='Carregar dados — '+(mergeData===null?'Nenhum dado carregado':mergeFilename); }
 function mergeLoadJson(parsed, filename, token) {
     if (!parsed || typeof parsed !== 'object' || (Array.isArray(parsed) && parsed.some(x => !x || typeof x !== 'object' || Array.isArray(x))))
         throw Error('O arquivo de dados deve conter um registro ou uma coleção de registros.');
@@ -6666,6 +6682,14 @@ function mergeRoles(path, detail, count, config={}) {
 }
 function mergeRoleIndex(roles,label){return roles.findIndex(r=>r.label===label);}
 function mergeColumnHeaderIndex(roles){return roles.map(r=>r.label).lastIndexOf('TableHeader');}
+function mergeTitleIndex(roles){return roles.findIndex((r,i)=>r.label==='TableHeader' && i!==mergeColumnHeaderIndex(roles));}
+function mergeWriteTitle(table, config, text){
+    const i=mergeTitleIndex(mergeRoles(config.path,config.detail,table.rows.length,config));
+    const p=table.rows[i]?.cells[0]?.firstElementChild;
+    if(!p)return;
+    p.textContent=text;
+    if(!text)p.append(document.createElement('br'));
+}
 
 const mergeDialog = document.createElement('dialog');
 mergeDialog.id = 'mergeConfig';
@@ -6905,7 +6929,7 @@ function mergeDialogRows() {
         return;
     }
     const fields = path.length ? mergeColumnFields(path) : [], valid = path.length && detail >= n && count - detail - 1 >= n && count <= 100 && (!mergeCreateTarget || fields.length > 0);
-    mg('ConfigError').textContent = !path.length ? 'Selecione a coleção de detalhe.' : !valid ? 'A coleção precisa ter campos e a tabela precisa comportar os grupos.' : '';
+    mg('ConfigError').textContent = !path.length ? 'Selecione a coleção de detalhe.' : !valid ? 'A coleção precisa ter colunas e a tabela precisa comportar os grupos.' : '';
     mg('OK').disabled = !valid;
     const tbody = mg('Rows').tBodies[0];
     tbody.replaceChildren();
@@ -6921,15 +6945,6 @@ function mergeDialogRows() {
     if(roles.some(r=>r.invalid)){
         mg('ConfigError').textContent='O Detail não admite linhas sem tipo abaixo dele.';
         mg('OK').disabled=true;
-    }
-    function visibilityControl(i, role) {
-        const label = document.createElement('label'), cb = document.createElement('input');
-        cb.type = 'checkbox'; cb.checked = mergeDraftVisibility[i] !== false;
-        cb.dataset.rowVisibility = i;
-        cb.addEventListener('change', () => mergeDraftVisibility[i] = cb.checked);
-        label.style.cssText = 'display:flex;align-items:center;gap:5px';
-        label.append(cb, document.createTextNode('Linha '+(i+1)+' — '+(role.label||'Sem tipo')+' visível'));
-        return label;
     }
     if (mergeCreateTarget) {
         const field = (label, control) => { const el = document.createElement('label'); el.style.cssText = 'grid-column:1 / -1;display:flex;align-items:center;gap:8px'; el.textContent = label; control.style.cssText = 'flex:1;min-width:0;width:0'; el.append(control); panel.append(el); };
@@ -7056,22 +7071,28 @@ function mergeDialogRows() {
             box.addEventListener('change', refresh);
             panel.append(box);
         }
-        fieldList('Campos do Detail — ' + path.join(' › '), path);
+        const titleIndex=mergeTitleIndex(roles);
+        if(titleIndex>=0){
+            const input=document.createElement('input'); input.type='text'; input.id='mergeTitle';
+            const existing=mergeEditOriginal && JSON.stringify(path)===JSON.stringify(mergeEditOriginal.path) ? mergeTable.rows[titleIndex] : null;
+            const original=existing?.textContent.trim() || '';
+            input.value=original; input.dataset.original=original;
+            const rich=existing?.querySelector('img,table,svg,canvas,video,audio,iframe,object,embed,hr');
+            if(rich){input.readOnly=true;input.placeholder='Edite o conteúdo diretamente na tabela';}
+            field('Título',input);
+        }
         // Ordem da abertura dos grupos: do ancestral externo ao interno.
         for (let level = 1; level <= n; level++) {
             const role = { path: path.slice(0, level) };
-            fieldList('Campos do GroupHeader ' + level + ' — ' + role.path.join(' › '), role.path, level);
+            fieldList('Colunas do grupo ' + role.path.at(-1), role.path, level);
         }
+        fieldList('Colunas do Detalhe', path);
         field('TableFooter (totals)', optionSelect({ path: [] }, mergeRoleIndex(roles,'TableFooter')));
         const summary = document.createElement('div');
         summary.style.gridColumn = '1 / -1';
         summary.style.color = '#666';
         summary.textContent = n ? `${n} nível(is) de agrupamento: ${path.slice(0, -1).join(' › ')}.` : 'A coleção de detalhe não possui grupos ancestrais.';
         panel.append(summary);
-        const visibility = document.createElement('fieldset');
-        visibility.style.gridColumn = '1 / -1';
-        const legend = document.createElement('legend'); legend.textContent = 'Visibilidade das linhas'; visibility.append(legend);
-        roles.forEach((role,i) => visibility.append(visibilityControl(i,role))); panel.append(visibility);
         mergeValidateCreationFields();
         return;
     }
@@ -7094,7 +7115,6 @@ function mergeDialogRows() {
             cell.append(optionSelect(role, i));
         else
             cell.textContent = role.path.join(' › ') || 'ROOT';
-        cell.append(visibilityControl(i, role));
     }
 }
 function openDynamicTable(createNew = false, target = null) {
@@ -7155,7 +7175,7 @@ mg('Detail').addEventListener('change', () => { mergeDraftPagination = {}; merge
 for (const id of ['StaticCols', 'StaticRows'])
     mg(id).addEventListener('input', () => { if (mergeCreateTarget && mg('Path').value === '[]')
         mg('OK').disabled = !mergeStaticValid(); });
-function mergeApplyEditedConfig(config, count, cols, blankOrigins = {}) {
+function mergeApplyEditedConfig(config, count, cols, blankOrigins = {}, titleText) {
     const table = mergeTable, old = mergeEditOriginal;
     if (!table?.isConnected || !old)
         return false;
@@ -7167,6 +7187,7 @@ function mergeApplyEditedConfig(config, count, cols, blankOrigins = {}) {
     if (sameFields && equal(old.totals || {}, config.totals)) {
         historyRemember();
         table.dataset.mergeConfig = JSON.stringify(config);
+        if(titleText !== undefined)mergeWriteTitle(table,config,titleText);
         historyCommit();
         return true;
     }
@@ -7225,6 +7246,7 @@ function mergeApplyEditedConfig(config, count, cols, blankOrigins = {}) {
         if (child.matches('thead,tbody,tfoot,tr') || (!equal(oldCols, newCols) && child.matches('colgroup')))
             child.remove();
     table.append(body);
+    if(titleText !== undefined)mergeWriteTitle(table,config,titleText);
     table.dataset.mergeConfig = JSON.stringify(config);
     if (!equal(oldCols, newCols)) mergeFitTemplateColumns(table, config);
     selectObjectParagraph(table.closest('.object-paragraph'));
@@ -7260,7 +7282,8 @@ mg('OK').addEventListener('click', () => {
             totals[sel.dataset.row] = sel.value;
     const config = { path: JSON.parse(mg('Path').value), detail: Number(mg('Detail').value), totals, pagination: Object.fromEntries([...mergeDialog.querySelectorAll("input[data-pagination-key]")].map(cb => [cb.dataset.paginationKey, cb.checked])) };
     if(mergeEditOriginal && JSON.stringify(config.path)===JSON.stringify(mergeEditOriginal.path) && mergeEditOriginal.freeRows) config.freeRows=[...mergeEditOriginal.freeRows];
-    config.IsVisible = Object.fromEntries([...mergeDialog.querySelectorAll("input[data-row-visibility]")].map(cb => [cb.dataset.rowVisibility, cb.checked]));
+    const rowCount = mergeCreateTarget ? mergeCreationLayout().count : mergeTable.rows.length;
+    config.IsVisible = Object.fromEntries(Array.from({length:rowCount},(_,i)=>[i,mergeDraftVisibility[i]!==false]));
     if (mergeCreateTarget) {
         config.selectedFields = Object.create(null);
         const blankOrigins = {};
@@ -7278,15 +7301,28 @@ mg('OK').addEventListener('click', () => {
         config.ColumnIsVisible = Object.fromEntries([...mg('CreateFields').querySelectorAll('input[data-field-path]')].filter(cb=>cb.checked && cb.dataset.fieldPath===JSON.stringify(config.path)).map((cb,i)=>[i,cb.parentElement.querySelector('input[data-column-visibility]')?.checked!==false]));
         if (!Object.values(config.ColumnIsVisible).some(Boolean)) { alert('Mantenha pelo menos uma coluna visível.'); return; }
         config.autoTemplate = true;
+        const titleInput=mg('Title');
+        const samePath = mergeEditOriginal && JSON.stringify(config.path)===JSON.stringify(mergeEditOriginal.path);
+        const titleText=titleInput && !titleInput.readOnly && (!samePath || titleInput.value.trim()!==titleInput.dataset.original) ? titleInput.value.trim() : undefined;
+        const roles=mergeRoles(config.path,config.detail,count,config);
+        if(titleText !== undefined){
+            const titleIndex=mergeTitleIndex(roles);
+            if(titleIndex>=0)config.IsVisible[titleIndex]=!!titleText;
+        }
+        for(let i=0;i<roles.length;i++){
+            const role=roles[i];
+            if(!role.footer||role.free)continue;
+            config.IsVisible[i]=!!config.totals?.[i];
+        }
         if (mergeEditOriginal) {
-            if (!mergeApplyEditedConfig(config, count, cols, blankOrigins))
+            if (!mergeApplyEditedConfig(config, count, cols, blankOrigins, titleText))
                 return;
             mergeDialog.close();
             mergeSync();
             return;
         }
         mergeDialog.close();
-        insertTable(target, count, cols, config);
+        insertTable(target, count, cols, config, titleText);
         mergeSync();
         return;
     }
@@ -8531,6 +8567,32 @@ async function templateOpen(){
     }catch(e){if(e.name!=='AbortError')alert('Não foi possível abrir: '+e.message);}
     finally{wxTemplateBusy=false;}
 }
+// Carrega somente os dados, conservando o layout e o nome do documento em edição.
+async function wxOpenDatasetFile(file){
+    wxCheckDatasetName(file.name);
+    const token=++mergeLoadToken, data=await wxReadDataset(file);
+    if(!mergeLoadJson(data,file.name,token))return;
+    restoreDocumentSelection();
+}
+const wxDatasetInput=document.getElementById('datasetFile');
+wxDatasetInput.addEventListener('change',async()=>{
+    const file=wxDatasetInput.files[0];wxDatasetInput.value='';
+    if(!file||wxTemplateBusy||wxWorkspaceAiBusy)return;
+    wxTemplateBusy=true;
+    try{await wxOpenDatasetFile(file);}catch(e){alert('Não foi possível carregar o dataset: '+e.message);}finally{wxTemplateBusy=false;}
+});
+async function wxDatasetOpen(){
+    if(wxTemplateBusy||wxWorkspaceAiBusy)return;
+    rememberDocumentSelection();
+    if(IsEmbedded){await wxOpenInput(wxDatasetInput,'datasets',wxFileTypes.datasets);return;}
+    wxTemplateBusy=true;
+    try{
+        const choice=await wxWorkSelect(['datasets']);
+        if(choice)await wxOpenDatasetFile(await choice.entry.handle.getFile());
+    }catch(e){if(e.name!=='AbortError')alert('Não foi possível carregar o dataset: '+e.message);}
+    finally{wxTemplateBusy=false;restoreDocumentSelection();}
+}
+document.getElementById('datasetOpen').onclick=wxDatasetOpen;
 function templateNew(){if(wxTemplateBusy||wxWorkspaceAiBusy)return;if(!confirm('Criar um documento em branco? O documento atual e os dados carregados serão descartados.'))return;++mergeLoadToken;templateRestore(wxEmptyTemplate);wxCurrentFile=null;window.wxLastFileName='';wxShowReportName();}
 document.getElementById('templateSave').onclick=()=>templateSave();
 const wxSaveAsButton=document.getElementById('reportSave');
@@ -10203,7 +10265,7 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
         const selectedFields = Object.create(null), totals = {}, pagination = {};
         function checkFields(fields, p, required) {
             const available = mergeColumnFields(p);
-            if (!Array.isArray(fields) || (required && !fields.length) || fields.length > 1000 || (p !== path && new Set(fields).size !== fields.length) || fields.some(k => !available.includes(k))) throw Error('Campos inválidos em ' + p.join(' › '));
+            if (!Array.isArray(fields) || (required && !fields.length) || fields.length > 1000 || (p !== path && new Set(fields).size !== fields.length) || fields.some(k => !available.includes(k))) throw Error('Colunas inválidas em ' + p.join(' › '));
             selectedFields[JSON.stringify(p)] = fields;
         }
         checkFields(c.fields, path, true);
@@ -10275,7 +10337,7 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
         let fields;
         if(cfg){const n=cfg.path.length-1,roles=mergeRoles(cfg.path,cfg.detail,rows.length,cfg);
             if(row){if(add&&(roles[i-1]?.label==='Detail'||roles[i-1]?.invalid))throw Error('O Detail não admite linhas sem tipo abaixo dele. Expanda verticalmente suas células.');if(!add&&!roles[i]?.free)throw Error('Não exclua linhas tipadas de tabelas dinâmicas; use setRowVisibility. Linhas sem tipo podem ser excluídas.');}
-            else{fields=[...(cfg.selectedFields?.[JSON.stringify(cfg.path)]??mergeColumnFields(cfg.path))];if(fields.length!==cols)throw Error('Campos e colunas incompatíveis.');if(add&&c.field!==undefined&&c.field!==''&&!mergeColumnFields(cfg.path).includes(c.field))throw Error('Campo de detalhe indisponível.');if(add&&c.title!==undefined&&(typeof c.title!=='string'||c.title.length>20000))throw Error('Título inválido.');}
+            else{fields=[...(cfg.selectedFields?.[JSON.stringify(cfg.path)]??mergeColumnFields(cfg.path))];if(fields.length!==cols)throw Error('Quantidade de colunas incompatível.');if(add&&c.field!==undefined&&c.field!==''&&!mergeColumnFields(cfg.path).includes(c.field))throw Error('Campo de detalhe indisponível.');if(add&&c.title!==undefined&&(typeof c.title!=='string'||c.title.length>20000))throw Error('Título inválido.');}
         }
         return {t,rows,cols,cfg,row,add,i,fields};
     }
@@ -10846,7 +10908,7 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
         for(const j of joins){const target=book.sheets[j.sheet];if(!target||!fields.includes(j.local)||!target.headers.includes(j.remote)||!Array.isArray(j.fields))throw Error('Junção inválida.');const lookup=new Map();for(const r of target.rows){const k=r[j.remote];if(k===null)continue;if(lookup.has(k))throw Error('Chave não exclusiva na aba '+j.sheet+': '+j.remote);lookup.set(k,r);}
             for(const f of j.fields){if(!target.headers.includes(f.field)||typeof f.as!=='string'||!f.as||fields.includes(f.as))throw Error('Campo de junção inválido.');fields.push(f.as);if(Object.hasOwn(target.formats??{},f.field))sourceFormats.set(f.as,target.formats[f.field]);if(target.currencyFields?.includes(f.field))moneyFields.add(f.as);}
             rows=rows.map(r=>({...r,...Object.fromEntries(j.fields.map(f=>[f.as,lookup.get(r[j.local])?.[f.field]??null]))}));}
-        const formats=plan.formats??{};if(!formats||typeof formats!=='object'||Array.isArray(formats)||Object.entries(formats).some(([f,t])=>!fields.includes(f)||!['currency','general','integer','decimal','date'].includes(t)))throw Error('Formatos de campos inválidos.');
+        const formats=plan.formats??{};if(!formats||typeof formats!=='object'||Array.isArray(formats)||Object.entries(formats).some(([f,t])=>!fields.includes(f)||!['currency','general','integer','decimal','date'].includes(t)))throw Error('Formatos de colunas inválidos.');
         const formatFor=f=>Object.hasOwn(formats,f)?formats[f]:(sourceFormats.get(f)??(moneyFields.has(f)?'currency':'general'));
         const names=xs=>Array.isArray(xs)&&xs.every(k=>fields.includes(k))&&new Set(xs).size===xs.length;
         const safeName=n=>typeof n==='string'&&n.trim()&&n.length<=100&&!/[{}]/.test(n);
@@ -10947,7 +11009,6 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
     function excelManualDefault(book,sheet=Object.keys(book.sheets)[0]){
         return {op:'excelPlan',report:true,sheet,formats:{},joins:[],groups:[],detail:{name:sheet,fields:[...book.sheets[sheet].headers]},totals:[],charts:[]};
     }
-    function excelManualComparable(p){if(!p)return '';const {workbookStructure,...rest}=p;return JSON.stringify(rest,(_k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);}
     function excelManualDialog(book,previous){
         const saved=excelManualClean(book,previous), draft=structuredClone(saved??excelManualDefault(book));
         // Linhas da aba principal sem PK representam somente grupos, nunca joins.
@@ -11169,12 +11230,10 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
             d.showModal();
         });
     }
-    async function excelManualImport(book,base,token,previous,existing,report){
+    async function excelManualImport(book,base,token,previous){
         const choice=await excelManualDialog(book,previous);if(!choice)return;
         const plan=choice.plan,data=excelBuild(book,plan);
         if(token!==mergeLoadToken)throw Error('A fonte de dados mudou durante a importação.');
-        const same=existing&&report&&previous?.workbookStructure===plan.workbookStructure&&excelManualComparable(previous)===excelManualComparable(plan);
-        if(same){await wxSaveBlob('datasets',wxJsonBlob(data),base);await wxLoadNamedDataset(base,data);await wxPreviewReport();return;}
         ++mergeLoadToken;
         templateRestore({...wxEmptyTemplate,data,dataFileName:wxWorkName('datasets',base),fileName:wxWorkName('templates',base)});
         window.wxLastFileName=base;wxCurrentFile=null;wxShowReportName(base);
@@ -11192,7 +11251,13 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
             const cols=config.selectedFields[JSON.stringify(config.path)];
             const suffix={sum:'Sum',count:'Count',avg:'Avg',min:'Min',max:'Max'};
             for(let i=0;i<roles.length;i++){
-                const role=roles[i];if(!role.footer||role.free)continue;
+                const role=roles[i];
+                // O título vazio usa a visibilidade já existente da linha, sem alterar a paginação.
+                if(role.label==='TableHeader' && i!==mergeColumnHeaderIndex(roles)){
+                    const row=table.rows[i];
+                    if(!row.textContent.trim() && !row.querySelector('img,table,svg,canvas,video,audio,iframe,object,embed,hr'))config.IsVisible[i]=false;
+                }
+                if(!role.footer||role.free)continue;
                 const ms=role.path.length?plan.groups[role.path.length-1].totals:plan.totals;
                 if(!ms.length){config.IsVisible[i]=false;continue;}
                 config.IsVisible[i]=true;
@@ -11219,25 +11284,15 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
         await wxSaveBlob('datasets',wxJsonBlob(data),base);
         await wxSaveReportPair(base);
         await wxSaveBlob('plans',wxJsonBlob(plan),base);
-        await wxPreviewReport();
     }
     async function excelImportWorkspace(file,instructions=''){
         const base=wxBaseFileName(file.name), token=mergeLoadToken;
         const book=await excelRead(file);
-        const existing=await wxWorkRead('templates',base), report=await wxWorkRead('reports',base), planFile=await wxWorkRead('plans',base);
-        let previous=null;
-        if(planFile)try{previous=JSON.parse(await planFile.text());}catch(e){console.warn('Plano inválido:',e);}
-        if(!wxPwaHasAI)return excelManualImport(book,base,token,previous,existing,report);
-        // Somente uma instrução explícita de replanejamento ou mudança de esquema
-        // justifica a IA. Os valores e a quantidade de registros não fazem parte do esquema.
-        if(!instructions.trim()&&existing&&report&&previous?.op==='excelPlan'&&previous.workbookStructure===excelStructure(book)){
-            const data=excelBuild(book,previous);
-            if(token!==mergeLoadToken)throw Error('A fonte de dados mudou durante a importação.');
-            await wxSaveBlob('datasets',wxJsonBlob(data),base);
-            await wxLoadNamedDataset(base,data);
-            addAssistantMessage('assistant','Estrutura preservada. Dataset atualizado sem IA: '+base+'. Montando o relatório…');
-            if(await wxPreviewReport())addAssistantMessage('assistant','Importação concluída. Relatório exibido: '+base+'.');
-            return;
+        if(!wxPwaHasAI){
+            const planFile=await wxWorkRead('plans',base);
+            let previous=null;
+            if(planFile)try{previous=JSON.parse(await planFile.text());}catch(e){console.warn('Plano inválido:',e);}
+            return excelManualImport(book,base,token,previous);
         }
         excelRequireAI();
         const request='Gere um relatório dinâmico completo a partir exclusivamente dos dados reais desta planilha. '+
@@ -11246,7 +11301,7 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
             'Critérios automáticos: identifique dimensões de negócio e medidas. Havendo dimensões de agrupamento relevantes, planeje grupos hierárquicos (por exemplo, cliente, categoria de produto e produto SOMENTE quando cada FK for repetível dentro do contexto de seus grupos ancestrais; toda FK com cardinalidade contextual maior que 1 deve virar grupo próprio, com descrição no cabeçalho; FK com cardinalidade contextual de 0 ou 1 não deve virar grupo, e sua descrição deve ficar no Detail quando houver valor). Não retorne groups vazio por conveniência. Só use uma listagem plana quando não houver FK repetível e, além disso, os dados não admitirem agrupamento significativo ou o usuário a solicitar. Inclua subtotais em cada grupo e total geral das medidas aditivas pertinentes, como quantidade e valor de venda; não some identificadores nem preços unitários. Planeje gráficos consolidados por dimensões úteis; em vendas, quando os campos existirem, faturamento por cliente e faturamento por categoria em duas coleções distintas. Não invente dados, campos ou relacionamentos. No Detail priorize os campos necessários para identificar e descrever a operação e as medidas; mantenha os campos necessários para posicionar os totais, mas não repita os campos já exibidos nos grupos. O relatório deve ser legível e adequado aos dados.';
         const planned=await excelPlanRequest(book,request,null);
         if(token!==mergeLoadToken)throw Error('A fonte de dados mudou durante a importação.');
-        // Um novo esquema exige um modelo novo, não adaptações ao modelo antigo.
+        // Toda importação gera um modelo novo, mesmo com o esquema inalterado.
         ++mergeLoadToken;
         templateRestore({...wxEmptyTemplate,data:planned.data,dataFileName:wxWorkName('datasets',base),fileName:wxWorkName('templates',base)});
         window.wxLastFileName=base;wxCurrentFile=null;wxShowReportName(base);
@@ -11265,10 +11320,10 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
         await aiExecuteWithCorrection(result.operations,layoutPrompt,context);
         aiFitConventionalHeader();
         aiCleanAutomaticReportFields();
-        // Calcule as larguras finais a partir do Dataset atual, inclusive se o modelo foi reaproveitado.
+        // Calcule as larguras finais a partir do Dataset atual.
         for (const table of page.querySelectorAll('table.wordex-table[data-merge-config]')) mergeFitTemplateColumns(table);
         // Só publique o novo conjunto após gerar o layout. O esquema é confirmado
-        // no Plan depois de salvar o par, para uma falha não habilitar reuso indevido.
+        // no Plan depois de salvar o par.
         const pendingPlan={...planned.plan};delete pendingPlan.workbookStructure;
         await wxSaveBlob('plans',wxJsonBlob(pendingPlan),base);
         await wxSaveBlob('datasets',wxJsonBlob(planned.data),base);
@@ -11280,9 +11335,7 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
         await wxSaveBlob('reports',templateBlob(reportName,true),base);
         await wxSaveBlob('plans',wxJsonBlob(planned.plan),base);
         wxCurrentFile=null;templateFileName=reportName;wxShowReportName(reportName);
-        addAssistantMessage('assistant','Template e Report salvos: '+base+'. Montando o relatório…');
-        if(await wxPreviewReport())addAssistantMessage('assistant','Importação concluída. Relatório exibido: '+base+'.');
-        else addAssistantMessage('assistant','Template e Report salvos; visualização não concluída.');
+        addAssistantMessage('assistant','Importação concluída. Template e Report salvos: '+base+'.');
     }
     excelButton.addEventListener('click',async()=>{
         if(assistantRequestBusy||wxTemplateBusy)return;
@@ -11503,7 +11556,7 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
     }
     function seedConversation() {
         messages.innerHTML = '';
-        addAssistantMessage('assistant', 'Wordex v' + WORDEX_VERSION + '. Você também pode pedir a criação de uma planilha Excel. Digite o que deseja criar ou modificar. Com dados carregados posso usar campos, tabelas dinâmicas e gráficos existentes. Sem dados carregados posso criar documentos estáticos e usar macros sistêmicas. Exemplo testa o motor local sem consumir a API.');
+        addAssistantMessage('assistant', 'Wordex v' + WORDEX_VERSION + '. Você também pode pedir a criação de uma planilha Excel. Digite o que deseja criar ou modificar. Com dados carregados posso usar colunas, tabelas dinâmicas e gráficos existentes. Sem dados carregados posso criar documentos estáticos e usar macros sistêmicas. Exemplo testa o motor local sem consumir a API.');
     }
 
     openButton.addEventListener('click', () => setAssistantCollapsed(false));
