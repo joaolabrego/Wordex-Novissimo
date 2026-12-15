@@ -8,10 +8,10 @@ if errorlevel 1 (
     pause
     exit /b 1
 )
-if not exist "%~dp0wordex.js" (
-    echo wordex.js nao encontrado.
+if not exist "%~dp0js\wordex.js" (
+    echo js\wordex.js nao encontrado.
     pause
     exit /b 1
 )
-node.exe "%~dp0wordex.js"
+node.exe "%~dp0js\wordex.js"
 exit /b %errorlevel%

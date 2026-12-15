@@ -11,8 +11,9 @@ if(SERVER_URL.protocol!=='http:' || SERVER_URL.hostname!=='127.0.0.1' && SERVER_
 const HOST = SERVER_URL.hostname, PORT = Number(SERVER_URL.port || 80), ORIGIN = SERVER_URL.origin;
 const ALLOWED_ORIGINS = new Set(CONFIG.allowedOrigins || []);
 if(typeof CONFIG.localAccessToken!=='string' || !/^[a-f0-9]{64}$/.test(CONFIG.localAccessToken))throw Error('Credencial local do Wordex inválida.');
-const HTML = path.join(__dirname, 'wordex.html');
-const HISTORY = path.join(__dirname, 'history.json');
+const ROOT = path.resolve(__dirname, '..');
+const HTML = path.join(ROOT, 'wordex.html');
+const HISTORY = path.join(ROOT, 'json', 'history.json');
 const { randomUUID, timingSafeEqual } = require('node:crypto');
 function readHistory(){
   let raw;try{raw=fs.readFileSync(HISTORY,'utf8');}catch(e){if(e.code==='ENOENT')return [];throw e;}
@@ -76,12 +77,12 @@ function createServer(initialProvider,initialKey,initialModel,fetcher=fetch,conf
   function json(status,obj){if(res.destroyed)return;res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(obj));}
   if(req.headers.host!==SERVER_URL.host)return json(403,{error:'Host não autorizado.'});
   if(req.method==='GET'&&req.url==='/'){res.writeHead(302,{Location:'/wordex.html','Cache-Control':'no-store'});return res.end();}
-  const assets={'/wordex.html':'text/html; charset=utf-8','/manifest.webmanifest':'application/manifest+json; charset=utf-8','/service-worker.js':'text/javascript; charset=utf-8','/wordex-config.js':'text/javascript; charset=utf-8','/icon-192.png':'image/png','/icon-512.png':'image/png'};
+  const assets={'/wordex.html':'text/html; charset=utf-8','/manifest.webmanifest':'application/manifest+json; charset=utf-8','/js/service-worker.js':'text/javascript; charset=utf-8','/js/wordex-config.js':'text/javascript; charset=utf-8','/images/wordex-192.png':'image/png','/images/wordex-512.png':'image/png'};
   // Requisicao de atualizacao direta do PWA, sem passar pelo cache do Service Worker.
   if(req.method==='GET'&&req.url==='/wordex.html?wx-refresh=1')req.url='/wordex.html';
   if(req.method==='GET'&&Object.hasOwn(assets,req.url)){
-    if(req.url==='/wordex-config.js' && ((req.headers.origin && req.headers.origin!==ORIGIN) || (req.headers['sec-fetch-site'] && !['same-origin','none'].includes(req.headers['sec-fetch-site']))))return json(403,{error:'Origem não autorizada.'});
-    try{const data=fs.readFileSync(path.join(__dirname,req.url.slice(1)));res.writeHead(200,{'Content-Type':assets[req.url],'Cache-Control':['/wordex.html','/service-worker.js','/wordex-config.js'].includes(req.url)?'no-store':'no-cache','X-Content-Type-Options':'nosniff',...(req.url==='/wordex-config.js'?{'Cross-Origin-Resource-Policy':'same-origin'}:{})});res.end(data);}catch{return json(404,{error:'Recurso PWA não encontrado.'});}return;
+    if(req.url==='/js/wordex-config.js' && ((req.headers.origin && req.headers.origin!==ORIGIN) || (req.headers['sec-fetch-site'] && !['same-origin','none'].includes(req.headers['sec-fetch-site']))))return json(403,{error:'Origem não autorizada.'});
+    try{const data=fs.readFileSync(path.join(ROOT,req.url.slice(1)));res.writeHead(200,{'Content-Type':assets[req.url],'Cache-Control':['/wordex.html','/js/service-worker.js','/js/wordex-config.js'].includes(req.url)?'no-store':'no-cache','X-Content-Type-Options':'nosniff',...(req.url==='/js/service-worker.js'?{'Service-Worker-Allowed':'/'}:{}),...(req.url==='/js/wordex-config.js'?{'Cross-Origin-Resource-Policy':'same-origin'}:{})});res.end(data);}catch{return json(404,{error:'Recurso PWA não encontrado.'});}return;
   }
   // Somente a API de IA aceita CORS. Origens externas exigem autorização explícita
   // e a credencial local. Origin:null é usado pelo HTML aberto diretamente no disco.
@@ -143,7 +144,7 @@ function createServer(initialProvider,initialKey,initialModel,fetcher=fetch,conf
  });
 }
 async function main(){
- if(!fs.existsSync(HTML))throw Error('Coloque wordex.html na mesma pasta.');
+ if(!fs.existsSync(HTML))throw Error('Coloque wordex.html na raiz do Wordex.');
  const configuration={p:null,key:null,model:null};
  const server=createServer(null,null,null,fetch,configuration);
  await new Promise((resolve,reject)=>{
@@ -154,7 +155,7 @@ async function main(){
  console.log(`\nWORDEX — servidor HTTP pronto.\nEndereço do WORDEX: ${ORIGIN}/wordex.html\nCtrl+C para encerrar.\n`);
  if(process.argv.includes('--sem-ia')){console.log('Modo sem IA.');return;}
  console.log('Configure a IA abaixo. O WORDEX é aberto pelo atalho do Windows.');
- const providers=JSON.parse(fs.readFileSync(path.join(__dirname,'providers.json'),'utf8'));
+ const providers=JSON.parse(fs.readFileSync(path.join(ROOT,'json','providers.json'),'utf8'));
  let muted=false;
  const out=new Writable({write(chunk,enc,cb){
    if(!muted)process.stdout.write(chunk,enc);

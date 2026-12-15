@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wordex</title>
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/icon-192.png" type="image/png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="images/wordex-192.png" type="image/png">
 <meta name="theme-color" content="#1755a0">
-<script src="wordex-config.js"></script>
+<script src="js/wordex-config.js"></script>
 <script>
 // PWA e IA possuem ciclos de vida independentes.
 const wxConfig = typeof WORDEX_CONFIG === 'undefined' ? null : WORDEX_CONFIG;
@@ -40,7 +40,7 @@ async function wxPwaRefreshOnOpen(){
             cache:'no-store',signal:AbortSignal.timeout(5000)
         });
         if(!response.ok || response.redirected || !/^text\/html\b/i.test(response.headers.get('Content-Type')||''))return false;
-        const cache=await caches.open('wordex-pwa-network-first-2');
+        const cache=await caches.open('wordex-pwa-network-first-345');
         await cache.put('/wordex.html',response);
         sessionStorage.setItem(marker,'1');
         location.reload();
@@ -66,7 +66,7 @@ async function wxPwaRefreshAI(){
 {
     window.addEventListener('load',()=>{
         wxPwaRefreshAI();
-        if(wxPwa && 'serviceWorker' in navigator)navigator.serviceWorker.register('/service-worker.js',{scope:'/'}).catch(e=>console.error('PWA: cache offline indisponível.',e));
+        if(wxPwa && 'serviceWorker' in navigator)navigator.serviceWorker.register('/js/service-worker.js',{scope:'/'}).catch(e=>console.error('PWA: cache offline indisponível.',e));
     });
     window.setInterval(wxPwaRefreshAI,5000);
     window.addEventListener('focus',wxPwaRefreshAI);
@@ -76,7 +76,7 @@ async function wxPwaRefreshAI(){
 </script>
 
 <script>
-const WORDEX_VERSION = 341;
+const WORDEX_VERSION = 345;
 const IsEmbedded = window.self !== window.top;
 // Bloquear atalhos do editor antes dos demais listeners, se a inicialização abortar.
 for (const type of ['keydown','keyup']) window.addEventListener(type,event=>{
@@ -8437,9 +8437,12 @@ function templateBlob(name, report = false) {
     const marker = '<script id="wordex-template-state" type="application/json">null</' + 'script>';
     const html = templateOriginalHtml.replace(marker, () => marker.replace('>null<', () => '>' + payload + '<'));
     if (html === templateOriginalHtml) throw Error('Estado do modelo não localizado.');
-    // Reports ficam em work/reports; a configuracao permanece na raiz do Wordex.
-    const reportHtml = html.replace(/^<script src="(?:\.\.\/\.\.\/)?wordex-config\.js"><\/script>$/m,
-        '<script src="../../wordex-config.js"></' + 'script>');
+    // Reports ficam em work/reports; os recursos de sistema ficam na raiz e subpastas.
+    const reportHtml = html
+        .replace(/^<script src="(?:\.\.\/\.\.\/)?js\/wordex-config\.js"><\/script>$/m,
+            '<script src="../../js/wordex-config.js"></' + 'script>')
+        .replace('href="manifest.webmanifest"','href="../../manifest.webmanifest"')
+        .replace('href="images/wordex-192.png"','href="../../images/wordex-192.png"');
     return new Blob([reportHtml], {type:'text/html;charset=utf-8'});
 }
 // O conteúdo de um arquivo importado nunca substitui o código do motor corrente.
@@ -8472,6 +8475,7 @@ function templateRestore(saved) {
 }
 function wxShowReportName(name='') {
     const label=document.getElementById('wxReportName');
+    if(!/\.report\.html$/i.test(name))name='';
     label.textContent=name;
     label.title=name;
 }
@@ -8481,7 +8485,7 @@ if (templateInitialState) {
     let pathName=location.pathname.split('/').pop();
     try{pathName=decodeURIComponent(pathName);}catch(e){}
     window.wxLastFileName=/\.report\.html$/i.test(pathName)?pathName:templateInitialState.fileName;
-    const reportName=/\.report\.html$/i.test(pathName)?pathName:templateInitialState.fileName;
+    const reportName=/\.report\.html$/i.test(pathName)?pathName:'';
     if(/\.report\.html$/i.test(reportName||''))wxShowReportName(reportName);
 }
 let wxCurrentFile=null, wxTemplateBusy=false;
@@ -8500,6 +8504,56 @@ async function wxSaveReportPair(base){
     await wxSaveBlob('reports',report,base);
     wxCurrentFile=null;templateFileName=reportName;wxShowReportName(reportName);
 }
+// Salvar sempre oferece um nome-base; o destino é um conjunto de artefatos.
+function wxAskSaveName(current){
+    const d=document.createElement('dialog');d.id='wxSaveNameDialog';
+    d.innerHTML='<form><div class="dialog-title">Salvar</div><div class="dialog-body" style="display:grid;gap:8px;min-width:320px"><label style="display:grid;gap:4px">Nome do arquivo:<input type="text" required autofocus></label><span role="alert" style="color:#a32626"></span></div><div class="dialog-actions"><button type="submit">OK</button><button type="button" data-cancel>Cancelar</button></div></form>';
+    const input=d.querySelector('input'), error=d.querySelector('[role=alert]');input.value=current||'Wordex';
+    document.body.append(d);
+    return new Promise(resolve=>{
+        let result=null;
+        d.querySelector('form').onsubmit=e=>{e.preventDefault();const value=input.value.trim();const base=wxBaseFileName(value);
+            if(!base||/[\\/:*?"<>|\x00-\x1f]/.test(value)||/[. ]$/.test(base)||/^(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)/i.test(base)){error.textContent='Informe um nome de arquivo válido.';input.focus();return;}
+            result=base;d.close();};
+        d.querySelector('[data-cancel]').onclick=()=>d.close();
+        d.addEventListener('close',()=>{d.remove();resolve(result);},{once:true});
+        d.showModal();input.focus();input.select();
+    });
+}
+async function wxRemoveSavedFile(kind,name){
+    try{await (await wxWorkFolder(kind)).removeEntry(name);}catch(e){if(e.name!=='NotFoundError')throw e;}
+}
+async function wxSaveNamedDocument(base){
+    const same=(a,b)=>!!a&&!!b&&a.toLocaleLowerCase('pt-BR')===b.toLocaleLowerCase('pt-BR');
+    const current=window.wxLastFileName;
+    const source=mergeData!==null?(wxBaseFileName(mergeFilename)||current):'';
+    const changingSource=!same(source,base)&&(!same(current,base)||!!source);
+    const existing=await Promise.all(wxWorkKinds.filter(k=>k!=='workbooks').map(async k=>[k,await wxWorkRead(k,base)]));
+    const targetBook=await wxWorkWorkbook(base);
+    if((targetBook||existing.some(([,file])=>file))&&!confirm('Deseja sobrescrever o arquivo?'))return false;
+    // Leia a origem antes de gravar: Salvar com outro nome nunca altera a origem.
+    const plan=changingSource&&source?await wxWorkRead('plans',source):null;
+    const book=changingSource&&source?await wxWorkWorkbook(source):null;
+    const dataset=mergeData===null?null:wxJsonBlob(mergeData);
+    if(dataset)await wxSaveBlob('datasets',dataset,base);
+    else if(existing.find(([k])=>k==='datasets')?.[1])await wxRemoveSavedFile('datasets',wxWorkName('datasets',base));
+    if(changingSource){
+        if(plan)await wxSaveBlob('plans',plan,base);
+        else if(existing.find(([k])=>k==='plans')?.[1])await wxRemoveSavedFile('plans',wxWorkName('plans',base));
+        if(book){
+            // Preserve o formato físico da planilha, inclusive XLSM.
+            const suffix=book.name.slice(wxBaseFileName(book.name).length);
+            const name=base+suffix;
+            const h=await (await wxWorkFolder('workbooks')).getFileHandle(name,{create:true});
+            const writer=await h.createWritable();try{await writer.write(book);await writer.close();}catch(e){try{await writer.abort();}catch{}throw e;}
+            if(targetBook&&!same(targetBook.name,name))await wxRemoveSavedFile('workbooks',targetBook.name);
+        }else if(targetBook)await wxRemoveSavedFile('workbooks',targetBook.name);
+    }
+    await wxSaveReportPair(base);
+    window.wxLastFileName=base;
+    mergeFilename=dataset?wxWorkName('datasets',base):'';mergeSync();
+    return true;
+}
 async function templateSave(as=false, selectedKind='reports') {
     if(wxTemplateBusy||wxWorkspaceAiBusy)return; wxTemplateBusy=true;
     try {
@@ -8507,15 +8561,9 @@ async function templateSave(as=false, selectedKind='reports') {
         if(!['reports','templates','datasets'].includes(requestedKind))throw Error('Tipo de arquivo inválido.');
         if(requestedKind==='datasets'&&mergeData===null)throw Error('Nenhum dado carregado.');
         const kind=requestedKind;
-        if(!IsEmbedded&&!window.wxLastFileName){
-            const entered=prompt('Nome do documento:','Wordex');if(entered===null)return;
-            if(!entered.trim())throw Error('Informe um nome.');
-            wxWorkName(kind,entered.trim());
-            if((await wxWorkRead('templates',entered)||await wxWorkRead('reports',entered)||await wxWorkRead('datasets',entered))&&!confirm('Já existem arquivos com esse nome. Deseja continuar?'))return;
-            window.wxLastFileName=entered.trim();
-        }
         if(!IsEmbedded&&(kind==='reports'||kind==='templates')){
-            await wxSaveReportPair(window.wxLastFileName);return;
+            rememberDocumentSelection();const base=await wxAskSaveName(window.wxLastFileName);if(base===null)return;
+            await wxSaveNamedDocument(base);return;
         }
         const name=wxWorkName(kind);
         const blob=kind==='datasets'?wxJsonBlob(mergeData):templateBlob(name,kind==='reports');
@@ -8523,7 +8571,7 @@ async function templateSave(as=false, selectedKind='reports') {
         if(kind==='reports'){wxCurrentFile=null;templateFileName=name;wxShowReportName(name);}
         else if(kind==='templates'){if(!wxCurrentFile)templateFileName=name;}
         else {mergeFilename=name;mergeSync();}
-    }catch(e){if(e.name!=='AbortError')alert('Não foi possível salvar: '+e.message);}finally{wxTemplateBusy=false;}
+    }catch(e){if(e.name!=='AbortError')alert('Não foi possível salvar: '+e.message);}finally{wxTemplateBusy=false;if(!IsEmbedded)restoreDocumentSelection();}
 }
 async function wxReadModel(file,kind=wxFileKind(file.name)){
     const text=await file.text();
@@ -8535,29 +8583,32 @@ function wxValidateDataset(parsed){
     return parsed;
 }
 async function wxReadDataset(file){return wxValidateDataset(JSON.parse((await file.text()).replace(/^\uFEFF/,'')));}
-// Carrega o par pelo nome-base; um dataset jamais herda o modelo de outro nome.
-async function wxLoadNamedDataset(base,data){
-    wxValidateDataset(data);
-    const file=await wxWorkRead('templates',base);
-    const state=file?await wxReadModel(file):wxEmptyTemplate;
+// Uma abertura troca todo o contexto pelo conjunto de mesmo nome-base.
+// O Template é a fonte de edição; o Report contém o modelo de reserva.
+async function wxLoadNamedDocument(base,selectedKind=null,selectedFile=null,providedData=undefined){
+    const kinds=['templates','reports','datasets'];
+    const [template,report,dataset]=await Promise.all(kinds.map(kind=>
+        kind===selectedKind&&selectedFile?selectedFile:wxWorkRead(kind,base)));
+    const [model,reportModel,data]=await Promise.all([
+        template?wxReadModel(template,'templates'):null,
+        report?wxReadModel(report,'reports'):null,
+        providedData!==undefined?wxValidateDataset(providedData):dataset?wxReadDataset(dataset):null
+    ]);
+    const state=model||reportModel||wxEmptyTemplate;
     ++mergeLoadToken;
-    templateRestore({...state,data,dataFileName:wxWorkName('datasets',base),fileName:file?.name||wxWorkName('templates',base)});
-    window.wxLastFileName=base;wxCurrentFile=null;wxShowReportName(file?.name||wxBaseFileName(base));
+    templateRestore({...state,data,dataFileName:data===null?'':dataset?.name||wxWorkName('datasets',base),fileName:template?.name||report?.name||wxWorkName('templates',base)});
+    window.wxLastFileName=base;wxCurrentFile=null;wxShowReportName(report?.name||'');
+}
+async function wxLoadNamedDataset(base,data){
+    await wxLoadNamedDocument(base,null,null,data);
 }
 async function templateRead(file,handle=null){
     const kind=wxFileKind(file.name),base=wxBaseFileName(file.name);
-    if(kind==='datasets'){
-        if(IsEmbedded){await mergeReadFile(file);return;}
-        await wxLoadNamedDataset(base,await wxReadDataset(file));return;
-    }
+    if(!IsEmbedded){await wxLoadNamedDocument(base,kind,file);return;}
+    // No iframe, a aplicação hospedeira é responsável pelos arquivos associados.
+    if(kind==='datasets'){await wxOpenDatasetFile(file);return;}
     const state=await wxReadModel(file,kind);
-    if(!IsEmbedded){
-        const dataset=await wxWorkRead('datasets',base);
-        // Compatibilidade com templates antigos que incorporavam os dados.
-        if(dataset){state.data=await wxReadDataset(dataset);state.dataFileName=dataset.name;}
-        else if(state.data!=null){wxValidateDataset(state.data);await wxSaveBlob('datasets',wxJsonBlob(state.data),base);state.dataFileName=wxWorkName('datasets',base);}
-    }
-    ++mergeLoadToken;templateRestore({...state,fileName:file.name});wxCurrentFile=kind==='reports'?handle:null;window.wxLastFileName=file.name;wxShowReportName(file.name);
+    ++mergeLoadToken;templateRestore({...state,fileName:file.name});wxCurrentFile=kind==='reports'?handle:null;window.wxLastFileName=file.name;wxShowReportName(kind==='reports'?file.name:'');
 }
 const wxTemplateInput=document.getElementById('templateFile');
 wxTemplateInput.accept='.template.json,.report.html,.dataset.json';
@@ -8577,11 +8628,13 @@ async function templateOpen(){
     }catch(e){if(e.name!=='AbortError')alert('Não foi possível abrir: '+e.message);}
     finally{wxTemplateBusy=false;}
 }
-// Carrega somente os dados, conservando o layout e o nome do documento em edição.
+// No workspace, carregar dados também troca o Template e o Report associados.
 async function wxOpenDatasetFile(file){
     wxCheckDatasetName(file.name);
+    if(!IsEmbedded){await wxLoadNamedDocument(wxBaseFileName(file.name),'datasets',file);return;}
     const token=++mergeLoadToken, data=await wxReadDataset(file);
     if(!mergeLoadJson(data,file.name,token))return;
+    if(wxBaseFileName(file.name)!==window.wxLastFileName)wxShowReportName();
     restoreDocumentSelection();
 }
 const wxDatasetInput=document.getElementById('datasetFile');
@@ -11314,7 +11367,7 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
         if(token!==mergeLoadToken)throw Error('A fonte de dados mudou durante a importação.');
         ++mergeLoadToken;
         templateRestore({...wxEmptyTemplate,data,dataFileName:wxWorkName('datasets',base),fileName:wxWorkName('templates',base)});
-        window.wxLastFileName=base;wxCurrentFile=null;wxShowReportName(base);
+        window.wxLastFileName=base;wxCurrentFile=null;wxShowReportName((await wxWorkRead('reports',base))?.name||'');
         const path=[...plan.groups.map(g=>g.name),plan.detail.name], available=mergeColumnFields(path);
         const detail=aiPresentationFields(plan.detail.fields.filter(f=>available.includes(f)));
         const ops=[{op:'paragraph',section:'header',text:base,align:'center',bold:true,fontSize:16},{op:'paragraph',section:'footer',text:'Página {{@PageNumber}} de {{@PageCount}}',align:'right'}];
@@ -11382,7 +11435,7 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
         // Toda importação gera um modelo novo, mesmo com o esquema inalterado.
         ++mergeLoadToken;
         templateRestore({...wxEmptyTemplate,data:planned.data,dataFileName:wxWorkName('datasets',base),fileName:wxWorkName('templates',base)});
-        window.wxLastFileName=base;wxCurrentFile=null;wxShowReportName(base);
+        window.wxLastFileName=base;wxCurrentFile=null;wxShowReportName((await wxWorkRead('reports',base))?.name||'');
         addAssistantMessage('assistant','Novo Plan e Dataset preparados: '+base+'. Gerando o Template…');
         const layoutPrompt=request+'\nO Plan já foi executado e o Dataset está carregado. Gere somente operações de edição do documento, sem criar outra planilha nem outro plano. '+
             'Use reportChoices.dynamicTables para localizar o caminho COMPLETO até a coleção de detalhes, incluindo todos os níveis do Plan, nunca um ancestral em lugar do detalhe. Em dynamicTable, preencha groups em ordem externa para interna com os fields válidos e subtotal de cada nível, e total da raiz quando disponíveis. Não omita os grupos, subtotais ou o total geral planejados. Não use tabela estática no lugar da tabela dinâmica. Exiba o nome ou descrição de cada FK agrupada no cabeçalho do grupo correspondente; a chave técnica integra o agrupamento, mas não precisa ser exibida quando houver descrição. Para FK não agrupada, apresente sua descrição no Detail. Não acrescente grupos ou subtotais ausentes no Plan. Não repita no Detail a FK nem sua descrição ou outros campos já exibidos nos cabeçalhos dos grupos; selecione somente colunas úteis, incluindo os campos numéricos que recebem totais. Não apresente identificadores técnicos (Id, IdVenda, CodigoCliente, CodigoProduto etc.) em nenhum elemento do relatório: cabeçalho, detalhe, total, título, gráfico ou rodapé. Mantenha as chaves no Plan e Dataset. Use apenas nomes, descrições, referências comerciais úteis e medidas. Evite excesso de colunas e cabeçalhos longos; considere o espaço para as datas, textos e valores monetários. '+
