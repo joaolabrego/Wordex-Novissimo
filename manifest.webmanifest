@@ -1,0 +1,26 @@
+{
+  "id": "/wordex.html",
+  "name": "WORDEX",
+  "short_name": "WORDEX",
+  "description": "Editor e gerador de documentos WORDEX.",
+  "lang": "pt-BR",
+  "start_url": "/wordex.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1755a0",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "op": "excelPlan",
+  "report": true,
+  "sheet": "Vendas",
+  "formats": {},
+  "joins": [
+    {
+      "sheet": "Clientes",
+      "local": "CodigoCliente",
+      "remote": "CodigoCliente",
+      "fields": [
+        {
+          "field": "NomeCliente",
+          "as": "NomeCliente"
+        }
+      ]
+    },
+    {
+      "sheet": "Produtos",
+      "local": "CodigoProduto",
+      "remote": "CodigoProduto",
+      "fields": [
+        {
+          "field": "NomeProduto",
+          "as": "NomeProduto"
+        },
+        {
+          "field": "Categoria",
+          "as": "Categoria"
+        },
+        {
+          "field": "PrecoUnitario",
+          "as": "PrecoUnitario"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "name": "Clientes",
+      "fields": [
+        "CodigoCliente",
+        "NomeCliente"
+      ],
+      "totals": [
+        {
+          "name": "QuantidadeSum",
+          "field": "Quantidade",
+          "op": "sum",
+          "general": false
+        },
+        {
+          "name": "ValorTotalSum",
+          "field": "ValorTotal",
+          "op": "sum",
+          "general": false
+        }
+      ]
+    }
+  ],
+  "detail": {
+    "name": "VendasDetalhes",
+    "fields": [
+      "IdVenda",
+      "DataVenda",
+      "NomeProduto",
+      "Categoria",
+      "PrecoUnitario",
+      "Quantidade",
+      "ValorTotal"
+    ]
+  },
+  "totals": [],
+  "charts": [
+    {
+      "name": "FaturamentoPorCliente",
+      "fields": [
+        "NomeCliente"
+      ],
+      "metrics": [
+        {
+          "name": "Faturamento",
+          "field": "ValorTotal",
+          "op": "sum"
+        }
+      ]
+    },
+    {
+      "name": "FaturamentoPorCategoria",
+      "fields": [
+        "Categoria"
+      ],
+      "metrics": [
+        {
+          "name": "Faturamento",
+          "field": "ValorTotal",
+          "op": "sum"
+        }
+      ]
+    }
+  ],
+  "workbookStructure": "[[\"Clientes\",[\"CodigoCliente\",\"NomeCliente\"]],[\"Produtos\",[\"Categoria\",\"CodigoProduto\",\"NomeProduto\",\"PrecoUnitario\"]],[\"Vendas\",[\"CodigoCliente\",\"CodigoProduto\",\"DataVenda\",\"IdVenda\",\"Quantidade\",\"ValorTotal\"]]]"
+}
