@@ -76,7 +76,7 @@ async function wxPwaRefreshAI(){
 </script>
 
 <script>
-const WORDEX_VERSION = 352;
+const WORDEX_VERSION = 354;
 const IsEmbedded = window.self !== window.top;
 // Bloquear atalhos do editor antes dos demais listeners, se a inicialização abortar.
 for (const type of ['keydown','keyup']) window.addEventListener(type,event=>{
@@ -9035,6 +9035,85 @@ document.addEventListener('keydown', e => {
 }, true);
 document.addEventListener('selectionchange', () => { if (wxTableSelection && (!wxTableSelection.cell.isConnected || !activeSection.contains(wxTableSelection.table))) {
     wxUnlockStructural(); wxTableSelection = null; } wxSyncTable(); });
+// Ajuda contextual da seleção: somente interface, fora do documento e do histórico.
+{
+    const tip = document.createElement('div');
+    tip.id = 'wxSelectionHelp';
+    tip.setAttribute('role','tooltip');
+    tip.hidden = true;
+    tip.style.cssText = 'position:fixed;z-index:10000;pointer-events:none;max-width:min(340px,90vw);padding:9px 12px;border:1px solid #767676;border-radius:5px;background:#ffffe1;color:#222;box-shadow:0 3px 10px #0003;font:12px/1.55 Segoe UI,Arial,sans-serif;white-space:pre-line;';
+    document.body.append(tip);
+    let timer = 0, current = null, pointer = null;
+    function hide() { clearTimeout(timer); timer=0; tip.hidden=true; current=null; }
+    function context(target) {
+        if (!target?.isConnected || !page.contains(target) || !documentHasFocus() || document.querySelector('dialog[open]')) return null;
+        const w = wxTableSelection;
+        if (w?.cell?.isConnected && activeSection.contains(w.table)) {
+            // Uma célula de uma tabela interna pode estar dentro da seleção da tabela externa.
+            const cell = wxTableCells(w).find(c => c.contains(target));
+            if (!cell && !(w.mode==='table' && w.table.contains(target))) return null;
+            const config = mergeConfigOf(w.table);
+            const merged = [...w.table.rows].some(r=>[...r.cells].some(c=>c.rowSpan!==1));
+            const row = w.cell.parentElement, index = row.rowIndex;
+            const free = config && w.mode==='row' && mergeRoles(config.path,config.detail,w.table.rows.length,config)[index]?.free;
+            const lines = [{table:'Tabela',row:'Linha',column:'Coluna',cell:'Célula'}[w.mode], 'Ctrl + click - Selecionar ' + {table:'linha',row:'coluna',column:'célula',cell:'tabela'}[w.mode]];
+            if (w.mode==='table') lines.push('Del — Excluir tabela');
+            else if (merged) lines.push('Alterações parciais indisponíveis: mesclagem vertical');
+            else if (w.mode==='row') {
+                if (config) {
+                    lines.push('Ctrl+Ins — Inserir linha destipada abaixo');
+                    if (free) lines.push('Del — Excluir linha destipada');
+                    else if (config.IsVisible?.[index]===false) lines.push('Ins — Restaurar linha');
+                    else lines.push('Del — Ocultar linha');
+                } else lines.push('Del — Excluir linha'+(w.table.rows.length===1?' (última linha: exclui tabela)':''));
+            } else if (w.mode==='column') {
+                if (config) lines.push(config.ColumnIsVisible?.[wxColumnIndex(w.cell)]===false?'Ins — Restaurar coluna':'Del — Ocultar coluna (manter uma visível)');
+                else lines.push('Del — Excluir coluna'+(wxColumnCount(w.table)===1?' (última coluna: exclui tabela)':''));
+            } else if (config?.IsVisible?.[index]!==false && !w.cell.classList.contains('wx-column-invisible')) {
+                const c=w.cell, anchor=Math.min(c.colSpan-1,Math.max(0,Number(c.dataset.wxMergeAnchor)||0));
+                if (anchor===0 && c.previousElementSibling?.colSpan===1) lines.push('Backspace — Mesclar com célula à esquerda');
+                if (c.colSpan-anchor<=1 && c.nextElementSibling?.colSpan===1) lines.push('Del — Mesclar com célula à direita');
+                if (c.colSpan>1) lines.push('Ins — Desmesclar célula');
+            }
+            lines.push('Esc — Selecionar a tabela');
+            return {node:w.mode==='table'?w.table:w.mode==='row'?row:w.cell, mode:w.mode, text:lines.join('\n')};
+        }
+        const p=selectedObjectParagraph(), obj=primaryObject(p);
+        if (!obj?.contains(target)) return null;
+        if (obj.matches('table')) return {node:obj,mode:'object',text:'Tabela\nCtrl + click - Selecionar tabela\nDel / Backspace — Excluir tabela\nEnter — Avançar para o próximo parágrafo\nDuplo clique — Configurar tabela'};
+        if (!obj.matches('img,.image-frame')) return null;
+        const img=obj.matches('img')?obj:obj.querySelector('img');
+        if (!img) return null;
+        const name=img.dataset.chart?'Gráfico':img.dataset.wxShape?'Forma':'Imagem';
+        return {node:obj,mode:'object',text:`${name}\nDel / Backspace — Excluir objeto\nEnter — Avançar para o próximo parágrafo\nCtrl+C / Ctrl+X — Copiar / recortar\nDuplo clique — Configurar ${name.toLowerCase()}`};
+    }
+    function same(a,b) { return !!a && !!b && a.node===b.node && a.mode===b.mode && a.text===b.text; }
+    function show(c) {
+        if (!pointer || !same(c,context(pointer.target))) { hide(); return; }
+        tip.textContent=c.text;
+        tip.hidden=false;
+        const r=tip.getBoundingClientRect();
+        tip.style.left=Math.max(4,Math.min(pointer.x+14,innerWidth-r.width-6))+'px';
+        tip.style.top=Math.max(4,Math.min(pointer.y+18,innerHeight-r.height-6))+'px';
+    }
+    function track(e, immediate=false) {
+        pointer={target:e.target,x:e.clientX,y:e.clientY};
+        const c=context(e.target);
+        if (!c) { hide(); return; }
+        if (!immediate && same(c,current)) return;
+        hide(); current=c;
+        if (immediate) show(c); else timer=setTimeout(()=>show(c),450);
+    }
+    document.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'&&!e.buttons)track(e);else hide();},true);
+    // A seleção estrutural é concluída no clique existente, antes da consulta à ajuda.
+    document.addEventListener('click',e=>{if(e.ctrlKey&&e.button===0)requestAnimationFrame(()=>track(e,true));},true);
+    for(const type of ['pointerdown','keydown','focusout','scroll']) document.addEventListener(type,hide,true);
+    document.addEventListener('selectionchange',()=>{if(current&&!same(current,context(pointer?.target)))hide();});
+    document.addEventListener('pointerout',e=>{if(!e.relatedTarget)hide();},true);
+    window.addEventListener('blur',hide);
+    window.addEventListener('resize',hide);
+}
+
 document.querySelector('.workspace').addEventListener('scroll', placeTableOverlay, { passive: true });
 window.addEventListener('resize', placeTableOverlay);
 function wxTableApply(fn) { const w = wxCurrentTable(); if (!w)
