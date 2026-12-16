@@ -1,8 +1,8 @@
 'use strict';
 // Cache somente do aplicativo, nunca dos dados de trabalho, histórico ou chamadas de IA.
-const CACHE='wordex-pwa-network-first-348';
+const CACHE='wordex-pwa-network-first-352';
 const PREFIX='wordex-pwa-';
-const ASSETS=['/wordex.html','/js/wordex-config.js','/manifest.webmanifest','/images/wordex-192.png','/images/wordex-512.png','/manifest.webmanifest?v=348','/images/wordex-192.png?v=348','/images/wordex-512.png?v=348'];
+const ASSETS=['/wordex.html','/js/wordex-config.js','/manifest.webmanifest','/images/wordex-192.png','/images/wordex-512.png','/manifest.webmanifest?v=352','/images/wordex-192.png?v=352','/images/wordex-512.png?v=352'];
 self.addEventListener('install',event=>{
     event.waitUntil((async()=>{
         const cache=await caches.open(CACHE);

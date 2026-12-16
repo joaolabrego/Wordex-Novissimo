@@ -81,7 +81,7 @@ function createServer(initialProvider,initialKey,initialModel,fetcher=fetch,conf
   // Requisicao de atualizacao direta do PWA, sem passar pelo cache do Service Worker.
   if(req.method==='GET'&&req.url==='/wordex.html?wx-refresh=1')req.url='/wordex.html';
   // URLs versionadas do manifesto e dos ícones: somente os três recursos permitidos.
-  if(req.method==='GET'&&['/manifest.webmanifest?v=348','/images/wordex-192.png?v=348','/images/wordex-512.png?v=348'].includes(req.url))req.url=req.url.split('?')[0];
+  if(req.method==='GET'&&['/manifest.webmanifest?v=351','/images/wordex-192.png?v=351','/images/wordex-512.png?v=351'].includes(req.url))req.url=req.url.split('?')[0];
   if(req.method==='GET'&&Object.hasOwn(assets,req.url)){
     if(req.url==='/js/wordex-config.js' && ((req.headers.origin && req.headers.origin!==ORIGIN) || (req.headers['sec-fetch-site'] && !['same-origin','none'].includes(req.headers['sec-fetch-site']))))return json(403,{error:'Origem não autorizada.'});
     try{const data=fs.readFileSync(path.join(ROOT,req.url.slice(1)));res.writeHead(200,{'Content-Type':assets[req.url],'Cache-Control':['/wordex.html','/js/service-worker.js','/js/wordex-config.js'].includes(req.url)?'no-store':'no-cache','X-Content-Type-Options':'nosniff',...(req.url==='/js/service-worker.js'?{'Service-Worker-Allowed':'/'}:{}),...(req.url==='/js/wordex-config.js'?{'Cross-Origin-Resource-Policy':'same-origin'}:{})});res.end(data);}catch{return json(404,{error:'Recurso PWA não encontrado.'});}return;

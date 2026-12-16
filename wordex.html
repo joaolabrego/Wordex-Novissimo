@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wordex</title>
-<link rel="manifest" href="manifest.webmanifest?v=350">
-<link rel="icon" href="images/wordex-192.png?v=350" type="image/png">
+<link rel="manifest" href="manifest.webmanifest?v=352">
+<link rel="icon" href="images/wordex-192.png?v=352" type="image/png">
 <meta name="theme-color" content="#1755a0">
 <script src="js/wordex-config.js"></script>
 <script>
@@ -40,7 +40,7 @@ async function wxPwaRefreshOnOpen(){
             cache:'no-store',signal:AbortSignal.timeout(5000)
         });
         if(!response.ok || response.redirected || !/^text\/html\b/i.test(response.headers.get('Content-Type')||''))return false;
-        const cache=await caches.open('wordex-pwa-network-first-350');
+        const cache=await caches.open('wordex-pwa-network-first-352');
         await cache.put('/wordex.html',response);
         sessionStorage.setItem(marker,'1');
         location.reload();
@@ -76,7 +76,7 @@ async function wxPwaRefreshAI(){
 </script>
 
 <script>
-const WORDEX_VERSION = 350;
+const WORDEX_VERSION = 352;
 const IsEmbedded = window.self !== window.top;
 // Bloquear atalhos do editor antes dos demais listeners, se a inicialização abortar.
 for (const type of ['keydown','keyup']) window.addEventListener(type,event=>{
@@ -6686,7 +6686,7 @@ function mergeRoles(path, detail, count, config={}) {
     for(let i=0;i<count;i++) {
         if(!free.has(i)){owner=i;continue;}
         const parent=owner===null?null:roles[owner];
-        roles[i]={label:'',path:parent?.path||[],free:true,owner,invalid:parent?.label==='Detail'};
+        roles[i]={label:'',path:parent?.path||[],free:true,owner};
     }
     return roles;
 }
@@ -6916,8 +6916,6 @@ function mergeValidateCreationFields() {
     }
     if (mergeCreationLayout().count > 100)
         error = 'A tabela precisa comportar os grupos.';
-    if (!error && mergeEditOriginal && JSON.stringify(path)===JSON.stringify(mergeEditOriginal.path) && mergeRoles(path,Number(mg('Detail').value),mergeCreationLayout().count,mergeEditOriginal).some(r=>r.invalid))
-        error = 'O Detail não admite linhas sem tipo abaixo dele.';
     mg('OK').disabled = !!error;
     mg('ConfigError').textContent = error;
     return !error;
@@ -6952,10 +6950,6 @@ function mergeDialogRows() {
         sel.add(new Option([...role.path, k].join(' › ') + ' [' + kind + ']', k)); sel.value = mergeDraftTotals[i] || ''; if (sel.selectedIndex < 0)
         sel.selectedIndex = 0; sel.addEventListener('change', () => mergeDraftTotals[i] = sel.value); return sel; }
     const roles = mergeRoles(path, detail, count, mergeEditOriginal && JSON.stringify(path)===JSON.stringify(mergeEditOriginal.path) ? mergeEditOriginal : {});
-    if(roles.some(r=>r.invalid)){
-        mg('ConfigError').textContent='O Detail não admite linhas sem tipo abaixo dele.';
-        mg('OK').disabled=true;
-    }
     if (mergeCreateTarget) {
         const field = (label, control) => { const el = document.createElement('label'); el.style.cssText = 'grid-column:1 / -1;display:flex;align-items:center;gap:8px'; el.textContent = label; control.style.cssText = 'flex:1;min-width:0;width:0'; el.append(control); panel.append(el); };
         function fieldList(label, path, groupLevel = 0) {
@@ -7891,8 +7885,8 @@ function mergeRenderTable(table, scopes) {
         }
     }
     const roles=mergeRoles(path,detail,templates.length,config), output=[];
-    if(!Array.isArray(path)||!path.length||roles[detail]?.label!=='Detail'||roles.some(r=>r.invalid)||Array.from({length:n},(_,i)=>i+1).some(l=>mergeRoleIndex(roles,'GroupHeader '+l)<0||mergeRoleIndex(roles,'GroupFooter '+l)<0))
-        throw Error('Configuração de tabela inválida. Revise a linha de detalhe: ela não admite extensões sem tipo.');
+    if(!Array.isArray(path)||!path.length||roles[detail]?.label!=='Detail'||Array.from({length:n},(_,i)=>i+1).some(l=>mergeRoleIndex(roles,'GroupHeader '+l)<0||mergeRoleIndex(roles,'GroupFooter '+l)<0))
+        throw Error('Configuração de tabela inválida. Revise a linha de detalhe e os níveis de agrupamento.');
     const groupIds=[];let serial=0;
     let base=scopes;
     for(let i=0;i<scopes.length;i++) if(mergeDetails(mergeOwn(scopes[i],path[0]))) {base=scopes.slice(0,i+1);break;}
@@ -7972,7 +7966,11 @@ function mergeRenderTable(table, scopes) {
     for(let i=0;i<(n?headers[0]:detail);i++)emit(i,base,'TableHeader');
     function walk(level,context){
         if(level===n){
-            for(const item of mergeItems(mergeOwn(context.at(-1),path[level])))emit(detail,[...context,item],'Detail');
+            for(const item of mergeItems(mergeOwn(context.at(-1),path[level]))){
+                const next=[...context,item];
+                emit(detail,next,'Detail');
+                extensions(detail,next,'Detail');
+            }
             return;
         }
         for(const item of mergeItems(mergeOwn(context.at(-1),path[level]))){
@@ -8540,8 +8538,8 @@ function templateBlob(name, report = false) {
     const reportHtml = html
         .replace(/^<script src="(?:\.\.\/\.\.\/)?js\/wordex-config\.js"><\/script>$/m,
             '<script src="../../js/wordex-config.js"></' + 'script>')
-        .replace('href="manifest.webmanifest?v=350"','href="../../manifest.webmanifest?v=350"')
-        .replace('href="images/wordex-192.png?v=350"','href="../../images/wordex-192.png?v=350"');
+        .replace('href="manifest.webmanifest?v=352"','href="../../manifest.webmanifest?v=352"')
+        .replace('href="images/wordex-192.png?v=352"','href="../../images/wordex-192.png?v=352"');
     return new Blob([reportHtml], {type:'text/html;charset=utf-8'});
 }
 // O conteúdo de um arquivo importado nunca substitui o código do motor corrente.
@@ -8897,6 +8895,52 @@ function wxUnmergeCell(first) {
     delete first.dataset.wxMergeAnchor;
     for(let j=1;j<span;j++)row.insertBefore(aiNewCell(first),after);
 }
+// Inserção física de linha: operação do editor, independente do Copiloto.
+function wxInsertTableRow(table, index, config, cells=[], merges=[], styleRow=null) {
+    const rows=[...table.rows], count=wxColumnCount(table);
+    if (!Number.isInteger(index) || index<0 || index>rows.length || (config && index===0))
+        throw Error('Posição de inserção inválida.');
+    const ref=rows[Math.min(index,rows.length-1)], source=styleRow||ref;
+    const row=document.createElement('tr');
+    for(let j=0;j<count;j++) {
+        const cell=[...source.cells].find(x=>wxColumnIndex(x)===j);
+        row.append(aiNewCell(cell,cells[j]));
+    }
+    for(const m of merges) aiMergeRange(row,m.col,m.colSpan);
+    ref.parentElement.insertBefore(row,index===rows.length?null:ref);
+    if(config) {
+        const map=k=>k>=index?k+1:k;
+        config.freeRows=[...(config.freeRows||[]).map(map),index].sort((a,b)=>a-b);
+        config.detail=map(config.detail);
+        config.IsVisible=Object.fromEntries(rows.map((_,k)=>[map(k),config.IsVisible?.[k]!==false]));
+        config.IsVisible[index]=true;
+        config.totals=Object.fromEntries(Object.entries(config.totals||{}).map(([k,v])=>[map(+k),v]));
+        config.pagination=Object.fromEntries(Object.entries(config.pagination||{}).map(([k,v])=>{const [kind,num]=k.split(':');return [kind+':'+map(+num),v];}));
+        table.dataset.mergeConfig=JSON.stringify(config);
+    }
+    return row;
+}
+// Ctrl+Ins acrescenta uma linha destipada abaixo da seleção estrutural de linha.
+document.addEventListener('keydown', e => {
+    if(e.key!=='Insert'||!e.ctrlKey||e.shiftKey||e.altKey||e.metaKey||e.isComposing) return;
+    const w=wxTableSelection;
+    if(w?.mode!=='row'||!w.cell?.isConnected||!activeSection.contains(w.table)||!activeSection.contains(e.target)||document.querySelector('dialog[open]')) return;
+    const config=mergeConfigOf(w.table);
+    if(!config) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if(e.repeat) return;
+    const table=w.table, rows=[...table.rows], source=w.cell.parentElement;
+    if(rows.some(r=>[...r.cells].some(c=>c.rowSpan!==1))) {
+        alert('A alteração parcial de tabelas com células mescladas verticalmente não está disponível.'); return;
+    }
+    historyRemember(); wxUnlockStructural(); wxTableSelection=null;
+    const row=wxInsertTableRow(table,source.rowIndex+1,config,[],[],source);
+    wxSyncRowVisibility();
+    const cell=[...row.cells].find(c=>!c.classList.contains('wx-column-invisible'))||row.cells[0];
+    focusParagraph(cell.querySelector('.paragraph')); rememberDocumentSelection();
+    wxTableSelection={table,cell,mode:'row'}; wxLockStructural(wxTableSelection);
+    historyCommit(); updateImageSelection(); placeTableOverlay(); wxSyncTable(); mergeSync();
+},true);
 // Del e Backspace operam somente sobre uma seleção estrutural explícita (Ctrl+clique).
 document.addEventListener('keydown', e => {
     const w = wxTableSelection;
@@ -10189,7 +10233,7 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
     const aiOperations = {
         mergeCells: 'Mescla células horizontais consecutivas: section, id da tabela, row (índice da linha base zero), col (primeira coluna lógica base zero), colSpan (quantidade de colunas lógicas). Preserve o conteúdo das células absorvidas. Consulte cellLayout. Não atravesse limites de células já mescladas.',
         unmergeCells: 'Desmescla uma célula horizontal: section, id da tabela, row, col (início lógico da célula mesclada). Mantém conteúdo na primeira célula e cria células vazias.',
-        insertRow: 'Insere linha: section, id da tabela, index (base zero, rows para final), cells opcional (texto por coluna lógica). Opcional merges: lista de objetos {col,colSpan} com intervalos não sobrepostos. Exemplo para 6 colunas: cells:["Texto","","","","",""], merges:[{col:0,colSpan:6}]. Use merges na própria inserção, não uma operação separada para a nova linha. Em dinâmica, insere uma linha sem tipo que herda a linha tipada precedente (Root antes da primeira); não insira após Detail. Para múltiplas linhas visuais de detalhe, use parágrafos dentro das células. Consulte rowsInfo.',
+        insertRow: 'Insere linha: section, id da tabela, index (base zero, rows para final), cells opcional (texto por coluna lógica). Opcional merges: lista de objetos {col,colSpan} com intervalos não sobrepostos. Exemplo para 6 colunas: cells:["Texto","","","","",""], merges:[{col:0,colSpan:6}]. Use merges na própria inserção, não uma operação separada para a nova linha. Em dinâmica, insere uma linha sem tipo que herda a linha tipada precedente (Root antes da primeira); após Detail, a linha é repetida para cada registro com o mesmo contexto do Detail. Consulte rowsInfo.',
         deleteRow: 'Exclui linha de tabela estática ou linha sem tipo de tabela dinâmica: section, id da tabela, index base zero. Em dinâmica, somente rowsInfo com role vazio podem ser excluídas, mesmo invisíveis. Linhas tipadas devem usar setRowVisibility. Em exclusões consecutivas do mesmo tipo e da mesma tabela, informe índices distintos relativos ao início do bloco; o executor ordena em ordem decrescente. Não exclua todas as linhas ou colunas.',
         setColumnVisibility: 'Altera visibilidade de coluna dinâmica: section, id da tabela, index lógico base zero, IsVisible boolean. Consulte columnVisibility. Mantém células, campos e mesclagens do template.',
         setRowVisibility: 'Altera a visibilidade de qualquer linha de tabela dinâmica (inclusive Detail): section, id da tabela, index numérico base zero (copie rowsInfo[].index), IsVisible boolean true/false (não texto). A linha continua no template e os totais permanecem intactos.',
@@ -10500,15 +10544,17 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
         }
         let fields;
         if(cfg){const n=cfg.path.length-1,roles=mergeRoles(cfg.path,cfg.detail,rows.length,cfg);
-            if(row){if(add&&(roles[i-1]?.label==='Detail'||roles[i-1]?.invalid))throw Error('O Detail não admite linhas sem tipo abaixo dele. Expanda verticalmente suas células.');if(!add&&!roles[i]?.free)throw Error('Não exclua linhas tipadas de tabelas dinâmicas; use setRowVisibility. Linhas sem tipo podem ser excluídas.');}
+            if(row){if(add&&i===0)throw Error('Insira linhas sem tipo após uma linha tipada.');if(!add&&!roles[i]?.free)throw Error('Não exclua linhas tipadas de tabelas dinâmicas; use setRowVisibility. Linhas sem tipo podem ser excluídas.');}
             else{fields=[...(cfg.selectedFields?.[JSON.stringify(cfg.path)]??mergeColumnFields(cfg.path))];if(fields.length!==cols)throw Error('Quantidade de colunas incompatível.');if(add&&c.field!==undefined&&c.field!==''&&!mergeColumnFields(cfg.path).includes(c.field))throw Error('Campo de detalhe indisponível.');if(add&&c.title!==undefined&&(typeof c.title!=='string'||c.title.length>20000))throw Error('Título inválido.');}
         }
         return {t,rows,cols,cfg,row,add,i,fields};
     }
     function aiTableModify(c){
         const {t,rows,cols,cfg,row,add,i,fields}=aiTablePlan(c);historyRemember();wxUnlockStructural();wxTableSelection=null;
-        if(row){if(add){const r=document.createElement('tr'),ref=rows[Math.min(i,rows.length-1)];for(let j=0;j<cols;j++)r.append(aiNewCell([...ref.cells].find(x=>wxColumnIndex(x)===j),c.cells?.[j]));for(const m of c.merges||[])aiMergeRange(r,m.col,m.colSpan);ref.parentElement.insertBefore(r,i===rows.length?null:ref);}else rows[i].remove();
-            if(cfg){const map=k=>add?(k>=i?k+1:k):(k===i?null:k>i?k-1:k);cfg.freeRows=[...(cfg.freeRows||[]).map(map),...(add?[i]:[])].filter(k=>k!==null).sort((a,b)=>a-b);cfg.detail=map(cfg.detail);cfg.IsVisible=Object.fromEntries(rows.flatMap((_,k)=>map(k)===null?[]:[[map(k),cfg.IsVisible?.[k]!==false]]));if(add)cfg.IsVisible[i]=true;cfg.totals=Object.fromEntries(Object.entries(cfg.totals||{}).flatMap(([k,v])=>map(+k)===null?[]:[[map(+k),v]]));cfg.pagination=Object.fromEntries(Object.entries(cfg.pagination||{}).flatMap(([k,v])=>{const [kind,num]=k.split(':');const j=map(+num);return j===null?[]:[[kind+':'+j,v]];}));}
+        if(row){if(add)wxInsertTableRow(t,i,cfg,c.cells||[],c.merges||[]);else {
+            rows[i].remove();
+            if(cfg){const map=k=>k===i?null:k>i?k-1:k;cfg.freeRows=(cfg.freeRows||[]).map(map).filter(k=>k!==null);cfg.detail=map(cfg.detail);cfg.IsVisible=Object.fromEntries(rows.flatMap((_,k)=>map(k)===null?[]:[[map(k),cfg.IsVisible?.[k]!==false]]));cfg.totals=Object.fromEntries(Object.entries(cfg.totals||{}).flatMap(([k,v])=>map(+k)===null?[]:[[map(+k),v]]));cfg.pagination=Object.fromEntries(Object.entries(cfg.pagination||{}).flatMap(([k,v])=>{const [kind,num]=k.split(':');const j=map(+num);return j===null?[]:[[kind+':'+j,v]];}));}
+        }
         }else{
             const widths=wxColumnWidths(t),group=t.querySelector(':scope > colgroup');
             if(cfg){
@@ -10864,7 +10910,7 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
     }
     window.WordexAI = Object.freeze({ context: aiContext, execute: aiExecute });
     function buildContext() {
-        return 'CONTEXTO DO WORDEX\n' + JSON.stringify(aiContext(), null, 2) + '\nNa apresentação automática do relatório, não exiba identificadores técnicos, PK, FK, IDs ou códigos internos em nenhum elemento; preserve referências de negócio com significado para o leitor. As chaves continuam disponíveis no Dataset e são usadas internamente. Responda com uma lista JSON de operações, cada uma com op e os parâmetros descritos. Não invente macros nem operações. reportChoices.headerExample é um comando table pronto: copie sua estrutura, adapte texto e medidas ao pedido. No cabeçalho convencional, use somente duas colunas (título e informações de emissão/página) quando não houver conteúdo para a primeira coluna. Use três somente quando a primeira contiver conteúdo real, como um logotipo. Nunca reserve uma coluna vazia para um logotipo inexistente. Em reportChoices.dynamicTables escolha um path exato, copie a quantidade e ordem de groups; cada grupo usa somente fields e subtotalChoices daquele nível (subtotalChoices é lista de opções, não parâmetro da operação). Escolha total em totalChoices. Não use path dentro de groups. Nas tabelas dinâmicas, exiba a descrição de cada FK agrupada no cabeçalho de seu grupo, sem repetir o código ou a descrição no Detail; o código pode ficar apenas como chave de agrupamento quando houver descrição. Em gráficos use somente reportChoices.chartSources da raiz: category em categoryChoices (ou vazio), series[].field em metricChoices. Não copie os metadados de opções como parâmetros. Todas as linhas dinâmicas enxergam os campos e todos os totais do Root, dos grupos ancestrais e do próprio grupo. GroupHeader e GroupFooter do mesmo nível têm o mesmo escopo, mesmo quando invisíveis. Detail inclui seus próprios campos. Cada linha sem tipo herda o contexto da linha tipada imediatamente anterior e é processada logo após ela, antes de abrir ou encerrar outro contexto. Linhas iniciais e extensões do Total Geral usam somente Root, inclusive totais gerais. Detail não admite linhas sem tipo: expanda verticalmente as células. Consulte rowFields e rowsInfo para usar apenas tags disponíveis. insertRow em dinâmica cria linha sem tipo, sem alterar os tipos das outras linhas, exceto após Detail, onde é proibido. Toda operação deve informar section exatamente como header, body ou footer, nunca traduzir esses valores. Para dynamicTable use body e para gráficos no corpo use body. Em dynamicTable, quando houver subtotais e total geral solicitados, informe os nomes exatos em groups[].subtotal e total conforme sources[].totals; use pageBreak:false salvo pedido explícito de quebra por grupo. Para alterar a estrutura de tabelas use insertRow/deleteRow/insertColumn/deleteColumn com ID da tabela e índice lógico base zero. Para inserir coluna dinâmica sem campo JSON, omita field e informe title com o texto literal do cabeçalho, se desejado. Em dinâmica, deleteColumn somente oculta; setColumnVisibility permite ocultar ou reexibir pelo índice lógico original, conforme columnVisibility. Nunca exclua todas as colunas visíveis. Em fields de tabelas existentes, string vazia representa uma coluna física sem vínculo com JSON; não é um campo disponível para macros. Em tabela dinâmica, use deleteRow para excluir efetivamente linhas sem tipo (rowsInfo[].role vazio), inclusive invisíveis. Nunca exclua linhas tipadas: use setRowVisibility com IsVisible:false para ocultar e true para mostrar, inclusive Detail. Não substitua exclusão solicitada de linha sem tipo por ocultação. Copie o índice numérico de rowsInfo da tabela (base zero) e use o ID da tabela, não da célula. Exemplo: {"op":"setRowVisibility","section":"body","id":"e1","index":2,"IsVisible":true} (IDs e índices apenas ilustrativos). Para alterar texto de uma linha invisível, primeiro envie setRowVisibility com true, depois update com o ID do parágrafo da célula, na mesma lista de operações. Para modificar o documento existente use update ou delete com id exato de sections; os parágrafos internos de tabelas têm ids próprios e row/col iniciando em zero. Para inserir um novo elemento antes/depois de outro, nas operações paragraph/table/image/chart/dynamicTable informe anchor (id existente) e position (before/after). Sem anchor, acrescente ao final. Não recrie o documento se o pedido é alterar apenas um elemento. Para relatórios simples, salvo instrução contrária, use uma tabela estática de uma linha e três colunas no header, dimensionando a primeira coluna pelo logotipo, a terceira pelo maior texto de emissão ou paginação (considerando as macros resolvidas e a margem interna), e reservando todo o espaço restante ao título: logotipo se disponível, título centralizado e Emissão: {{@Date}} e Página: {{@PageNumber}} de {{@PageCount}} em linhas separadas alinhadas à direita. Coloque o conteúdo no body e não repita a numeração no footer.' + '\n' + excelCreateContract;
+        return 'CONTEXTO DO WORDEX\n' + JSON.stringify(aiContext(), null, 2) + '\nNa apresentação automática do relatório, não exiba identificadores técnicos, PK, FK, IDs ou códigos internos em nenhum elemento; preserve referências de negócio com significado para o leitor. As chaves continuam disponíveis no Dataset e são usadas internamente. Responda com uma lista JSON de operações, cada uma com op e os parâmetros descritos. Não invente macros nem operações. reportChoices.headerExample é um comando table pronto: copie sua estrutura, adapte texto e medidas ao pedido. No cabeçalho convencional, use somente duas colunas (título e informações de emissão/página) quando não houver conteúdo para a primeira coluna. Use três somente quando a primeira contiver conteúdo real, como um logotipo. Nunca reserve uma coluna vazia para um logotipo inexistente. Em reportChoices.dynamicTables escolha um path exato, copie a quantidade e ordem de groups; cada grupo usa somente fields e subtotalChoices daquele nível (subtotalChoices é lista de opções, não parâmetro da operação). Escolha total em totalChoices. Não use path dentro de groups. Nas tabelas dinâmicas, exiba a descrição de cada FK agrupada no cabeçalho de seu grupo, sem repetir o código ou a descrição no Detail; o código pode ficar apenas como chave de agrupamento quando houver descrição. Em gráficos use somente reportChoices.chartSources da raiz: category em categoryChoices (ou vazio), series[].field em metricChoices. Não copie os metadados de opções como parâmetros. Todas as linhas dinâmicas enxergam os campos e todos os totais do Root, dos grupos ancestrais e do próprio grupo. GroupHeader e GroupFooter do mesmo nível têm o mesmo escopo, mesmo quando invisíveis. Detail inclui seus próprios campos. Cada linha sem tipo herda o contexto da linha tipada imediatamente anterior e é processada logo após ela, antes de abrir ou encerrar outro contexto. Linhas iniciais e extensões do Total Geral usam somente Root, inclusive totais gerais. Linhas sem tipo após Detail são extensões do detalhe, emitidas para cada registro no mesmo contexto. Consulte rowFields e rowsInfo para usar apenas tags disponíveis. insertRow em dinâmica cria linha sem tipo, sem alterar os tipos das outras linhas, inclusive após Detail. Toda operação deve informar section exatamente como header, body ou footer, nunca traduzir esses valores. Para dynamicTable use body e para gráficos no corpo use body. Em dynamicTable, quando houver subtotais e total geral solicitados, informe os nomes exatos em groups[].subtotal e total conforme sources[].totals; use pageBreak:false salvo pedido explícito de quebra por grupo. Para alterar a estrutura de tabelas use insertRow/deleteRow/insertColumn/deleteColumn com ID da tabela e índice lógico base zero. Para inserir coluna dinâmica sem campo JSON, omita field e informe title com o texto literal do cabeçalho, se desejado. Em dinâmica, deleteColumn somente oculta; setColumnVisibility permite ocultar ou reexibir pelo índice lógico original, conforme columnVisibility. Nunca exclua todas as colunas visíveis. Em fields de tabelas existentes, string vazia representa uma coluna física sem vínculo com JSON; não é um campo disponível para macros. Em tabela dinâmica, use deleteRow para excluir efetivamente linhas sem tipo (rowsInfo[].role vazio), inclusive invisíveis. Nunca exclua linhas tipadas: use setRowVisibility com IsVisible:false para ocultar e true para mostrar, inclusive Detail. Não substitua exclusão solicitada de linha sem tipo por ocultação. Copie o índice numérico de rowsInfo da tabela (base zero) e use o ID da tabela, não da célula. Exemplo: {"op":"setRowVisibility","section":"body","id":"e1","index":2,"IsVisible":true} (IDs e índices apenas ilustrativos). Para alterar texto de uma linha invisível, primeiro envie setRowVisibility com true, depois update com o ID do parágrafo da célula, na mesma lista de operações. Para modificar o documento existente use update ou delete com id exato de sections; os parágrafos internos de tabelas têm ids próprios e row/col iniciando em zero. Para inserir um novo elemento antes/depois de outro, nas operações paragraph/table/image/chart/dynamicTable informe anchor (id existente) e position (before/after). Sem anchor, acrescente ao final. Não recrie o documento se o pedido é alterar apenas um elemento. Para relatórios simples, salvo instrução contrária, use uma tabela estática de uma linha e três colunas no header, dimensionando a primeira coluna pelo logotipo, a terceira pelo maior texto de emissão ou paginação (considerando as macros resolvidas e a margem interna), e reservando todo o espaço restante ao título: logotipo se disponível, título centralizado e Emissão: {{@Date}} e Página: {{@PageNumber}} de {{@PageCount}} em linhas separadas alinhadas à direita. Coloque o conteúdo no body e não repita a numeração no footer.' + '\n' + excelCreateContract;
     }
 
     async function copyContext() {
