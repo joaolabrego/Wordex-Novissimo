@@ -1,0 +1,569 @@
+[
+  {
+    "Clientes": {
+      "Kind": "details",
+      "Items": [
+        {
+          "ID Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1",
+            "RawValue": 1
+          },
+          "Nome do Cliente": {
+            "Alignment": "left",
+            "Value": "TechCorp Soluções"
+          },
+          "ItensVenda": {
+            "Kind": "details",
+            "Items": [
+              {
+                "ID Venda": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "1",
+                  "RawValue": 1
+                },
+                "Data": {
+                  "Alignment": "left",
+                  "Value": "10/01/2024",
+                  "RawValue": "2024-01-10"
+                },
+                "Nome do Produto": {
+                  "Alignment": "left",
+                  "Value": "Notebook Corporativo"
+                },
+                "Categoria": {
+                  "Alignment": "left",
+                  "Value": "Hardware"
+                },
+                "Quantidade": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "2",
+                  "RawValue": 2
+                },
+                "Preço Unitário": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 4.500,00",
+                  "RawValue": 4500
+                },
+                "Valor Total": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 9.000,00",
+                  "RawValue": 9000
+                }
+              },
+              {
+                "ID Venda": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "2",
+                  "RawValue": 2
+                },
+                "Data": {
+                  "Alignment": "left",
+                  "Value": "12/01/2024",
+                  "RawValue": "2024-01-12"
+                },
+                "Nome do Produto": {
+                  "Alignment": "left",
+                  "Value": "Sistema ERP Cloud"
+                },
+                "Categoria": {
+                  "Alignment": "left",
+                  "Value": "Software"
+                },
+                "Quantidade": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "1",
+                  "RawValue": 1
+                },
+                "Preço Unitário": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 800,00",
+                  "RawValue": 800
+                },
+                "Valor Total": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 800,00",
+                  "RawValue": 800
+                }
+              },
+              {
+                "ID Venda": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "3",
+                  "RawValue": 3
+                },
+                "Data": {
+                  "Alignment": "left",
+                  "Value": "15/01/2024",
+                  "RawValue": "2024-01-15"
+                },
+                "Nome do Produto": {
+                  "Alignment": "left",
+                  "Value": "Mouse Sem Fio"
+                },
+                "Categoria": {
+                  "Alignment": "left",
+                  "Value": "Acessórios"
+                },
+                "Quantidade": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "5",
+                  "RawValue": 5
+                },
+                "Preço Unitário": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 80,00",
+                  "RawValue": 80
+                },
+                "Valor Total": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 400,00",
+                  "RawValue": 400
+                }
+              }
+            ]
+          },
+          "Subtotal": {
+            "Kind": "subtotals",
+            "Items": [
+              {
+                "QuantidadeSum": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "8",
+                  "RawValue": 8
+                },
+                "Valor TotalSum": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 10.200,00",
+                  "RawValue": 10200
+                }
+              }
+            ]
+          }
+        },
+        {
+          "ID Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "2",
+            "RawValue": 2
+          },
+          "Nome do Cliente": {
+            "Alignment": "left",
+            "Value": "Varejo Brasil"
+          },
+          "ItensVenda": {
+            "Kind": "details",
+            "Items": [
+              {
+                "ID Venda": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "4",
+                  "RawValue": 4
+                },
+                "Data": {
+                  "Alignment": "left",
+                  "Value": "18/01/2024",
+                  "RawValue": "2024-01-18"
+                },
+                "Nome do Produto": {
+                  "Alignment": "left",
+                  "Value": "Monitor 27 Pol"
+                },
+                "Categoria": {
+                  "Alignment": "left",
+                  "Value": "Hardware"
+                },
+                "Quantidade": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "3",
+                  "RawValue": 3
+                },
+                "Preço Unitário": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 1.200,00",
+                  "RawValue": 1200
+                },
+                "Valor Total": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 3.600,00",
+                  "RawValue": 3600
+                }
+              },
+              {
+                "ID Venda": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "5",
+                  "RawValue": 5
+                },
+                "Data": {
+                  "Alignment": "left",
+                  "Value": "20/01/2024",
+                  "RawValue": "2024-01-20"
+                },
+                "Nome do Produto": {
+                  "Alignment": "left",
+                  "Value": "Licença Antivírus Anual"
+                },
+                "Categoria": {
+                  "Alignment": "left",
+                  "Value": "Software"
+                },
+                "Quantidade": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "10",
+                  "RawValue": 10
+                },
+                "Preço Unitário": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 150,00",
+                  "RawValue": 150
+                },
+                "Valor Total": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 1.500,00",
+                  "RawValue": 1500
+                }
+              },
+              {
+                "ID Venda": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "6",
+                  "RawValue": 6
+                },
+                "Data": {
+                  "Alignment": "left",
+                  "Value": "22/01/2024",
+                  "RawValue": "2024-01-22"
+                },
+                "Nome do Produto": {
+                  "Alignment": "left",
+                  "Value": "Teclado Ergonômico"
+                },
+                "Categoria": {
+                  "Alignment": "left",
+                  "Value": "Acessórios"
+                },
+                "Quantidade": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "4",
+                  "RawValue": 4
+                },
+                "Preço Unitário": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 180,00",
+                  "RawValue": 180
+                },
+                "Valor Total": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 720,00",
+                  "RawValue": 720
+                }
+              }
+            ]
+          },
+          "Subtotal": {
+            "Kind": "subtotals",
+            "Items": [
+              {
+                "QuantidadeSum": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "17",
+                  "RawValue": 17
+                },
+                "Valor TotalSum": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 5.820,00",
+                  "RawValue": 5820
+                }
+              }
+            ]
+          }
+        },
+        {
+          "ID Cliente": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "3",
+            "RawValue": 3
+          },
+          "Nome do Cliente": {
+            "Alignment": "left",
+            "Value": "Inovação Digital"
+          },
+          "ItensVenda": {
+            "Kind": "details",
+            "Items": [
+              {
+                "ID Venda": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "7",
+                  "RawValue": 7
+                },
+                "Data": {
+                  "Alignment": "left",
+                  "Value": "25/01/2024",
+                  "RawValue": "2024-01-25"
+                },
+                "Nome do Produto": {
+                  "Alignment": "left",
+                  "Value": "Notebook Corporativo"
+                },
+                "Categoria": {
+                  "Alignment": "left",
+                  "Value": "Hardware"
+                },
+                "Quantidade": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "1",
+                  "RawValue": 1
+                },
+                "Preço Unitário": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 4.500,00",
+                  "RawValue": 4500
+                },
+                "Valor Total": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 4.500,00",
+                  "RawValue": 4500
+                }
+              },
+              {
+                "ID Venda": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "8",
+                  "RawValue": 8
+                },
+                "Data": {
+                  "Alignment": "left",
+                  "Value": "28/01/2024",
+                  "RawValue": "2024-01-28"
+                },
+                "Nome do Produto": {
+                  "Alignment": "left",
+                  "Value": "Monitor 27 Pol"
+                },
+                "Categoria": {
+                  "Alignment": "left",
+                  "Value": "Hardware"
+                },
+                "Quantidade": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "2",
+                  "RawValue": 2
+                },
+                "Preço Unitário": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 1.200,00",
+                  "RawValue": 1200
+                },
+                "Valor Total": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 2.400,00",
+                  "RawValue": 2400
+                }
+              },
+              {
+                "ID Venda": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "9",
+                  "RawValue": 9
+                },
+                "Data": {
+                  "Alignment": "left",
+                  "Value": "29/01/2024",
+                  "RawValue": "2024-01-29"
+                },
+                "Nome do Produto": {
+                  "Alignment": "left",
+                  "Value": "Sistema ERP Cloud"
+                },
+                "Categoria": {
+                  "Alignment": "left",
+                  "Value": "Software"
+                },
+                "Quantidade": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "2",
+                  "RawValue": 2
+                },
+                "Preço Unitário": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 800,00",
+                  "RawValue": 800
+                },
+                "Valor Total": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 1.600,00",
+                  "RawValue": 1600
+                }
+              }
+            ]
+          },
+          "Subtotal": {
+            "Kind": "subtotals",
+            "Items": [
+              {
+                "QuantidadeSum": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "5",
+                  "RawValue": 5
+                },
+                "Valor TotalSum": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 8.500,00",
+                  "RawValue": 8500
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "TotalGeral": {
+      "Kind": "totals",
+      "Items": [
+        {
+          "QuantidadeGeneralSum": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "30",
+            "RawValue": 30
+          },
+          "Valor TotalGeneralSum": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 24.520,00",
+            "RawValue": 24520
+          }
+        }
+      ]
+    },
+    "FaturamentoPorCliente": {
+      "Kind": "graph",
+      "Items": [
+        {
+          "Nome do Cliente": {
+            "Alignment": "left",
+            "Value": "TechCorp Soluções"
+          },
+          "Valor TotalGraphSum": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 10.200,00",
+            "RawValue": 10200
+          }
+        },
+        {
+          "Nome do Cliente": {
+            "Alignment": "left",
+            "Value": "Varejo Brasil"
+          },
+          "Valor TotalGraphSum": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 5.820,00",
+            "RawValue": 5820
+          }
+        },
+        {
+          "Nome do Cliente": {
+            "Alignment": "left",
+            "Value": "Inovação Digital"
+          },
+          "Valor TotalGraphSum": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 8.500,00",
+            "RawValue": 8500
+          }
+        }
+      ]
+    },
+    "FaturamentoPorCategoria": {
+      "Kind": "graph",
+      "Items": [
+        {
+          "Categoria": {
+            "Alignment": "left",
+            "Value": "Hardware"
+          },
+          "Valor TotalGraphSum": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 19.500,00",
+            "RawValue": 19500
+          }
+        },
+        {
+          "Categoria": {
+            "Alignment": "left",
+            "Value": "Software"
+          },
+          "Valor TotalGraphSum": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 3.900,00",
+            "RawValue": 3900
+          }
+        },
+        {
+          "Categoria": {
+            "Alignment": "left",
+            "Value": "Acessórios"
+          },
+          "Valor TotalGraphSum": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 1.120,00",
+            "RawValue": 1120
+          }
+        }
+      ]
+    }
+  }
+]

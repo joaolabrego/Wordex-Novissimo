@@ -1,0 +1,212 @@
+[
+  {
+    "Registros": {
+      "Kind": "details",
+      "Items": [
+        {
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "0001"
+          },
+          "Descricao": {
+            "Alignment": "left",
+            "Value": "Ação & revisão <campo> \"aspas\" — çãõ"
+          },
+          "Valor": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 0,00",
+            "RawValue": 0
+          },
+          "Data": {
+            "Value": "16/12/2026",
+            "RawValue": "2026-12-16",
+            "Alignment": "left"
+          },
+          "Hora": {
+            "Value": "08:05",
+            "RawValue": "08:05:00",
+            "Alignment": "left"
+          },
+          "Vazio": {
+            "Alignment": "left",
+            "Value": ""
+          },
+          "Nulo": {
+            "Alignment": "left",
+            "Value": null
+          },
+          "Imagem": {
+            "Kind": "image",
+            "Value": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANwAAABLCAIAAACUW34tAAAFGklEQVR4nO3ceUyTdxzH8W9Li4xaEarTGMUDPAoolwh0HrAozkSrc+gwI2p06pYd6Nxm5jjUZUY88NhwOueBJgt4oiZT0WGnQJ2kHAplzE4RxAsrIBYYlHZ/PIaxFVjN3Pi6fV5/tb8+5ds+eed5nkB4RJVGEwFwIu7qDwDwZ4gS2EGUwI6k7ZOAKW911eeA/7m8UztaH+NICexIbJfaNgvwT7M9P+NICewgSmAHUQI7iBLYQZTADqIEdhAlsIMogR1ECewgSmAHUQI7iBLYQZTADqIEdhAlsIMogR1ECewgSmAHUQI7iBLYQZTATjv/zdiRY6ez1iWnfrd/rcK1BxGFTH9vQvCoxJWLhFdj1+85l51/6fgXRHQiIyf1pEYqcWg2t8yZHj5tYigR/WQo37b3mNnc4uDgsGrZXP21m9+mZxJRfrHB39uTiF5Xh8Vt2OszfLDVaq1vaFy+ZFbgyGG2c4nosakhftO+mtrHPV26r1k+v7vsBSKqM9Vv3HEoMyf/4pEtz27/QBd4iigv/HhlzvTw7NwidYSKiBylkrJbdy0Wi1gstlqtFXeqHKUSItLq9OlnsneuWyqXOdeZ6mPik19U9Az2V67avH/r6nf69HL9Pis/6ZvDiZ8sClf5EdH4yGW71n8gjFiz5YDw2FBWuTJxz8Gv4mznEtHu1FMBPkOjZ048cOTsnrTT7y94lYhiErZHjA88ry14djsHuoa9p+/GX5saGptmvDL2wuWrrYtKT/fin28SUen1W0MH9xcWUw5nLH3zNbnMmYjkMueYhTP3Hcogooc1dU1NZiKaEDIqalp45+M8BvarMtZ0NDcrt2jyhCAimhwWlJX7ZH3Dp4uj1H/xY+G5YG+UWp1eNdp7UP8+t+8Zm81mYTE00DtHV0xEWl2xKtBLWLxRcWeEx4DWNyo93a+X3yaid+fPWPDhhtWb9+cXG/x9PDsfdymvJMh3eEdzjdWPFG49iKiXm4uxuk5YbD25w/PO3tO3RltYer3i3MW8KmON7sq1kAAlEYUEKNNOapa8MTW3sHT21LB232glEpGIiNSTQsNCfTU5BRt3HnxZ5b8keqrtxs3N5kUfJ5lbWsoq7h7emdDRXPhvsytKi8Vys/JeanIsEWl1+ouXrwpxuMhlYpHoXlU1EcmcnYSNh7j3KzGU+3p5CE9LDOUeA/tV19aVV9739fJQR6jGBY+c/fZn7UYplUqEa8qUQxknzubMi4xod67CtYfx4aPeCpcHD2sVrvK/vxeAFbtO3wX6X4YNeXLJ6O/jqc3Tt76kGu39ZUp6sN/vB7C5kZO27j762NRARHWm+m27j86bFSESiVas3SXkW/vI1Le3W+cTgwOURaVlHc0dG+Rz5odcIjqjyX0pyMfOrwrPC7uOlBptoXCFR0RO3RzdXOQ3Ku4KT8eNGZmccjxte1zrxqEBXvcf1CxekSSVSprNLVHq8DF+I4goNib6o8+/duomFYvFCcvmdj5xUP8+125Uns8psJ07eEDfhVFT4jfty8zOF34l9JRfGbgTtb3nuXD/K9x1Df5NttXhLzrADqIEdhAlsIMogR1ECewgSmAHUQI7iBLYQZTADqIEdhAlsIMogR1ECewgSmAHUQI7iBLYQZTADqIEdhAlsIMogR1ECewgSmAHUQI7iBLYQZTADqIEdhAlsIMogR1ECewgSmAHUQI7iBLYaedOvsJNLAG6Co6UwM4fbi8NwAGOlMAOogR2ECWw8xvvksVMJTdbJgAAAABJRU5ErkJggg=="
+          }
+        },
+        {
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "0002"
+          },
+          "Descricao": {
+            "Alignment": "left",
+            "Value": "Teste de representação 2"
+          },
+          "Valor": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ -1.250,75",
+            "RawValue": -1250.75
+          },
+          "Data": {
+            "Value": "16/12/2026",
+            "RawValue": "2026-12-16",
+            "Alignment": "left"
+          },
+          "Hora": {
+            "Value": "08:05",
+            "RawValue": "08:05:00",
+            "Alignment": "left"
+          },
+          "Vazio": {
+            "Alignment": "left",
+            "Value": ""
+          },
+          "Nulo": {
+            "Alignment": "left",
+            "Value": null
+          },
+          "Imagem": {
+            "Kind": "image",
+            "Value": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANwAAABLCAIAAACUW34tAAAFd0lEQVR4nO3ceUyTdxzH8W9L6wFWBHQYIyqCB1BEigh0HrAIzgTRMc9M0eicW9yG6DYyo3hlTnTqdGNT8QBMFlQ8kETlmGMCrZMUvKhjMkUOFbFCwQJCofvjMcytQGrm5Lvs8/qrfdon3/bJO8/zpISfqFJnIABOxN39AQD+DlECO4gS2JE8/0Qx7f3u+hzwP1dwbm/7Y5wpgR2J+abnmwX4t5lfn3GmBHYQJbCDKIEdRAnsIEpgB1ECO4gS2EGUwA6iBHYQJbCDKIEdRAnsIEpgB1ECO4gS2EGUwA6iBHYQJbCDKIEdRAnsIEpgp4P/ZuzMqfO5W+OSzyZtcbDrS0T+Mz6a7Dcmds0y4dW12w5l5RVeSv2GiM5kqJLTsqUSqxZj6/wZQdOnBBDRryVlew6fMhpbraysNkRFaG/d/eH0BSIqLCrx9nAlorlhgeu2H5aPcjaZTA2NTauXz/bxHGk+l4ieGBpjdiTU6p/0s+2zafXiPja9iSg1Q5WaoWpobIpcGh6gcH+JxwhesReI8uIv1+bPCMrLvxEWoiSiHlJJacWDtrY2sVhsMpnK71f3kEqISK3Rnk7P27d1pczGut7QEBkT95pDPz9vtw27knZvXOHY3+7H3MKdB1JiP18WpBxLRJNmRcVvWyWM2PT1EeFxSWnlmthDx75fZz6XiA4mn1PIRywIn3LkROaho+c/XvJWjb4+LVN9YPvqsoqqVZv3nty/4SUeI3jFLL18Nz1tbmxqnvnmhIuXr7dvdHMdUvTbXSIqvl0xwnmwsDExJWPlu2/LbKyJSGZjHbk0POF4BhE9rq1vbjYS0WT/MfOmB3U9zmXooGpdbWdzc/NvTJ3sS0RTA31z868Tkb7OMDcsUCwSOQ6w09dhHbn/NkujVGu0ynEewwY73qvStRiNwsYAHw+VpoiI1Joipc+zK+ad8vujXZzad3RzHXK77B4Rfbh45pJPtm/clVRYVOItd+163KWCm75eozqbq6upc7DvS0T97W11NfVENMxpYPBEHyLKyi2Y5Odp6bcHliy9fGerrxbfLs/KKajW1Wqu3fJXuBGRv8LtaFr28ndC868WzwkN7HBHE5GIREQUFhwQGOCVrbry1b5jbyi9ly8INX9zS4tx2Wc7ja2tpeUPUvat72xuZyruVyelZO6PjbLwSwFPFkXZ1tZ2t7IqOW4tEak12pzL14U4bGU2YpGoqrqGiGysewlvHj5k0M2SMi93F+HpzZIyl6GDavT1ZZUPvdxdwkKUE/0853ywucMopVKJcE+ZeDzjTKZq0ayQDuc62PXVPa4b4GD76LHewU4m7NvQ+DT6y/j1UQvtbGX/7JhAN7Po8n1F+/vI4c9uGb3lruoCbftLynEe3yae9hv75wksYlbw7oMnnxgaiaje0LDn4MlFs0NEIlH0lnghX32dYeAA+64n+incbhSXdjZ3gq88/ed8IkrPzn/dV05EJpMpZkfCwvBg+Shny7448GXRmTJbfVW4wyOiXj172NvK7pQ/EJ5OHO8Zl5h69Lt17W8OULg/fFT7XvROqVTSYmydFxY0fuxoIlobueDTL/b36ikVi8XroyK6njhssOOtO5U/qa6Yz3V2Grh03rSYHQkX8gqFn4SIKC1TrdZo9XWGE2dzrHv33L1xxYsdBuBE9Pya58L6V1h1DV4l8+rwFx1gB1ECO4gS2EGUwA6iBHYQJbCDKIEdRAnsIEpgB1ECO4gS2EGUwA6iBHYQJbCDKIEdRAnsIEpgB1ECO4gS2EGUwA6iBHYQJbCDKIEdRAnsIEpgB1ECO4gS2EGUwA6iBHYQJbCDKIEdRAnsdLCSr7CIJUB3wZkS2PnL8tIAHOBMCewgSmAHUQI7fwCN/vM8dOVqxAAAAABJRU5ErkJggg=="
+          }
+        },
+        {
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "0003"
+          },
+          "Descricao": {
+            "Alignment": "left",
+            "Value": "Teste de representação 3"
+          },
+          "Valor": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 1.234.567,89",
+            "RawValue": 1234567.89
+          },
+          "Data": {
+            "Value": "16/12/2026",
+            "RawValue": "2026-12-16",
+            "Alignment": "left"
+          },
+          "Hora": {
+            "Value": "08:05",
+            "RawValue": "08:05:00",
+            "Alignment": "left"
+          },
+          "Vazio": {
+            "Alignment": "left",
+            "Value": ""
+          },
+          "Nulo": {
+            "Alignment": "left",
+            "Value": null
+          },
+          "Imagem": {
+            "Kind": "image",
+            "Value": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANwAAABLCAIAAACUW34tAAAFbElEQVR4nO3ceVCUdRzH8e8uu2qcAhaOg6KCKAIKqwhsqNAo5oyCZ+loSJpZY6Zo5mSIx5SJBh5FasTpTANGnjPe6YbAmgyXwhqJyCEe4XIIKwh79MdTZC1La1P6bfq8/tr97S7ffXbe8zw7MPxEdWoNAXAiftZvAODPECWwgyiBHcnjd2RT33pW7wP+5wpP7uu6jTMlsCMxXnq8WYB/m/H1GWdKYAdRAjuIEthBlMAOogR2ECWwgyiBHUQJ7CBKYAdRAjuIEthBlMAOogR2ECWwgyiBHUQJ7CBKYAdRAjuIEthBlMAOogR2uvlvRlMOn8rZlpBxIn2ro70tEQWEr5joPyp2/VLh0ejtyedyiy4d/YyIjp3JyziukEosOrW6+eEh0ycFEtGPFTV7Ug5rtToLC4tNURGq69VfHzlPREVlFb6ebkT0aljwhh0pXsOHGAyGh23ta5bNHePtbjyXiFo1bTFxqU3NrX3trLesibS2eq79UcfG+LSGxhZNW/vbr00fP877n/yQ4Ol6giizf7gyPzwkN780LFRORL2kkqpbd/V6vVgsNhgMtXfqe0klRKQsUB05nbt/2yobK8sWzcOVMQkvOPb19/XYtDN99+blTv3sv8spiv8qK/aDpSFyHyKaMCcqcftqYcSWXQeE2xVVdetjkw/u3WA8l4iSMk7KvIYtnDXpwLdnkzNPvbt4ZuYxhaf74IjZk+83NC+KikWU/2nmXr7bH3W0tXfMeDko+/LVrkUPt0FlP1UTUXnlrWFDnIXFtKwzq96YbWNlSUQ2VpYrl8xK/eYMETU0tXR0aIloYsCoedNDeh7n6jKgXt1kam5OfumUiX5ENCXYLyf/KhHNnBo0PzyEiG5U35ZILMw8KODJ3CiVBSr5WM/Bzk6376k7tVphMXCMZ15BGREpC8rkY0YKizdr74xwHdj1Qg+3QZU1t4noncgZi9/bsXlnelFZha+XW8/jLhVe8xs93NRcdeMDRwdbIurnYKdubCEiW2tLqUQSvSMlavPeD1csMPvwgSNzL98KZUl5Ze25i4X16qaCK9cDZB5EFCDzyDyuWLZgWn5J+SvTgrt9oYFIRCIiCpscGBw4WpFX/On+gy/JfZctnGb85M5O7dL347U6XVXt3az9G03NNeWjta8rgmTHzynH+Yww87iAIbPOlHq9vrruXkZCdPqudVvWRF787UpqZ2MlFonu1TcSkZVlH2Fx6KAB1ypqul57raLG1WVAY3NLieqGrbVlWKh83yersk5kdztIKpUkbl+dErc2cu6UY2fzTM11tLdVNzwgovsNzY72NkQUuzdDp9MT0QR/75zLpX/vswAmzIqyWHXDfeivXxl9vdyUhaquh+RjPT9PO+Lv8/sJLGLO5N1Jh1o1bUTUonm4J+nQormhIpFo3dZEId/mB5r+zzv0PNFf5lFaXmVqbpCf1+nv84notCL/RT8vImrVtF1QFhNRiarSxdnJnIMCtsy6fCuUJcI3PCLq07uXg53Nzdq7wt3x47wT0o5mfrGh68mBspE/3296c128VCrp1OrmhYUIF9PolQvXfvxln95SsVi8MSqi54mDnZ2u36y7kFdsPHfIwP5L5k2NiUs9n1sk/EqIiJZHhMfEpWYcvSCVSjb91Q8H5kSP73ku7H+FXdfgaTKuDn/RAXYQJbCDKIEdRAnsIEpgB1ECO4gS2EGUwA6iBHYQJbCDKIEdRAnsIEpgB1ECO4gS2EGUwA6iBHYQJbCDKIEdRAnsIEpgB1ECO4gS2EGUwA6iBHYQJbCDKIEdRAnsIEpgB1ECO4gS2EGUwE43O/kKm1gCPCs4UwI7f9heGoADnCmBHUQJ7CBKYOcXSgbwA5wjgeEAAAAASUVORK5CYII="
+          }
+        },
+        {
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "0004"
+          },
+          "Descricao": {
+            "Alignment": "left",
+            "Value": "Teste de representação 4"
+          },
+          "Valor": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 0,01",
+            "RawValue": 0.01
+          },
+          "Data": {
+            "Value": "16/12/2026",
+            "RawValue": "2026-12-16",
+            "Alignment": "left"
+          },
+          "Hora": {
+            "Value": "08:05",
+            "RawValue": "08:05:00",
+            "Alignment": "left"
+          },
+          "Vazio": {
+            "Alignment": "left",
+            "Value": ""
+          },
+          "Nulo": {
+            "Alignment": "left",
+            "Value": null
+          },
+          "Imagem": {
+            "Kind": "image",
+            "Value": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANwAAABLCAIAAACUW34tAAAFTklEQVR4nO3ceUyTdxzH8W9LiwgCAjqN8QYPLrlEoFOBTXEmCsyh02jQ6RhbduC1mRnx3Iyg4NSxjSEomGygKB6JBx5jCtTZcKgcY3ac4oUVEEsRCt0fz4JsBVKzg6/b5/VX+2ub79PmnedpSviJalVqAuBE3NcHAPBniBLYQZTAjqTrHffZ7/bVccD/XP6Zbzpv40wJ7Ej0l7o2C/BP078+40wJ7CBKYAdRAjuIEthBlMAOogR2ECWwgyiBHUQJ7CBKYAdRAjuIEthBlMAOogR2ECWwgyiBHUQJ7CBKYAdRAjuIEthBlMBON//N2JOMs9k74lJPp2y3sbIgIu+gD329JkWtDxMe3RCddCGn4OqJfUR0MjM39VSWVGLUpm1fFOQ/d4YPEf2srN57IEOrbTcyMtq8KrTkVtV3xy8RUUGx0s3RjojeDPSL3HnAacIYnU7XrGlZEz7fw3m8/lwieqLWbIw52ND4ZKDlgK1rlg0w6995kNmKorWfxQuHAS+o54jy8k83FgX55yiKAgNkRGQslVTevtfR0SEWi3U6Xc3dOmOphIjkeSXHz+XE71hpbmbapG6O2Bj3ks1ALzf7zbtT9mx5f8ggq4vZBbH706M+DfOXuRLR9JBVCdGrhRFbvzgk3FZW1q6PSjr8daT+XCJKTD3j7jRuybwZh46eT0o7+9Hy14V1taZl//enpUZGf9enA33C0Mt3y9NWTUtr8GtTL1+72blobzey+JcqIiorvz1uzHBhMTk9c+Xbb5ibmRKRuZlpxIp5B49kEtGjhqbWVi0R+XpPWjjXv/dxtqOG1akaepqbrSia5etJRLP8PLMVz9b3JWUsDn5VJBYZ+KaAJ0OjlOeVyCY7jh4+5M59VZtWKyz6eDjm5hUTkTyvWObhICxW1NydaDui84X2diPLq+8Q0QfLgpev3blld0pBsdLNya73cVfzSz1dJvQ0V1X/2MbagogGWVuq6puExcJiZZ2qceZ0DwPfEbBl6OU7S369rLzmwpX8OlVD3o1b3u72ROTtbp92Kit88RzF9bIFc/y6faGOSEQiIgqc6ePn45KVW7gr/vArMrfwJXP0n9zWpg37JFbb3l5Zcy89flNPc/W1tmljE47GRGIvpP8Cg6Ls6Oioqr2fGreBiOR5JVeu3RTisDQ3E4tE9+vqicjM1ER48tiRw0qV1S4OtsLdUmW17ahh9Y1N1bUPXBxsAwNk07ycF7y3rdsopVKJ8J0y+UjmyfO5S0MCup1rY2WhevR4sI3lw0eNNlbmRHQxO79Z07I+KpGImjVPI3cd2Lb2rb/62UAfMejyXVjy6/ixv39ldHOyk+eXdD4km+z4ZfJxL9dnJ7DQkJl7Eo89UWuIqEndvDfx2NL5ASKRaN32BCHfxsfqoYOte5/o5W5fVFbZ09ypnk7nflQQ0bksxcueTkQ0239KevymhOjVCdGrTfv3Q5EvNIPOlFny68I3PCIy6WdsbWleUXNPuDttinNc8om0ryI7n+zj7vDgYcM762KlUkmbtn1hoP8U14lEtCFiyceff2vSTyoWizetCu194ujhQ25V1P6QW6g/d8yIoSsWzt4Yc/BSToHwk9BzvmXgTtR1z3Nh/yvsugb/Jv3q8BcdYAdRAjuIEthBlMAOogR2ECWwgyiBHUQJ7CBKYAdRAjuIEthBlMAOogR2ECWwgyiBHUQJ7CBKYAdRAjuIEthBlMAOogR2ECWwgyiBHUQJ7CBKYAdRAjuIEthBlMAOogR2ECWwgyiBHUQJ7HSzk6+wiSVAX8GZEtj5w/bSABzgTAnsIEpgB1ECO78B8TTjBzpzOXUAAAAASUVORK5CYII="
+          }
+        },
+        {
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "0005"
+          },
+          "Descricao": {
+            "Alignment": "left",
+            "Value": "Teste de representação 5"
+          },
+          "Valor": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 999,99",
+            "RawValue": 999.99
+          },
+          "Data": {
+            "Value": "16/12/2026",
+            "RawValue": "2026-12-16",
+            "Alignment": "left"
+          },
+          "Hora": {
+            "Value": "08:05",
+            "RawValue": "08:05:00",
+            "Alignment": "left"
+          },
+          "Vazio": {
+            "Alignment": "left",
+            "Value": ""
+          },
+          "Nulo": {
+            "Alignment": "left",
+            "Value": null
+          },
+          "Imagem": {
+            "Kind": "image",
+            "Value": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANwAAABLCAIAAACUW34tAAAFZklEQVR4nO3ceVCUdRzH8c8uu2ggIqDpGB4IHhzKociRF41iTglmWDjDgGlmaQVG5uSIoaYjkpgYlhooHg2eqDUemEbGITKAioAmiaJ4IbeIwQr98TRkccw6mXxn+rz+2n322fnu88x7fvsAw6MqKasFkSTqjv4ARP/EKEkcRkniaB5/4jLp3Y76HPQ/l33km+bHXClJHE3LTY83S/Rfa/n9zJWSxGGUJA6jJHEYJYnDKEkcRkniMEoSh1GSOIySxGGUJA6jJHEYJYnDKEkcRkniMEoSh1GSOIySxGGUJA6jJHEYJYnDKEmcVv6bsS2JR1NWxSQc3rbSwqwrAHffD8a6DYtYNFt5dfHquB9Tc04fXA/gUFJawvfJWo1Bg+7RdF+vyeM9AFwsLI7ekqjTPTIwMAifH5h/+dp3B04CyMkrdLa3AfCmz7iwyC0Og62ampoe1D0MnTNt+NBBLecCuF9bt2TN1sqq+91MuywLndHF+LnT2QUr1u/s1cMcgJO99bwg36d4jugZe4IoT2Wcn+7rlZp5wcfbE4ChVnP1xu3Gxka1Wt3U1HT9VqmhVgMgPSv/wLHUjatCTIyNamofBC+Jed6im5uzbfjabeuWzuvZ3exESk7Ut3sjPp3t5ekEYIzf/M2rP1JGLPtyu/K48GrJooi43V+HtZwLIDbhiIvDwICp47fvOx636+iHM18rq6gO8vP2e2XM0zw31EH0/fp++Ht93cP6KS+POnUmt3mjrU3fvF+vAbh05cZAK0tlY/zepJC3XzcxNgJgYmwUPGvq1j1JAMora+rrdQDGug/zn+zV/jjrfr1LyyrbmpuSeWHiWFcAE8e5pmTmArhXXtXd3FTPYyHh9I0yPSvfc4R9f8ueN++UNeh0ykaP4fZpWXkA0rPyPIfbKRuLrt8aYt2n+Y22Nn2vFN8E8P6MKTM/jly6dltOXqGzg037405nF7g6Dm5rbllFtYV5VwDdzU3LKmoAlJZXpZzJnRkaGRK+4catUr0PnyTSN8rk9HOHT2YEhkSUllVmnb+sbHR3sc3IuQgg89wlN2fbVt/YBKigAuAzwWPfpnBne5svNu7euOOHVnduaNDN/iTqrdDIRRGxC+f6tzW3JZUKgwZYxq1Z4DPBY/m6HXoeFMmk1zVlY2PjtZI7CTGLAaRn5f9yJtfdxRaAqYmxWqW6U1oBwNios7LzgL69CwqLHe2slacFhcXW/XpXVNUUl9x1tLP28fYc7Tb0jfeWzwl4teUgrVajXFPG70k6dDwtyM+71bkWZl3Lyqt7WJjeK6+yMDMBMN33pV49zACM83D8PHrnvz0r1KH0WinP5v82aMCfl4zODjbp2fnNL3mOsP8q/oCb01/LZKDfhHWx++/X1gGoqX0QHbs/aJq3SqVauHKzkm9Vda3yY3I73FxsL1y62tbcUa4Ox37OBHAsOfNFVwcA0XGJpzJyAeReLBpo9YJeh05S6bVSJqefU67wAHTuZGhualJ0/bbydPTIoTHxB3dtCGve2cPF7u69yncWRmm1mgbdI38fr5FOQwAsDg5YsGJT505atVr92fzA9if2t+x5uajkp7SzLeda9ek1y3/SkjVbT6bmKL8SAjA30Cc8Kn5n4glDQ01YcMCTnQMSRvX4Pc+V+1/xrmv0LLWsjn/RIXEYJYnDKEkcRkniMEoSh1GSOIySxGGUJA6jJHEYJYnDKEkcRkniMEoSh1GSOIySxGGUJA6jJHEYJYnDKEkcRkniMEoSh1GSOIySxGGUJA6jJHEYJYnDKEkcRkniMEoSh1GSOIySxGGUJE4rd/JVbmJJ1FG4UpI4f7u9NJEEXClJHEZJ4jBKEucPBHjahDkHyAEAAAAASUVORK5CYII="
+          }
+        }
+      ]
+    },
+    "Totais": {
+      "Kind": "totals",
+      "Items": [
+        {
+          "TotalValores": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 1.234.317,14",
+            "RawValue": 1234317.14
+          }
+        }
+      ]
+    }
+  }
+]

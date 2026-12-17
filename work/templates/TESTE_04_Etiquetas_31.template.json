@@ -1,0 +1,31 @@
+{
+  "format": "wordex-template",
+  "document": {
+    "theme": "",
+    "styles": "",
+    "labels": "{\"mode\":\"label\",\"preset\":\"a4-14\",\"sw\":210,\"sh\":297,\"w\":99,\"h\":38,\"px\":101,\"py\":40,\"cols\":2,\"rows\":7,\"top\":9,\"left\":5,\"inset\":2,\"path\":[\"Destinatarios\"]}",
+    "paper": "A4",
+    "orientation": "portrait",
+    "preset": "normal",
+    "margins": [
+      2.54,
+      2.54,
+      2.54,
+      2.54
+    ],
+    "watermark": "",
+    "pageFill": "",
+    "pageBorder": "",
+    "sectionBorders": [
+      "",
+      "",
+      ""
+    ],
+    "content": [
+      "<span class=\"section-name\" contenteditable=\"false\" aria-hidden=\"true\">Cabeçalho</span><div class=\"paragraph\"><br></div>",
+      "<span class=\"section-name\" contenteditable=\"false\" aria-hidden=\"true\">Corpo</span><div class=\"paragraph\" style=\"font-weight:bold;font-size:9pt;color:#17365d;\">CORRESPONDÊNCIA  •  {{Codigo}}</div><div class=\"paragraph\" style=\"font-weight:bold;font-size:11pt;\">{{Nome}}</div><div class=\"paragraph\" style=\"font-size:9pt;\">{{Endereco}} • {{Complemento}}</div><div class=\"paragraph\" style=\"font-size:9pt;\">{{CidadeUF}} • CEP {{CEP}}</div>",
+      "<span class=\"section-name\" contenteditable=\"false\" aria-hidden=\"true\">Rodapé</span><div class=\"paragraph\"><br></div>"
+    ]
+  },
+  "fileName": "TESTE_04_Etiquetas_31.template.json"
+}

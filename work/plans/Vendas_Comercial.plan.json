@@ -4,8 +4,8 @@
   "sheet": "Vendas",
   "formats": {
     "DataVenda": "date",
-    "PrecoUnitario": "currency",
     "Quantidade": "integer",
+    "PrecoUnitario": "currency",
     "ValorTotal": "currency"
   },
   "joins": [
@@ -59,17 +59,33 @@
           "op": "sum"
         }
       ]
+    },
+    {
+      "name": "Categorias",
+      "fields": [
+        "Categoria"
+      ],
+      "totals": [
+        {
+          "name": "QuantidadeSum",
+          "field": "Quantidade",
+          "op": "sum"
+        },
+        {
+          "name": "ValorTotalSum",
+          "field": "ValorTotal",
+          "op": "sum"
+        }
+      ]
     }
   ],
   "detail": {
-    "name": "VendasDetalhe",
+    "name": "VendasDetalhes",
     "fields": [
-      "IdVenda",
       "DataVenda",
       "NomeProduto",
-      "Categoria",
-      "PrecoUnitario",
       "Quantidade",
+      "PrecoUnitario",
       "ValorTotal"
     ]
   },

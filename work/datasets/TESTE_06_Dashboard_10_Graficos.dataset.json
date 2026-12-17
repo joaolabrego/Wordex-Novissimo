@@ -1,0 +1,468 @@
+[
+  {
+    "Periodo": {
+      "Alignment": "left",
+      "Value": "1º semestre de 2026"
+    },
+    "ReceitaGeral": {
+      "Kind": "number",
+      "Alignment": "right",
+      "Value": "R$ 85.500,00",
+      "RawValue": 85500
+    },
+    "CustoGeral": {
+      "Kind": "number",
+      "Alignment": "right",
+      "Value": "R$ 42.450,00",
+      "RawValue": 42450
+    },
+    "SaldoGeral": {
+      "Kind": "number",
+      "Alignment": "right",
+      "Value": "R$ 43.050,00",
+      "RawValue": 43050
+    },
+    "Mensal": {
+      "Kind": "graph",
+      "Items": [
+        {
+          "Mes": {
+            "Alignment": "left",
+            "Value": "Jan"
+          },
+          "Receita": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 10.000,00",
+            "RawValue": 10000
+          },
+          "Custo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 6.200,00",
+            "RawValue": 6200
+          },
+          "Saldo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 3.800,00",
+            "RawValue": 3800
+          },
+          "Volume": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "30",
+            "RawValue": 30
+          },
+          "Taxa": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "2,50",
+            "RawValue": 2.5
+          }
+        },
+        {
+          "Mes": {
+            "Alignment": "left",
+            "Value": "Fev"
+          },
+          "Receita": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 11.700,00",
+            "RawValue": 11700
+          },
+          "Custo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 6.550,00",
+            "RawValue": 6550
+          },
+          "Saldo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 5.150,00",
+            "RawValue": 5150
+          },
+          "Volume": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "39",
+            "RawValue": 39
+          },
+          "Taxa": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "2,75",
+            "RawValue": 2.75
+          }
+        },
+        {
+          "Mes": {
+            "Alignment": "left",
+            "Value": "Mar"
+          },
+          "Receita": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 13.400,00",
+            "RawValue": 13400
+          },
+          "Custo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 6.900,00",
+            "RawValue": 6900
+          },
+          "Saldo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 6.500,00",
+            "RawValue": 6500
+          },
+          "Volume": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "48",
+            "RawValue": 48
+          },
+          "Taxa": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "3,00",
+            "RawValue": 3.0
+          }
+        },
+        {
+          "Mes": {
+            "Alignment": "left",
+            "Value": "Abr"
+          },
+          "Receita": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 15.100,00",
+            "RawValue": 15100
+          },
+          "Custo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 7.250,00",
+            "RawValue": 7250
+          },
+          "Saldo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 7.850,00",
+            "RawValue": 7850
+          },
+          "Volume": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "57",
+            "RawValue": 57
+          },
+          "Taxa": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "3,25",
+            "RawValue": 3.25
+          }
+        },
+        {
+          "Mes": {
+            "Alignment": "left",
+            "Value": "Mai"
+          },
+          "Receita": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 16.800,00",
+            "RawValue": 16800
+          },
+          "Custo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 7.600,00",
+            "RawValue": 7600
+          },
+          "Saldo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 9.200,00",
+            "RawValue": 9200
+          },
+          "Volume": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "66",
+            "RawValue": 66
+          },
+          "Taxa": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "3,50",
+            "RawValue": 3.5
+          }
+        },
+        {
+          "Mes": {
+            "Alignment": "left",
+            "Value": "Jun"
+          },
+          "Receita": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 18.500,00",
+            "RawValue": 18500
+          },
+          "Custo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 7.950,00",
+            "RawValue": 7950
+          },
+          "Saldo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 10.550,00",
+            "RawValue": 10550
+          },
+          "Volume": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "75",
+            "RawValue": 75
+          },
+          "Taxa": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "3,75",
+            "RawValue": 3.75
+          }
+        }
+      ]
+    },
+    "Indicadores": {
+      "Kind": "details",
+      "Items": [
+        {
+          "Mes": {
+            "Alignment": "left",
+            "Value": "Jan"
+          },
+          "Receita": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 10.000,00",
+            "RawValue": 10000
+          },
+          "Custo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 6.200,00",
+            "RawValue": 6200
+          },
+          "Saldo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 3.800,00",
+            "RawValue": 3800
+          },
+          "Volume": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "30",
+            "RawValue": 30
+          },
+          "Taxa": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "2,50",
+            "RawValue": 2.5
+          }
+        },
+        {
+          "Mes": {
+            "Alignment": "left",
+            "Value": "Fev"
+          },
+          "Receita": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 11.700,00",
+            "RawValue": 11700
+          },
+          "Custo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 6.550,00",
+            "RawValue": 6550
+          },
+          "Saldo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 5.150,00",
+            "RawValue": 5150
+          },
+          "Volume": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "39",
+            "RawValue": 39
+          },
+          "Taxa": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "2,75",
+            "RawValue": 2.75
+          }
+        },
+        {
+          "Mes": {
+            "Alignment": "left",
+            "Value": "Mar"
+          },
+          "Receita": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 13.400,00",
+            "RawValue": 13400
+          },
+          "Custo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 6.900,00",
+            "RawValue": 6900
+          },
+          "Saldo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 6.500,00",
+            "RawValue": 6500
+          },
+          "Volume": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "48",
+            "RawValue": 48
+          },
+          "Taxa": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "3,00",
+            "RawValue": 3.0
+          }
+        },
+        {
+          "Mes": {
+            "Alignment": "left",
+            "Value": "Abr"
+          },
+          "Receita": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 15.100,00",
+            "RawValue": 15100
+          },
+          "Custo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 7.250,00",
+            "RawValue": 7250
+          },
+          "Saldo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 7.850,00",
+            "RawValue": 7850
+          },
+          "Volume": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "57",
+            "RawValue": 57
+          },
+          "Taxa": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "3,25",
+            "RawValue": 3.25
+          }
+        },
+        {
+          "Mes": {
+            "Alignment": "left",
+            "Value": "Mai"
+          },
+          "Receita": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 16.800,00",
+            "RawValue": 16800
+          },
+          "Custo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 7.600,00",
+            "RawValue": 7600
+          },
+          "Saldo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 9.200,00",
+            "RawValue": 9200
+          },
+          "Volume": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "66",
+            "RawValue": 66
+          },
+          "Taxa": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "3,50",
+            "RawValue": 3.5
+          }
+        },
+        {
+          "Mes": {
+            "Alignment": "left",
+            "Value": "Jun"
+          },
+          "Receita": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 18.500,00",
+            "RawValue": 18500
+          },
+          "Custo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 7.950,00",
+            "RawValue": 7950
+          },
+          "Saldo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 10.550,00",
+            "RawValue": 10550
+          },
+          "Volume": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "75",
+            "RawValue": 75
+          },
+          "Taxa": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "3,75",
+            "RawValue": 3.75
+          }
+        }
+      ]
+    }
+  }
+]

@@ -34,20 +34,32 @@ function validResult(r){
 function headers(p,key) {
   return {'Content-Type':'application/json', ...(p.Protocol==='anthropic'?{'x-api-key':key,'anthropic-version':'2023-06-01'}:key?{Authorization:`Bearer ${key}`}:{})};
 }
-async function request(p,key,endpoint,body,fetcher=fetch,timeout=150000) {
-  const res=await fetcher(p.BaseUrl.replace(/\/$/,'')+endpoint,{method:body?'POST':'GET',headers:headers(p,key),...(body?{body:JSON.stringify(body)}:{}),redirect:'error',signal:AbortSignal.timeout(timeout)});
-  const raw=await res.text(); let data;
+// Prazo por consulta à IA, independente das etapas anteriores. A lista de
+// modelos continua passando seu próprio prazo curto (12 segundos).
+const AI_REQUEST_TIMEOUT_MS = 300000;
+async function request(p,key,endpoint,body,fetcher=fetch,timeout=AI_REQUEST_TIMEOUT_MS) {
+  const signal=AbortSignal.timeout(timeout);
+  let res,raw;
+  try {
+    res=await fetcher(p.BaseUrl.replace(/\/$/,'')+endpoint,{method:body?'POST':'GET',headers:headers(p,key),...(body?{body:JSON.stringify(body)}:{}),redirect:'error',signal});
+    raw=await res.text();
+  } catch(e) {
+    if(signal.aborted)throw new Error(`${p.Name}: tempo limite de ${timeout/1000} segundos excedido nesta consulta à IA.`);
+    if(['UND_ERR_HEADERS_TIMEOUT','UND_ERR_BODY_TIMEOUT','UND_ERR_CONNECT_TIMEOUT'].includes(e?.cause?.code))throw new Error(`${p.Name}: tempo limite de comunicação com o provedor (${e.cause.code}).`);
+    throw e;
+  }
+  let data;
   const redact = value => key ? String(value).split(key).join('[oculto]') : String(value);
   try {data=JSON.parse(raw);} catch {
     const detail=redact(raw).slice(0,4000);
     console.error(`[API] ${p.Name} HTTP ${res.status} ${endpoint}: ${detail || '(resposta vazia)'}`);
-    throw new Error(`${p.Name} HTTP ${res.status}: ${detail || 'Resposta vazia ou não JSON.'}`);
+    throw Object.assign(new Error(`${p.Name} HTTP ${res.status}: ${detail || 'Resposta vazia ou não JSON.'}`),{httpStatus:res.status});
   }
   if(!res.ok) {
     const detail=redact(raw).slice(0,4000);
     console.error(`[API] ${p.Name} HTTP ${res.status} ${endpoint}: ${detail || '(resposta vazia)'}`);
     const message=data?.error?.message || data?.message || (typeof data?.error==='string'?data.error:null) || (Array.isArray(data)?data.map(x=>x?.error?.message||x?.message).filter(Boolean).join('; '):null);
-    throw new Error(`${p.Name} HTTP ${res.status}: ${redact(message || detail || 'Resposta vazia.').slice(0,4000)}`);
+    throw Object.assign(new Error(`${p.Name} HTTP ${res.status}: ${redact(message || detail || 'Resposta vazia.').slice(0,4000)}`),{httpStatus:res.status,apiCode:data?.error?.code,apiStatus:data?.error?.status,apiReasons:Array.isArray(data?.error?.details)?data.error.details.map(x=>x?.reason):[]});
   }
   return data;
 }
@@ -88,7 +100,7 @@ function createServer(initialProvider,initialKey,initialModel,fetcher=fetch,conf
   }
   // Somente a API de IA aceita CORS. Origens externas exigem autorização explícita
   // e a credencial local. Origin:null é usado pelo HTML aberto diretamente no disco.
-  const apiRoutes=new Set(['/api/wordex','/api/wordex/status','/api/wordex/history']);
+  const apiRoutes=new Set(['/api/wordex','/api/wordex/status','/api/wordex/history','/api/wordex/pdf']);
   if(!apiRoutes.has(req.url))return json(403,{error:'Recurso não autorizado.'});
   const origin=req.headers.origin;
   const sameOrigin=origin===ORIGIN || (!origin && (!req.headers['sec-fetch-site'] || ['same-origin','none'].includes(req.headers['sec-fetch-site'])));
@@ -111,6 +123,27 @@ function createServer(initialProvider,initialKey,initialModel,fetcher=fetch,conf
   }
   const authorizedWrite=origin===ORIGIN || (external&&!sameOrigin);
   if(req.method==='GET'&&req.url==='/api/wordex/status')return json(200,{aiAvailable:!!p});
+  if(req.url==='/api/wordex/pdf'){
+    if(req.method!=='POST'||!authorizedWrite)return json(403,{error:'Origem ou recurso não autorizado.'});
+    if(!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type']||''))return json(415,{error:'Formato inválido.'});
+    let input,size=0;
+    try{const chunks=[];for await(const chunk of req){size+=chunk.length;if(size>64000000)return json(413,{error:'Documento muito grande.'});chunks.push(chunk);}input=JSON.parse(Buffer.concat(chunks).toString('utf8'));}catch{return json(400,{error:'Documento inválido.'});}
+    const controller=new AbortController();
+    const cancel=()=>controller.abort();
+    res.once('close',cancel);
+    if(res.destroyed)cancel();
+    try{
+      const pdf=await require('./wordex-pdf.js').renderPdf(input,{signal:controller.signal,bytes:size});
+      if(!res.destroyed){res.writeHead(200,{'Content-Type':'application/pdf','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(pdf);}
+    }catch(e){
+      if(controller.signal.aborted||res.destroyed)return;
+      if(e.code==='PDF_INVALID')return json(400,{error:e.message});
+      if(e.code==='PDF_QUEUE_FULL')return json(503,{error:e.message});
+      if(['PDF_TIMEOUT','PDF_QUEUE_TIMEOUT'].includes(e.code))return json(504,{error:e.message});
+      console.warn('[PDF] Conversão nativa indisponível:',String(e.message||e).slice(0,500));return json(503,{error:'Conversão nativa indisponível. Verifique o Edge e playwright-core.'});
+    }finally{res.removeListener('close',cancel);}
+    return;
+  }
   if(req.url==='/api/wordex/history'){
     if(req.method==='GET'){
       try{return json(200,{prompts:readHistory()});}catch(e){return json(500,{error:'Não foi possível ler o histórico.'});}
@@ -145,6 +178,9 @@ function createServer(initialProvider,initialKey,initialModel,fetcher=fetch,conf
   delete obj._usage;try{return json(200,await generate(p,key,model,obj,fetcher));}catch(e){let msg=String(e.message||e);if(key)msg=msg.split(key).join('[oculto]');return json(502,{error:msg.slice(0,4200),usage:obj._usage});}
  });
 }
+function invalidApiKey(e){
+ return e.httpStatus===401 || /^(invalid_api_key|authentication_error|api_key_invalid|invalidapikey|unauthenticated)$/i.test(String(e.apiCode||e.apiStatus||'')) || e.apiReasons?.some(x=>x==='API_KEY_INVALID') || ([400,403].includes(e.httpStatus)&&/api[ _-]?key.{0,80}(?:invalid|not valid|incorrect|expired|revoked)|(?:invalid|incorrect|expired|revoked).{0,80}api[ _-]?key|chave.{0,40}inválida/i.test(e.message));
+}
 async function main(){
  if(!fs.existsSync(HTML))throw Error('Coloque wordex.html na raiz do Wordex.');
  const configuration={p:null,key:null,model:null};
@@ -155,7 +191,7 @@ async function main(){
  });
  server.on('error',e=>console.error('Erro do servidor:',e.message));
  console.log(`\nWORDEX — servidor HTTP pronto.\nEndereço do WORDEX: ${ORIGIN}/wordex.html\nCtrl+C para encerrar.\n`);
- if(process.argv.includes('--sem-ia')){console.log('Modo sem IA.');return;}
+ if(process.argv.includes('--sem-ia')){console.log('Modo sem IA. Servidor de PDF ativo.');return;}
  console.log('Configure a IA abaixo. O WORDEX é aberto pelo atalho do Windows.');
  const providers=JSON.parse(fs.readFileSync(path.join(ROOT,'json','providers.json'),'utf8'));
  let muted=false;
@@ -176,9 +212,15 @@ async function main(){
  const rl=readline.createInterface({input:process.stdin,output:out,terminal:process.stdin.isTTY===true});
  let p,key,model,providerOption,modelOption,apiKeyUrl='';
  try{
-  console.log('\nWORDEX — Serviço de Inteligência Artificial\n');providers.forEach((x,i)=>console.log(`${i+1} - ${x.Name}`));
-  providerOption=Number(await rl.question('\nSelecione o provedor: '));
-  p=providers[providerOption-1];if(!p)throw Error('Opção inválida.');validateProvider(p);
+  console.log('\nWORDEX — Serviço de Inteligência Artificial\n');console.log('0 - Nenhum provedor de IA (somente PDF)');providers.forEach((x,i)=>console.log(`${i+1} - ${x.Name}`));
+  for(;;){
+    const option=(await rl.question('\nSelecione o provedor: ')).trim();
+    if(option==='0'){console.log('Modo sem IA. Servidor de PDF ativo.');return;}
+    providerOption=Number(option);p=providers[providerOption-1];
+    if(/^\d+$/.test(option)&&p)break;
+    console.log('Opção inválida. Selecione novamente.');
+  }
+  validateProvider(p);
   key=p.KeyEnv?String(process.env[p.KeyEnv]||'').trim():'';
   if(p.ApiKeyUrl){
     const u=new URL(p.ApiKeyUrl);
@@ -186,18 +228,23 @@ async function main(){
     apiKeyUrl=u.href;
     console.log(`\nPortal do provedor (chaves, uso e saldo): ${apiKeyUrl}`);
   }
-  if(p.RequiresApiKey&&!key){
-    console.log('Chave da API (oculta):');
-    const previousHistory=rl.history;
-    rl.history=[];
-    muted=true;
-    try{key=(await rl.question('')).trim();}
-    finally{muted=false;rl.history=previousHistory;if(!process.stdin.isTTY)console.log();}
-    if(!key)throw Error('Chave não informada.');
-  }
   let models=[];
-  console.log('Consultando modelos do provedor (limite de 12 segundos)...');
-  try{const data=await request(p,key,'/models',undefined,fetch,12000);models=(data.data||[]).map(m=>m.id).filter(x=>typeof x==='string');}catch(e){console.log('Não foi possível consultar os modelos. Informe o ID manualmente.');}
+  for(;;){
+    if(p.RequiresApiKey&&!key){
+      console.log('Chave da API (oculta; Enter em branco = somente PDF):');
+      const previousHistory=rl.history;
+      rl.history=[];muted=true;
+      try{key=(await rl.question('')).trim();}
+      finally{muted=false;rl.history=previousHistory;if(!process.stdin.isTTY)console.log();}
+      if(!key){console.log('Modo sem IA. Servidor de PDF ativo.');return;}
+    }
+    console.log('Consultando modelos do provedor (limite de 12 segundos)...');
+    try{const data=await request(p,key,'/models',undefined,fetch,12000);models=(data.data||[]).map(m=>m.id).filter(x=>typeof x==='string');break;}
+    catch(e){
+      if(p.RequiresApiKey&&invalidApiKey(e)){key='';console.log('Chave inválida. Informe outra chave ou Enter em branco para continuar sem IA.');continue;}
+      console.log('Não foi possível consultar os modelos. Informe o ID manualmente.');break;
+    }
+  }
   if(models.length){console.log('\nModelos retornados pelo provedor (nem todos aceitam geração de texto/JSON):');models.forEach((m,i)=>console.log(`${i+1} - ${m}`));}
   const answer=(await rl.question(`\nModelo (número ou ID${p.Model?`, Enter = ${p.Model}`:''}): `)).trim();
   model=answer&&/^\d+$/.test(answer)?models[Number(answer)-1]:answer||p.Model;if(!model)throw Error('Informe um modelo válido.');
@@ -208,4 +255,4 @@ async function main(){
  console.log(`\nIA configurada: ${p.Name} | Modelo: ${model}\nWORDEX disponível em ${ORIGIN}/wordex.html\nCtrl+C para encerrar.`);
 }
 if(require.main===module)main().catch(e=>{console.error('Falha:',e.code==='EADDRINUSE'?`A porta ${PORT} já está em uso. Encerre a instância anterior do WORDEX e execute novamente.`:e.message);process.exitCode=1;});
-module.exports={generate,createServer,validateProvider};
+module.exports={generate,createServer,validateProvider,invalidApiKey};

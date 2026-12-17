@@ -1,0 +1,49 @@
+{
+  "op": "excelPlan",
+  "report": true,
+  "sheet": "Registros",
+  "formats": {
+    "Codigo": "integer",
+    "Descricao": "general",
+    "Valor": "currency",
+    "Data": "date",
+    "Hora": "general",
+    "Imagem": "image"
+  },
+  "joins": [],
+  "groups": [],
+  "detail": {
+    "name": "Registros",
+    "fields": [
+      "Codigo",
+      "Descricao",
+      "Data",
+      "Hora",
+      "Imagem",
+      "Valor"
+    ]
+  },
+  "totals": [
+    {
+      "name": "ValorGeneralSum",
+      "field": "Valor",
+      "op": "sum"
+    }
+  ],
+  "charts": [
+    {
+      "name": "GraficoValores",
+      "fields": [
+        "Descricao"
+      ],
+      "metrics": [
+        {
+          "name": "ValorGraphSum",
+          "field": "Valor",
+          "op": "sum"
+        }
+      ]
+    }
+  ],
+  "workbookStructure": "[[\"Registros\",[\"Codigo\",\"Data\",\"Descricao\",\"Hora\",\"Imagem\",\"Nulo\",\"TotalValores\",\"Valor\",\"Vazio\"]]]"
+}

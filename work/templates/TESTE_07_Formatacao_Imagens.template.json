@@ -1,0 +1,31 @@
+{
+  "format": "wordex-template",
+  "document": {
+    "theme": "",
+    "styles": "",
+    "labels": "",
+    "paper": "A4",
+    "orientation": "portrait",
+    "preset": "normal",
+    "margins": [
+      2.54,
+      2.54,
+      2.54,
+      2.54
+    ],
+    "watermark": "",
+    "pageFill": "",
+    "pageBorder": "",
+    "sectionBorders": [
+      "",
+      "",
+      ""
+    ],
+    "content": [
+      "<span class=\"section-name\" contenteditable=\"false\" aria-hidden=\"true\">Cabeçalho</span><div class=\"paragraph\" style=\"font-weight:bold;color:#17365d;font-size:10pt;\">HOMOLOGAÇÃO WORDEX  •  07 Formatacao Imagens</div>",
+      "<span class=\"section-name\" contenteditable=\"false\" aria-hidden=\"true\">Corpo</span><div class=\"paragraph object-paragraph\" contenteditable=\"false\"><table class=\"wordex-table\" data-merge-config=\"{&quot;path&quot;:[&quot;Registros&quot;],&quot;detail&quot;:2,&quot;totals&quot;:{&quot;4&quot;:&quot;Totais&quot;},&quot;pagination&quot;:{},&quot;selectedFields&quot;:{},&quot;IsVisible&quot;:{&quot;0&quot;:true,&quot;1&quot;:true,&quot;2&quot;:true,&quot;3&quot;:true,&quot;4&quot;:true},&quot;freeRows&quot;:[3],&quot;autoTemplate&quot;:false}\"><colgroup><col style=\"width: 15%;\"><col style=\"width: 35%;\"><col style=\"width: 25%;\"><col style=\"width: 25%;\"></colgroup><tbody><tr><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\" colspan=\"4\" style=\"background-color:#e6eef7;\"><div class=\"paragraph\" style=\"font-weight:bold;\">FORMATAÇÃO E ESCAPES</div></td></tr><tr><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\" style=\"background-color:#17365d;color:#ffffff;vertical-align:middle;\"><div class=\"paragraph\" style=\"font-weight:bold;font-size:9pt;\">Código</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\" style=\"background-color:#17365d;color:#ffffff;vertical-align:middle;\"><div class=\"paragraph\" style=\"font-weight:bold;font-size:9pt;\">Descrição</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\" style=\"background-color:#17365d;color:#ffffff;vertical-align:middle;\"><div class=\"paragraph\" style=\"font-weight:bold;font-size:9pt;\">Valor</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\" style=\"background-color:#17365d;color:#ffffff;vertical-align:middle;\"><div class=\"paragraph\" style=\"font-weight:bold;font-size:9pt;\">Data / hora</div></td></tr><tr><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\">{{Codigo}}</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\">{{Descricao}}</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\" style=\"text-align:right;\">{{Valor}}</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\">{{Data}}</div><div class=\"paragraph\" style=\"font-size:9pt;\">{{Hora}}</div></td></tr><tr><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\" colspan=\"4\"><div class=\"paragraph object-paragraph\" contenteditable=\"false\"><table class=\"wordex-table\"><colgroup><col style=\"width: 36%;\"><col style=\"width: 64%;\"></colgroup><tbody><tr><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\" style=\"font-size:9pt;\">Imagem vinculada</div><div class=\"paragraph object-paragraph\" contenteditable=\"false\"><img draggable=\"false\" data-image-field=\"Imagem\" src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iMzAwIj48cmVjdCB3aWR0aD0iNDgwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI2YwZjRmOCIvPjx0ZXh0IHg9IjI0MCIgeT0iMTUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiPkdyYWZpY28gZGluYW1pY288L3RleHQ+PC9zdmc+\" style=\"width:132px;height:45px;\"></div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\">Vazio: [{{Vazio}}]</div><div class=\"paragraph\">Nulo: [{{Nulo}}]</div><div class=\"paragraph\" style=\"font-size:9pt;\">Código herdado: {{Codigo}}</div></td></tr></tbody></table></div></td></tr><tr><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\" colspan=\"4\" style=\"background-color:#e6eef7;\"><div class=\"paragraph\" style=\"font-weight:bold;\">Total de controle: {{TotalValores}}</div></td></tr></tbody></table></div>",
+      "<span class=\"section-name\" contenteditable=\"false\" aria-hidden=\"true\">Rodapé</span><div class=\"paragraph\" style=\"text-align:right;font-size:9pt;\">Dados fictícios • {{@Date}} • Página {{@PageNumber}} de {{@PageCount}}</div>"
+    ]
+  },
+  "fileName": "TESTE_07_Formatacao_Imagens.template.json"
+}

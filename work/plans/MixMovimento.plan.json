@@ -1,0 +1,95 @@
+{
+  "op": "excelPlan",
+  "report": true,
+  "sheet": "Mix",
+  "formats": {
+    "Receita": "currency",
+    "Custo": "currency",
+    "Saldo": "currency",
+    "Data": "date"
+  },
+  "joins": [],
+  "groups": [
+    {
+      "name": "Regioes",
+      "fields": [
+        "Regiao"
+      ],
+      "totals": [
+        {
+          "name": "CodigoCount",
+          "field": "Codigo",
+          "op": "count"
+        },
+        {
+          "name": "SaldoSum",
+          "field": "Saldo",
+          "op": "sum"
+        }
+      ]
+    },
+    {
+      "name": "Agencias",
+      "fields": [
+        "Agencia"
+      ],
+      "totals": [
+        {
+          "name": "CodigoCount",
+          "field": "Codigo",
+          "op": "count"
+        },
+        {
+          "name": "SaldoSum",
+          "field": "Saldo",
+          "op": "sum"
+        }
+      ]
+    }
+  ],
+  "detail": {
+    "name": "Lancamentos",
+    "fields": [
+      "Codigo",
+      "Data",
+      "Produto",
+      "Receita",
+      "Saldo",
+      "Interno",
+      "Observacao"
+    ]
+  },
+  "totals": [
+    {
+      "name": "CodigoGeneralCount",
+      "field": "Codigo",
+      "op": "count"
+    },
+    {
+      "name": "SaldoGeneralSum",
+      "field": "Saldo",
+      "op": "sum"
+    }
+  ],
+  "charts": [
+    {
+      "name": "Mix",
+      "fields": [
+        "AgenciaGrafico"
+      ],
+      "metrics": [
+        {
+          "name": "ReceitaGraphSum",
+          "field": "Receita",
+          "op": "sum"
+        },
+        {
+          "name": "CustoGraphSum",
+          "field": "Custo",
+          "op": "sum"
+        }
+      ]
+    }
+  ],
+  "workbookStructure": "[[\"Mix\",[\"Agencia\",\"AgenciaGrafico\",\"Codigo\",\"Custo\",\"Data\",\"Interno\",\"Observacao\",\"Periodo\",\"Produto\",\"Receita\",\"Regiao\",\"Saldo\"]]]"
+}

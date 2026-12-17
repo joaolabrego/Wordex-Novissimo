@@ -1,0 +1,476 @@
+[
+  {
+    "NumeroContrato": {
+      "Alignment": "left",
+      "Value": "MODELO-001"
+    },
+    "Nome": {
+      "Alignment": "left",
+      "Value": "Empresa Exemplo 1 Ltda."
+    },
+    "CNPJ": {
+      "Alignment": "left",
+      "Value": "IDENTIFICADOR FICTÍCIO 1"
+    },
+    "Endereco": {
+      "Alignment": "left",
+      "Value": "Rua de Teste, 100 — São Paulo/SP"
+    },
+    "Objeto": {
+      "Alignment": "left",
+      "Value": "Aquisição de equipamentos e prestação de serviços de implantação."
+    },
+    "ValorContrato": {
+      "Kind": "number",
+      "Alignment": "right",
+      "Value": "R$ 7.050,00",
+      "RawValue": 7050
+    },
+    "Parcelas": {
+      "Kind": "details",
+      "Items": [
+        {
+          "NumeroParcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1",
+            "RawValue": 1
+          },
+          "Vencimento": {
+            "Alignment": "left",
+            "Value": "20/01/2027"
+          },
+          "Parcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 1.050,00",
+            "RawValue": 1050
+          }
+        },
+        {
+          "NumeroParcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "2",
+            "RawValue": 2
+          },
+          "Vencimento": {
+            "Alignment": "left",
+            "Value": "20/02/2027"
+          },
+          "Parcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 1.100,00",
+            "RawValue": 1100
+          }
+        },
+        {
+          "NumeroParcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "3",
+            "RawValue": 3
+          },
+          "Vencimento": {
+            "Alignment": "left",
+            "Value": "20/03/2027"
+          },
+          "Parcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 1.150,00",
+            "RawValue": 1150
+          }
+        },
+        {
+          "NumeroParcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "4",
+            "RawValue": 4
+          },
+          "Vencimento": {
+            "Alignment": "left",
+            "Value": "20/04/2027"
+          },
+          "Parcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 1.200,00",
+            "RawValue": 1200
+          }
+        },
+        {
+          "NumeroParcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "5",
+            "RawValue": 5
+          },
+          "Vencimento": {
+            "Alignment": "left",
+            "Value": "20/05/2027"
+          },
+          "Parcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 1.250,00",
+            "RawValue": 1250
+          }
+        },
+        {
+          "NumeroParcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "6",
+            "RawValue": 6
+          },
+          "Vencimento": {
+            "Alignment": "left",
+            "Value": "20/06/2027"
+          },
+          "Parcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 1.300,00",
+            "RawValue": 1300
+          }
+        }
+      ]
+    },
+    "Totais": {
+      "Kind": "totals",
+      "Items": [
+        {
+          "TotalParcelas": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 7.050,00",
+            "RawValue": 7050
+          }
+        }
+      ]
+    },
+    "Representante": {
+      "Alignment": "left",
+      "Value": "Representante Fictício 1"
+    }
+  },
+  {
+    "NumeroContrato": {
+      "Alignment": "left",
+      "Value": "MODELO-002"
+    },
+    "Nome": {
+      "Alignment": "left",
+      "Value": "Empresa Exemplo 2 Ltda."
+    },
+    "CNPJ": {
+      "Alignment": "left",
+      "Value": "IDENTIFICADOR FICTÍCIO 2"
+    },
+    "Endereco": {
+      "Alignment": "left",
+      "Value": "Rua de Teste, 100 — São Paulo/SP"
+    },
+    "Objeto": {
+      "Alignment": "left",
+      "Value": "Aquisição de equipamentos e prestação de serviços de implantação."
+    },
+    "ValorContrato": {
+      "Kind": "number",
+      "Alignment": "right",
+      "Value": "R$ 13.050,00",
+      "RawValue": 13050
+    },
+    "Parcelas": {
+      "Kind": "details",
+      "Items": [
+        {
+          "NumeroParcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1",
+            "RawValue": 1
+          },
+          "Vencimento": {
+            "Alignment": "left",
+            "Value": "20/01/2027"
+          },
+          "Parcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 2.050,00",
+            "RawValue": 2050
+          }
+        },
+        {
+          "NumeroParcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "2",
+            "RawValue": 2
+          },
+          "Vencimento": {
+            "Alignment": "left",
+            "Value": "20/02/2027"
+          },
+          "Parcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 2.100,00",
+            "RawValue": 2100
+          }
+        },
+        {
+          "NumeroParcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "3",
+            "RawValue": 3
+          },
+          "Vencimento": {
+            "Alignment": "left",
+            "Value": "20/03/2027"
+          },
+          "Parcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 2.150,00",
+            "RawValue": 2150
+          }
+        },
+        {
+          "NumeroParcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "4",
+            "RawValue": 4
+          },
+          "Vencimento": {
+            "Alignment": "left",
+            "Value": "20/04/2027"
+          },
+          "Parcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 2.200,00",
+            "RawValue": 2200
+          }
+        },
+        {
+          "NumeroParcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "5",
+            "RawValue": 5
+          },
+          "Vencimento": {
+            "Alignment": "left",
+            "Value": "20/05/2027"
+          },
+          "Parcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 2.250,00",
+            "RawValue": 2250
+          }
+        },
+        {
+          "NumeroParcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "6",
+            "RawValue": 6
+          },
+          "Vencimento": {
+            "Alignment": "left",
+            "Value": "20/06/2027"
+          },
+          "Parcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 2.300,00",
+            "RawValue": 2300
+          }
+        }
+      ]
+    },
+    "Totais": {
+      "Kind": "totals",
+      "Items": [
+        {
+          "TotalParcelas": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 13.050,00",
+            "RawValue": 13050
+          }
+        }
+      ]
+    },
+    "Representante": {
+      "Alignment": "left",
+      "Value": "Representante Fictício 2"
+    }
+  },
+  {
+    "NumeroContrato": {
+      "Alignment": "left",
+      "Value": "MODELO-003"
+    },
+    "Nome": {
+      "Alignment": "left",
+      "Value": "Empresa Exemplo 3 Ltda."
+    },
+    "CNPJ": {
+      "Alignment": "left",
+      "Value": "IDENTIFICADOR FICTÍCIO 3"
+    },
+    "Endereco": {
+      "Alignment": "left",
+      "Value": "Rua de Teste, 100 — São Paulo/SP"
+    },
+    "Objeto": {
+      "Alignment": "left",
+      "Value": "Aquisição de equipamentos e prestação de serviços de implantação."
+    },
+    "ValorContrato": {
+      "Kind": "number",
+      "Alignment": "right",
+      "Value": "R$ 19.050,00",
+      "RawValue": 19050
+    },
+    "Parcelas": {
+      "Kind": "details",
+      "Items": [
+        {
+          "NumeroParcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "1",
+            "RawValue": 1
+          },
+          "Vencimento": {
+            "Alignment": "left",
+            "Value": "20/01/2027"
+          },
+          "Parcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 3.050,00",
+            "RawValue": 3050
+          }
+        },
+        {
+          "NumeroParcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "2",
+            "RawValue": 2
+          },
+          "Vencimento": {
+            "Alignment": "left",
+            "Value": "20/02/2027"
+          },
+          "Parcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 3.100,00",
+            "RawValue": 3100
+          }
+        },
+        {
+          "NumeroParcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "3",
+            "RawValue": 3
+          },
+          "Vencimento": {
+            "Alignment": "left",
+            "Value": "20/03/2027"
+          },
+          "Parcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 3.150,00",
+            "RawValue": 3150
+          }
+        },
+        {
+          "NumeroParcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "4",
+            "RawValue": 4
+          },
+          "Vencimento": {
+            "Alignment": "left",
+            "Value": "20/04/2027"
+          },
+          "Parcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 3.200,00",
+            "RawValue": 3200
+          }
+        },
+        {
+          "NumeroParcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "5",
+            "RawValue": 5
+          },
+          "Vencimento": {
+            "Alignment": "left",
+            "Value": "20/05/2027"
+          },
+          "Parcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 3.250,00",
+            "RawValue": 3250
+          }
+        },
+        {
+          "NumeroParcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "6",
+            "RawValue": 6
+          },
+          "Vencimento": {
+            "Alignment": "left",
+            "Value": "20/06/2027"
+          },
+          "Parcela": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 3.300,00",
+            "RawValue": 3300
+          }
+        }
+      ]
+    },
+    "Totais": {
+      "Kind": "totals",
+      "Items": [
+        {
+          "TotalParcelas": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 19.050,00",
+            "RawValue": 19050
+          }
+        }
+      ]
+    },
+    "Representante": {
+      "Alignment": "left",
+      "Value": "Representante Fictício 3"
+    }
+  }
+]

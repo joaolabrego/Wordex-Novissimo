@@ -1,0 +1,465 @@
+[
+  {
+    "Mix": {
+      "Kind": "details",
+      "Items": [
+        {
+          "Periodo": {
+            "Alignment": "left",
+            "Value": "01/2025 a 03/2025"
+          },
+          "Regiao": {
+            "Alignment": "left",
+            "Value": "Sudeste"
+          },
+          "Agencia": {
+            "Alignment": "left",
+            "Value": "Agência Centro"
+          },
+          "AgenciaGrafico": {
+            "Alignment": "left",
+            "Value": "Agência Centro"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "LNC-101"
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "15/01/2025",
+            "RawValue": "2025-01-15"
+          },
+          "Produto": {
+            "Alignment": "left",
+            "Value": "Consultoria Financeira"
+          },
+          "Receita": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 15.000,00",
+            "RawValue": 15000
+          },
+          "Custo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 5.000,00",
+            "RawValue": 5000
+          },
+          "Saldo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 10.000,00",
+            "RawValue": 10000
+          },
+          "Interno": {
+            "Alignment": "left",
+            "Value": "INT-01"
+          },
+          "Observacao": {
+            "Alignment": "left",
+            "Value": "Atendimento concluído dentro do prazo"
+          }
+        },
+        {
+          "Periodo": {
+            "Alignment": "left",
+            "Value": "01/2025 a 03/2025"
+          },
+          "Regiao": {
+            "Alignment": "left",
+            "Value": "Sudeste"
+          },
+          "Agencia": {
+            "Alignment": "left",
+            "Value": "Agência Centro"
+          },
+          "AgenciaGrafico": {
+            "Alignment": "left",
+            "Value": "Agência Centro"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "LNC-102"
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "20/01/2025",
+            "RawValue": "2025-01-20"
+          },
+          "Produto": {
+            "Alignment": "left",
+            "Value": "Auditoria Contábil"
+          },
+          "Receita": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 12.000,00",
+            "RawValue": 12000
+          },
+          "Custo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 4.000,00",
+            "RawValue": 4000
+          },
+          "Saldo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 8.000,00",
+            "RawValue": 8000
+          },
+          "Interno": {
+            "Alignment": "left",
+            "Value": "INT-02"
+          },
+          "Observacao": {
+            "Alignment": "left",
+            "Value": "Auditoria do primeiro trimestre"
+          }
+        },
+        {
+          "Periodo": {
+            "Alignment": "left",
+            "Value": "01/2025 a 03/2025"
+          },
+          "Regiao": {
+            "Alignment": "left",
+            "Value": "Sudeste"
+          },
+          "Agencia": {
+            "Alignment": "left",
+            "Value": "Agência Paulista"
+          },
+          "AgenciaGrafico": {
+            "Alignment": "left",
+            "Value": "Agência Paulista"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "LNC-103"
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "10/02/2025",
+            "RawValue": "2025-02-10"
+          },
+          "Produto": {
+            "Alignment": "left",
+            "Value": "Planejamento Tributário"
+          },
+          "Receita": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 18.000,00",
+            "RawValue": 18000
+          },
+          "Custo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 6.000,00",
+            "RawValue": 6000
+          },
+          "Saldo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 12.000,00",
+            "RawValue": 12000
+          },
+          "Interno": {
+            "Alignment": "left",
+            "Value": "INT-03"
+          },
+          "Observacao": {
+            "Alignment": "left",
+            "Value": "Revisão tributária semestral"
+          }
+        },
+        {
+          "Periodo": {
+            "Alignment": "left",
+            "Value": "01/2025 a 03/2025"
+          },
+          "Regiao": {
+            "Alignment": "left",
+            "Value": "Sudeste"
+          },
+          "Agencia": {
+            "Alignment": "left",
+            "Value": "Agência Paulista"
+          },
+          "AgenciaGrafico": {
+            "Alignment": "left",
+            "Value": "Agência Paulista"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "LNC-104"
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "18/02/2025",
+            "RawValue": "2025-02-18"
+          },
+          "Produto": {
+            "Alignment": "left",
+            "Value": "Gestão de Riscos"
+          },
+          "Receita": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 14.000,00",
+            "RawValue": 14000
+          },
+          "Custo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 4.500,00",
+            "RawValue": 4500
+          },
+          "Saldo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 9.500,00",
+            "RawValue": 9500
+          },
+          "Interno": {
+            "Alignment": "left",
+            "Value": "INT-04"
+          },
+          "Observacao": {
+            "Alignment": "left",
+            "Value": "Implantação de controles internos"
+          }
+        },
+        {
+          "Periodo": {
+            "Alignment": "left",
+            "Value": "01/2025 a 03/2025"
+          },
+          "Regiao": {
+            "Alignment": "left",
+            "Value": "Sul"
+          },
+          "Agencia": {
+            "Alignment": "left",
+            "Value": "Agência Curitiba"
+          },
+          "AgenciaGrafico": {
+            "Alignment": "left",
+            "Value": "Agência Curitiba"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "LNC-105"
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "05/03/2025",
+            "RawValue": "2025-03-05"
+          },
+          "Produto": {
+            "Alignment": "left",
+            "Value": "Consultoria Financeira"
+          },
+          "Receita": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 16.000,00",
+            "RawValue": 16000
+          },
+          "Custo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 5.200,00",
+            "RawValue": 5200
+          },
+          "Saldo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 10.800,00",
+            "RawValue": 10800
+          },
+          "Interno": {
+            "Alignment": "left",
+            "Value": "INT-05"
+          },
+          "Observacao": {
+            "Alignment": "left",
+            "Value": "Consultoria em reestruturação"
+          }
+        },
+        {
+          "Periodo": {
+            "Alignment": "left",
+            "Value": "01/2025 a 03/2025"
+          },
+          "Regiao": {
+            "Alignment": "left",
+            "Value": "Sul"
+          },
+          "Agencia": {
+            "Alignment": "left",
+            "Value": "Agência Curitiba"
+          },
+          "AgenciaGrafico": {
+            "Alignment": "left",
+            "Value": "Agência Curitiba"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "LNC-106"
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "12/03/2025",
+            "RawValue": "2025-03-12"
+          },
+          "Produto": {
+            "Alignment": "left",
+            "Value": "Perícia Contábil"
+          },
+          "Receita": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 11.000,00",
+            "RawValue": 11000
+          },
+          "Custo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 3.800,00",
+            "RawValue": 3800
+          },
+          "Saldo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 7.200,00",
+            "RawValue": 7200
+          },
+          "Interno": {
+            "Alignment": "left",
+            "Value": "INT-06"
+          },
+          "Observacao": {
+            "Alignment": "left",
+            "Value": "Laudo pericial entregue"
+          }
+        },
+        {
+          "Periodo": {
+            "Alignment": "left",
+            "Value": "01/2025 a 03/2025"
+          },
+          "Regiao": {
+            "Alignment": "left",
+            "Value": "Sul"
+          },
+          "Agencia": {
+            "Alignment": "left",
+            "Value": "Agência Porto Alegre"
+          },
+          "AgenciaGrafico": {
+            "Alignment": "left",
+            "Value": "Agência Porto Alegre"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "LNC-107"
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "20/03/2025",
+            "RawValue": "2025-03-20"
+          },
+          "Produto": {
+            "Alignment": "left",
+            "Value": "Planejamento Tributário"
+          },
+          "Receita": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 20.000,00",
+            "RawValue": 20000
+          },
+          "Custo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 7.000,00",
+            "RawValue": 7000
+          },
+          "Saldo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 13.000,00",
+            "RawValue": 13000
+          },
+          "Interno": {
+            "Alignment": "left",
+            "Value": "INT-07"
+          },
+          "Observacao": {
+            "Alignment": "left",
+            "Value": "Estruturação de holding patrimonial"
+          }
+        },
+        {
+          "Periodo": {
+            "Alignment": "left",
+            "Value": "01/2025 a 03/2025"
+          },
+          "Regiao": {
+            "Alignment": "left",
+            "Value": "Sul"
+          },
+          "Agencia": {
+            "Alignment": "left",
+            "Value": "Agência Porto Alegre"
+          },
+          "AgenciaGrafico": {
+            "Alignment": "left",
+            "Value": "Agência Porto Alegre"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "LNC-108"
+          },
+          "Data": {
+            "Alignment": "left",
+            "Value": "25/03/2025",
+            "RawValue": "2025-03-25"
+          },
+          "Produto": {
+            "Alignment": "left",
+            "Value": "Auditoria Contábil"
+          },
+          "Receita": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 13.500,00",
+            "RawValue": 13500
+          },
+          "Custo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 4.200,00",
+            "RawValue": 4200
+          },
+          "Saldo": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 9.300,00",
+            "RawValue": 9300
+          },
+          "Interno": {
+            "Alignment": "left",
+            "Value": "INT-08"
+          },
+          "Observacao": {
+            "Alignment": "left",
+            "Value": "Emissão de parecer conclusivo"
+          }
+        }
+      ]
+    }
+  }
+]

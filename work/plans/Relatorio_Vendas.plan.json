@@ -1,0 +1,117 @@
+{
+  "op": "excelPlan",
+  "report": true,
+  "sheet": "Vendas",
+  "formats": {
+    "Data": "date",
+    "Quantidade": "integer",
+    "Preço Unitário": "currency",
+    "Valor Total": "currency"
+  },
+  "joins": [
+    {
+      "sheet": "Clientes",
+      "local": "ID Cliente",
+      "remote": "ID Cliente",
+      "fields": [
+        {
+          "field": "Nome do Cliente",
+          "as": "Nome do Cliente"
+        },
+        {
+          "field": "Cidade",
+          "as": "Cidade"
+        }
+      ]
+    },
+    {
+      "sheet": "Produtos",
+      "local": "ID Produto",
+      "remote": "ID Produto",
+      "fields": [
+        {
+          "field": "Nome do Produto",
+          "as": "Nome do Produto"
+        },
+        {
+          "field": "Categoria",
+          "as": "Categoria"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "name": "Clientes",
+      "fields": [
+        "ID Cliente",
+        "Nome do Cliente"
+      ],
+      "totals": [
+        {
+          "name": "QuantidadeSum",
+          "field": "Quantidade",
+          "op": "sum"
+        },
+        {
+          "name": "Valor TotalSum",
+          "field": "Valor Total",
+          "op": "sum"
+        }
+      ]
+    }
+  ],
+  "detail": {
+    "name": "ItensVenda",
+    "fields": [
+      "ID Venda",
+      "Data",
+      "Nome do Produto",
+      "Categoria",
+      "Quantidade",
+      "Preço Unitário",
+      "Valor Total"
+    ]
+  },
+  "totals": [
+    {
+      "name": "QuantidadeGeneralSum",
+      "field": "Quantidade",
+      "op": "sum"
+    },
+    {
+      "name": "Valor TotalGeneralSum",
+      "field": "Valor Total",
+      "op": "sum"
+    }
+  ],
+  "charts": [
+    {
+      "name": "FaturamentoPorCliente",
+      "fields": [
+        "Nome do Cliente"
+      ],
+      "metrics": [
+        {
+          "name": "Valor TotalGraphSum",
+          "field": "Valor Total",
+          "op": "sum"
+        }
+      ]
+    },
+    {
+      "name": "FaturamentoPorCategoria",
+      "fields": [
+        "Categoria"
+      ],
+      "metrics": [
+        {
+          "name": "Valor TotalGraphSum",
+          "field": "Valor Total",
+          "op": "sum"
+        }
+      ]
+    }
+  ],
+  "workbookStructure": "[[\"Clientes\",[\"Cidade\",\"ID Cliente\",\"Nome do Cliente\"]],[\"Produtos\",[\"Categoria\",\"ID Produto\",\"Nome do Produto\",\"Preço Unitário\"]],[\"Vendas\",[\"Data\",\"ID Cliente\",\"ID Produto\",\"ID Venda\",\"Preço Unitário\",\"Quantidade\",\"Valor Total\"]]]"
+}

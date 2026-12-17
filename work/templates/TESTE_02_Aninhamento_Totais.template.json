@@ -1,0 +1,31 @@
+{
+  "format": "wordex-template",
+  "document": {
+    "theme": "",
+    "styles": "",
+    "labels": "",
+    "paper": "A4",
+    "orientation": "portrait",
+    "preset": "normal",
+    "margins": [
+      2.54,
+      2.54,
+      2.54,
+      2.54
+    ],
+    "watermark": "",
+    "pageFill": "",
+    "pageBorder": "",
+    "sectionBorders": [
+      "",
+      "",
+      ""
+    ],
+    "content": [
+      "<span class=\"section-name\" contenteditable=\"false\" aria-hidden=\"true\">Cabeçalho</span><div class=\"paragraph\" style=\"font-weight:bold;color:#17365d;font-size:10pt;\">HOMOLOGAÇÃO WORDEX  •  02 Aninhamento Totais</div>",
+      "<span class=\"section-name\" contenteditable=\"false\" aria-hidden=\"true\">Corpo</span><div class=\"paragraph object-paragraph\" contenteditable=\"false\"><table class=\"wordex-table\" data-merge-config=\"{&quot;path&quot;:[&quot;Clientes&quot;,&quot;Contratos&quot;],&quot;detail&quot;:2,&quot;totals&quot;:{&quot;4&quot;:&quot;TotaisCliente&quot;,&quot;6&quot;:&quot;TotalGeral&quot;},&quot;pagination&quot;:{&quot;break:4&quot;:false},&quot;selectedFields&quot;:{},&quot;IsVisible&quot;:{&quot;0&quot;:true,&quot;1&quot;:true,&quot;2&quot;:true,&quot;3&quot;:true,&quot;4&quot;:true,&quot;5&quot;:true,&quot;6&quot;:true},&quot;freeRows&quot;:[3,5],&quot;autoTemplate&quot;:false}\"><colgroup><col style=\"width: 24%;\"><col style=\"width: 46%;\"><col style=\"width: 30%;\"></colgroup><tbody><tr><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\" colspan=\"3\" style=\"background-color:#e6eef7;\"><div class=\"paragraph\" style=\"font-weight:bold;\">CARTEIRA CONTRATUAL • {{Referencia}}</div></td></tr><tr><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\" colspan=\"3\" style=\"background-color:#e6eef7;\"><div class=\"paragraph\" style=\"font-weight:bold;\">Cliente: {{Cliente}} • {{Documento}}</div></td></tr><tr><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\" style=\"font-weight:bold;\">{{Contrato}}</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\">{{Modalidade}}</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\" style=\"text-align:right;\">{{SaldoContrato}}</div></td></tr><tr><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\" colspan=\"3\"><div class=\"paragraph\" style=\"font-size:9pt;font-weight:bold;\">Parcelas de {{Contrato}} — {{Cliente}}</div><div class=\"paragraph object-paragraph\" contenteditable=\"false\"><table class=\"wordex-table\" data-merge-config=\"{&quot;path&quot;:[&quot;Parcelas&quot;],&quot;detail&quot;:1,&quot;totals&quot;:{},&quot;pagination&quot;:{},&quot;selectedFields&quot;:{},&quot;IsVisible&quot;:{&quot;0&quot;:true,&quot;1&quot;:true},&quot;freeRows&quot;:[],&quot;autoTemplate&quot;:false}\"><colgroup><col style=\"width: 12%;\"><col style=\"width: 28%;\"><col style=\"width: 30%;\"><col style=\"width: 30%;\"></colgroup><tbody><tr><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\" style=\"background-color:#17365d;color:#ffffff;vertical-align:middle;\"><div class=\"paragraph\" style=\"font-weight:bold;font-size:9pt;\">Nº</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\" style=\"background-color:#17365d;color:#ffffff;vertical-align:middle;\"><div class=\"paragraph\" style=\"font-weight:bold;font-size:9pt;\">Vencimento</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\" style=\"background-color:#17365d;color:#ffffff;vertical-align:middle;\"><div class=\"paragraph\" style=\"font-weight:bold;font-size:9pt;\">Parcela</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\" style=\"background-color:#17365d;color:#ffffff;vertical-align:middle;\"><div class=\"paragraph\" style=\"font-weight:bold;font-size:9pt;\">Situação</div></td></tr><tr><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\" style=\"font-size:9pt;\">{{NumeroParcela}}</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\" style=\"font-size:9pt;\">{{Vencimento}}</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\" style=\"font-size:9pt;text-align:right;\">{{Parcela}}</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\" style=\"font-size:9pt;\">{{Situacao}}</div></td></tr></tbody></table></div></td></tr><tr><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\" colspan=\"3\" style=\"background-color:#e6eef7;\"><div class=\"paragraph\" style=\"font-weight:bold;\">{{TipoTotal}}: {{MedidaTotal}}</div></td></tr><tr><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\" colspan=\"3\"><div class=\"paragraph\" style=\"font-size:9pt;\">Conferência do subtotal: {{TipoTotal}} • {{MedidaTotal}}</div></td></tr><tr><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\" colspan=\"3\"><div class=\"paragraph\" style=\"font-weight:bold;\">Total de contratos: {{TotalContratos}}</div></td></tr></tbody></table></div>",
+      "<span class=\"section-name\" contenteditable=\"false\" aria-hidden=\"true\">Rodapé</span><div class=\"paragraph\" style=\"text-align:right;font-size:9pt;\">Dados fictícios • {{@Date}} • Página {{@PageNumber}} de {{@PageCount}}</div>"
+    ]
+  },
+  "fileName": "TESTE_02_Aninhamento_Totais.template.json"
+}

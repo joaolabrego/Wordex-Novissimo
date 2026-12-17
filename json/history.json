@@ -1,5 +1,503 @@
 [
   {
+    "Id": "c0a07a9b-f104-4a17-a60f-fd2207ec786d",
+    "Command": "Gere um relatório completo com dados fictícios, criando os dados e o documento do zero.\n\nCrie uma planilha de dados chamada \"Registros\" contendo 3 registros e as colunas: \"Codigo\" (inteiro, formato \"0\"), \"Descricao\" (texto geral), \"Valor\" (moeda, formato \"R$ #,##0.00\"), \"Data\" (data, formato \"dd/mm/yyyy\"), \"Hora\" (geral, formato hora \"HH:mm\"), \"Imagem\" (tipo imagem, preenchida com o marcador de exemplo \"@wordex-image\"), \"Vazio\" (geral, valores vazios/nulos) e \"Nulo\" (geral, valores vazios/nulos). Nos dados, defina uma agregação de total chamada \"Totais\" que calcula a soma do campo \"Valor\" gerando a variável de raiz \"TotalValores\" (formato moeda).\n\nConfigure a estrutura de dados com a coleção de detalhe no caminho [\"Registros\"] contendo os campos do registro, com \"Imagem\" marcado como campo de imagem, e exponha no nível da raiz o campo agregado \"TotalValores\".\n\nConfigure a página no formato A4, orientação retrato, com margens superior, inferior, esquerda e direita de 2,54 cm.\n\nNo cabeçalho da página, insira o texto:\n- \"HOMOLOGAÇÃO WORDEX  •  07 Formatacao Imagens\" com estilo em negrito, cor rgb(23, 54, 93) e tamanho 10pt.\n\nNo rodapé da página, insira o texto alinhado à direita com tamanho 9pt:\n- \"Dados fictícios • {{@Date}} • Página {{@PageNumber}} de {{@PageCount}}\"\n\nNo corpo do relatório, insira uma tabela dinâmica vinculada ao caminho [\"Registros\"] com 5 linhas, 4 colunas e larguras de 15%, 35%, 25% e 25%:\n1. Linha 0 (Papel: TableHeader, caminho raiz []):\n   - Célula unificada ocupando as 4 colunas (colSpan 4), fundo rgb(230, 238, 247), contendo o texto \"FORMATAÇÃO E ESCAPES\" em negrito.\n2. Linha 1 (Papel: TableHeader, caminho raiz []):\n   - Todas as 4 células com fundo rgb(23, 54, 93), texto na cor branca rgb(255, 255, 255), alinhamento vertical ao centro e textos em negrito com 9pt:\n     - Coluna 0: \"Código\"\n     - Coluna 1: \"Descrição\"\n     - Coluna 2: \"Valor\"\n     - Coluna 3: \"Data / hora\"\n3. Linha 2 (Papel: Detail, caminho [\"Registros\"]):\n   - Coluna 0: \"{{Codigo}}\"\n   - Coluna 1: \"{{Descricao}}\"\n   - Coluna 2: \"{{Valor}}\" alinhado à direita\n   - Coluna 3: dois parágrafos de texto, o primeiro \"{{Data}}\" e o segundo \"{{Hora}}\" com tamanho 9pt.\n4. Linha 3 (Extensão da linha de detalhe 2, papel vazio, caminho [\"Registros\"]):\n   - Célula unificada ocupando as 4 colunas (colSpan 4), contendo uma tabela interna estática com 1 linha, 2 colunas e larguras de 36% e 64%:\n     - Coluna 0 da tabela interna: texto \"Imagem vinculada\" (tamanho 9pt) seguido por um componente de imagem vinculado ao campo \"Imagem\" com largura de 3,49 cm.\n     - Coluna 1 da tabela interna: três blocos de texto:\n       - \"Vazio: [{{Vazio}}]\"\n       - \"Nulo: [{{Nulo}}]\"\n       - \"Código herdado: {{Codigo}}\" com tamanho 9pt.\n5. Linha 4 (Papel: TableFooter, caminho raiz [], total associado \"Totais\"):\n   - Célula unificada ocupando as 4 colunas (colSpan 4), fundo rgb(230, 238, 247), contendo o texto em negrito: \"Total de controle: {{TotalValores}}\".",
+    "StartedAt": "2026-12-16T18:21:59.051Z",
+    "Result": {
+      "Status": "Success",
+      "Messages": [
+        "Comando de reprodução gerado automaticamente pela IA para o relatório teste. Ainda não executado."
+      ],
+      "FinishedAt": "2026-12-16T18:21:59.051Z",
+      "ElapsedSeconds": 0,
+      "Operations": 0,
+      "Queries": 0,
+      "InputTokens": 0,
+      "OutputTokens": 0,
+      "TotalTokens": 0,
+      "SessionTotalTokens": 29958,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "95699917-ee73-42ce-9805-320a963949a5",
+    "Command": "Gere um relatório completo com dados fictícios, criando os dados e o documento do zero.\n\nCrie uma planilha com uma aba chamada \"Registros\" contendo 3 linhas com os campos: \"Codigo\" (texto), \"Descricao\" (texto), \"Valor\" (moeda, formato R$ #,##0.00), \"Data\" (data, formato dd/mm/yyyy), \"Hora\" (texto no formato HH:mm), \"Vazio\" (vazio/nulo), \"Nulo\" (vazio/nulo) e \"TotalValores\" (moeda, valor constante 870 em todas as linhas). No plano de dados, configure o campo de raiz \"TotalValores\" e o detalhe \"Registros\" com os campos Codigo, Descricao, Valor, Data, Hora, Vazio e Nulo, além de um totalizador da soma de Valor denominado \"Totais\".\n\nConfigure o documento no formato A4, orientação retrato, com margens de 2,54 cm (todas as bordas).\n\nNo cabeçalho da página, insira o texto \"HOMOLOGAÇÃO WORDEX  •  07 Formatacao Imagens\" com estilo em negrito, tamanho 10pt e cor azul escura (rgb(23, 54, 93)).\n\nNo rodapé da página, insira alinhado à direita com tamanho 9pt o texto: \"Dados fictícios • {{@Date}} • Página {{@PageNumber}} de {{@PageCount}}\".\n\nNo corpo do documento, adicione uma tabela dinâmica vinculada à coleção \"Registros\" com 5 linhas, 4 colunas e larguras de 15%, 35%, 25% e 25%:\n- Linha 0 (TableHeader): mescle as 4 colunas (colSpan 4), com fundo rgb(230, 238, 247) e insira o texto \"FORMATAÇÃO E ESCAPES\" em negrito.\n- Linha 1 (TableHeader): fundo rgb(23, 54, 93), texto em branco (rgb(255, 255, 255)), alinhamento vertical ao meio e fonte em negrito 9pt:\n  • Coluna 0: \"Código\"\n  • Coluna 1: \"Descrição\"\n  • Coluna 2: \"Valor\"\n  • Coluna 3: \"Data / hora\"\n- Linha 2 (Detail): vinculada aos registros de \"Registros\":\n  • Coluna 0: \"{{Codigo}}\"\n  • Coluna 1: \"{{Descricao}}\"\n  • Coluna 2: \"{{Valor}}\" alinhado à direita\n  • Coluna 3: \"{{Data}}\" e, logo abaixo, \"{{Hora}}\" com tamanho 9pt\n- Linha 3 (extensão da linha de detalhe, extendsRow 2): mescle as 4 colunas (colSpan 4). Insira dentro desta célula uma tabela aninhada com 1 linha e 2 colunas (larguras de 36% e 64%):\n  • Célula (0, 0): texto \"Imagem vinculada\" (9pt) seguido por um elemento de imagem com largura de 3,49 cm.\n  • Célula (0, 1): três parágrafos de texto contendo \"Vazio: [{{Vazio}}]\", \"Nulo: [{{Nulo}}]\" e \"Código herdado: {{Codigo}}\" (tamanho 9pt).\n- Linha 4 (TableFooter): mescle as 4 colunas (colSpan 4), com fundo rgb(230, 238, 247) e insira o texto \"Total de controle: {{TotalValores}}\" em negrito.",
+    "StartedAt": "2026-12-16T18:14:52.718Z",
+    "Result": {
+      "Messages": [
+        "Início: 15:14:52",
+        "Consultando a IA…",
+        "Plan e Dataset preparados: teste. Gerando o relatório…",
+        "Validação rejeitou os comandos. Corrigindo automaticamente (2/2)… Operação 3 (dynamicTable; section: \"body\"): Campo de imagem indisponível no contexto: @wordex-image",
+        "Template e Report salvos: teste.",
+        "Consultas: 4 | Tokens de entrada: 18.979 | Saída: 10.979 | Total do pedido: 29.958 | Total da sessão: 29.958",
+        "Fim: 15:16:05 | Tempo decorrido: 00:01:12"
+      ],
+      "Operations": 4,
+      "Status": "Success",
+      "FinishedAt": "2026-12-16T18:16:05.552Z",
+      "ElapsedSeconds": 72,
+      "Queries": 4,
+      "InputTokens": 18979,
+      "OutputTokens": 10979,
+      "TotalTokens": 29958,
+      "SessionTotalTokens": 29958,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "ee7ff1d1-4b7d-4b3c-b726-8cac80e918bc",
+    "Command": "Gere um relatório completo com dados fictícios, criando os dados e o documento do zero.\n\nCrie uma planilha com uma aba chamada \"Registros\" contendo 3 linhas com os campos: \"Codigo\" (texto), \"Descricao\" (texto), \"Valor\" (moeda, formato R$ #,##0.00), \"Data\" (data, formato dd/mm/yyyy), \"Hora\" (texto no formato HH:mm), \"Vazio\" (vazio/nulo), \"Nulo\" (vazio/nulo) e \"TotalValores\" (moeda, valor constante 870 em todas as linhas). No plano de dados, configure o campo de raiz \"TotalValores\" e o detalhe \"Registros\" com os campos Codigo, Descricao, Valor, Data, Hora, Vazio e Nulo, além de um totalizador da soma de Valor denominado \"Totais\".\n\nConfigure o documento no formato A4, orientação retrato, com margens de 2,54 cm (todas as bordas).\n\nNo cabeçalho da página, insira o texto \"HOMOLOGAÇÃO WORDEX  •  07 Formatacao Imagens\" com estilo em negrito, tamanho 10pt e cor azul escura (rgb(23, 54, 93)).\n\nNo rodapé da página, insira alinhado à direita com tamanho 9pt o texto: \"Dados fictícios • {{@Date}} • Página {{@PageNumber}} de {{@PageCount}}\".\n\nNo corpo do documento, adicione uma tabela dinâmica vinculada à coleção \"Registros\" com 5 linhas, 4 colunas e larguras de 15%, 35%, 25% e 25%:\n- Linha 0 (TableHeader): mescle as 4 colunas (colSpan 4), com fundo rgb(230, 238, 247) e insira o texto \"FORMATAÇÃO E ESCAPES\" em negrito.\n- Linha 1 (TableHeader): fundo rgb(23, 54, 93), texto em branco (rgb(255, 255, 255)), alinhamento vertical ao meio e fonte em negrito 9pt:\n  • Coluna 0: \"Código\"\n  • Coluna 1: \"Descrição\"\n  • Coluna 2: \"Valor\"\n  • Coluna 3: \"Data / hora\"\n- Linha 2 (Detail): vinculada aos registros de \"Registros\":\n  • Coluna 0: \"{{Codigo}}\"\n  • Coluna 1: \"{{Descricao}}\"\n  • Coluna 2: \"{{Valor}}\" alinhado à direita\n  • Coluna 3: \"{{Data}}\" e, logo abaixo, \"{{Hora}}\" com tamanho 9pt\n- Linha 3 (extensão da linha de detalhe, extendsRow 2): mescle as 4 colunas (colSpan 4). Insira dentro desta célula uma tabela aninhada com 1 linha e 2 colunas (larguras de 36% e 64%):\n  • Célula (0, 0): texto \"Imagem vinculada\" (9pt) seguido por um elemento de imagem com largura de 3,49 cm.\n  • Célula (0, 1): três parágrafos de texto contendo \"Vazio: [{{Vazio}}]\", \"Nulo: [{{Nulo}}]\" e \"Código herdado: {{Codigo}}\" (tamanho 9pt).\n- Linha 4 (TableFooter): mescle as 4 colunas (colSpan 4), com fundo rgb(230, 238, 247) e insira o texto \"Total de controle: {{TotalValores}}\" em negrito.",
+    "StartedAt": "2026-12-16T18:01:49.201Z",
+    "Result": {
+      "Status": "Success",
+      "Messages": [
+        "Comando de reprodução gerado automaticamente pela IA para o relatório teste. Ainda não executado."
+      ],
+      "FinishedAt": "2026-12-16T18:01:49.201Z",
+      "ElapsedSeconds": 0,
+      "Operations": 0,
+      "Queries": 0,
+      "InputTokens": 0,
+      "OutputTokens": 0,
+      "TotalTokens": 0,
+      "SessionTotalTokens": 22112,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "dc34e0f1-12cf-4050-b9c8-dd7ff2eabe70",
+    "Command": "Gere um relatório completo com dados fictícios, criando os dados e o documento do zero.\n\nCrie uma planilha de dados com uma aba chamada \"Mix\" contendo 10 registros e nas demais abas no mínimo 5 registros fictícios e os seguintes campos: \"Periodo\" (geral, valor fixo \"01/2025 a 03/2025\"), \"Regiao\" (geral, ex.: Sudeste), \"Agencia\" (geral, ex.: Agência Centro, Agência Paulista), \"AgenciaGrafico\" (geral), \"Codigo\" (geral, ex.: LNC-101), \"Data\" (data dd/mm/yyyy), \"Produto\" (geral), \"Receita\" (moeda R$ #,##0.00), \"Custo\" (moeda R$ #,##0.00), \"Saldo\" (moeda R$ #,##0.00), \"Interno\" (geral, ex.: INT-01) e \"Observacao\" (geral).\n\nConfigure a estrutura de dados com:\n- Campo raiz (rootFields): \"Periodo\";\n- Agrupamentos hierárquicos: grupo \"Regioes\" pelo campo \"Regiao\", com subtotais \"SubtotalRegiao\" calculando \"QtdRegiao\" (contagem de Codigo) e \"SaldoRegiao\" (soma de Saldo); seguido do subgrupo \"Agencias\" pelo campo \"Agencia\", com subtotais \"SubtotalAgencia\" calculando \"QtdAgencia\" (contagem de Codigo) e \"SaldoAgencia\" (soma de Saldo);\n- Detalhe (detail): \"Lancamentos\" com os campos \"Codigo\", \"Data\", \"Produto\", \"Receita\", \"Saldo\", \"Interno\" e \"Observacao\";\n- Totais gerais (\"TotalGeral\"): \"QtdGeral\" (contagem de Codigo) e \"SaldoGeral\" (soma de Saldo);\n- Gráficos do plano: fonte \"Mix\" no caminho [\"Regioes\"] agrupado por \"AgenciaGrafico\" com métricas de soma de \"Receita\" e soma de \"Custo\".\n\nConfigure o documento em papel A4, orientação retrato e margens de 2,54 cm (todas as direções).\n\nNo Cabeçalho da página insira o texto:\n- \"HOMOLOGAÇÃO WORDEX  •  01 Grupos Paginacao\" (estilo: negrito, cor rgb(23, 54, 93), tamanho 10pt).\n\nNo Rodapé da página insira o texto alinhado à direita (9pt):\n- \"Dados fictícios • {{@Date}} • Página {{@PageNumber}} de {{@PageCount}}\".\n\nNo Corpo da página, crie uma tabela dinâmica vinculada ao caminho [\"Regioes\", \"Agencias\", \"Lancamentos\"] com 11 linhas e 6 colunas, configurada com a coluna 5 oculta (visibilidade das colunas: colunas 0 a 4 visíveis, coluna 5 oculta):\n- Linha 0 (Papel: TableHeader): mesclada nas 6 colunas, texto \"MOVIMENTO ANALÍTICO • {{Periodo}}\" (negrito, 13pt);\n- Linha 1 (Papel: TableHeader): cabeçalhos das colunas (negrito, 9pt) com os textos nas colunas 0 a 5 respectivamente: \"Código\", \"Data\", \"Produto\", \"Receita\", \"Saldo\", \"Interno\";\n- Linha 2 (Papel: GroupHeader 1 - Regioes): mesclada nas 6 colunas, texto \"REGIÃO: {{Regiao}}\" (negrito);\n- Linha 3 (Papel: GroupHeader 2 - Agencias): mesclada nas 6 colunas, texto \"UNIDADE: {{Agencia}}\" (negrito);\n- Linha 4 (Papel: Detail): colunas normais (9pt), com os campos:\n  • Coluna 0: \"{{Codigo}}\"\n  • Coluna 1: \"{{Data}}\"\n  • Coluna 2: \"{{Produto}}\"\n  • Coluna 3: \"{{Receita}}\" (alinhado à direita)\n  • Coluna 4: \"{{Saldo}}\" (alinhado à direita)\n  • Coluna 5: \"{{Interno}}\"\n- Linha 5 (Linha estendida do detalhe / extendsRow 4): mesclada nas 6 colunas, texto \"Complemento {{Codigo}} — {{Observacao}}\" (9pt);\n- Linha 6 (Papel: GroupFooter 2 - Agencias): mesclada nas 6 colunas, texto \"Subtotal {{Agencia}}: {{QtdAgencia}} lançamentos — {{SaldoAgencia}}\" (negrito);\n- Linha 7 (Papel: GroupFooter 1 - Regioes): mesclada nas 6 colunas, texto \"Subtotal {{Regiao}}: {{QtdRegiao}} lançamentos — {{SaldoRegiao}}\" (negrito);\n- Linha 8 (Linha estendida do GroupFooter 1 / extendsRow 7): mesclada nas 6 colunas, contendo uma tabela estática de 1 linha e 2 colunas com dois gráficos de pizza:\n  • Coluna 0: Gráfico de pizza com largura de 6.48 cm, título \"Receitas\", fonte \"Mix\", categoria \"AgenciaGrafico\", série de campo \"Receita\" (cor #4472c4);\n  • Coluna 1: Gráfico de pizza com largura de 6.48 cm, título \"Custos\", fonte \"Mix\", categoria \"AgenciaGrafico\", série de campo \"Custo\" (cor #4472c4);\n- Linha 9 (Papel: TableFooter): mesclada nas 6 colunas, texto \"TOTAL GERAL: {{QtdGeral}} lançamentos — {{SaldoGeral}}\" (negrito);\n- Linha 10 (Linha estendida do TableFooter / extendsRow 9): mesclada nas 6 colunas, texto \"Fim do relatório • {{Periodo}}\" (9pt).\n\nem cada aba gere pelo menos 5 linhas de dados.",
+    "StartedAt": "2026-12-16T17:57:36.446Z",
+    "Result": {
+      "Messages": [
+        "Início: 14:57:36",
+        "Consultando a IA…",
+        "Plan e Dataset preparados: teste. Gerando o relatório…",
+        "Template e Report salvos: teste.",
+        "Consultas: 3 | Tokens de entrada: 13.784 | Saída: 8.328 | Total do pedido: 22.112 | Total da sessão: 22.112",
+        "Fim: 14:58:27 | Tempo decorrido: 00:00:50"
+      ],
+      "Operations": 4,
+      "Status": "Success",
+      "FinishedAt": "2026-12-16T17:58:27.082Z",
+      "ElapsedSeconds": 50,
+      "Queries": 3,
+      "InputTokens": 13784,
+      "OutputTokens": 8328,
+      "TotalTokens": 22112,
+      "SessionTotalTokens": 22112,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "47316998-d1fb-42bf-9dd9-aade207ed73f",
+    "Command": "Gere um relatório completo com dados fictícios, criando os dados e o documento do zero.\n\nCrie uma planilha de dados com uma aba chamada \"Mix\" contendo 8 registros fictícios e os seguintes campos: \"Periodo\" (geral, valor fixo \"01/2025 a 03/2025\"), \"Regiao\" (geral, ex.: Sudeste), \"Agencia\" (geral, ex.: Agência Centro, Agência Paulista), \"AgenciaGrafico\" (geral), \"Codigo\" (geral, ex.: LNC-101), \"Data\" (data dd/mm/yyyy), \"Produto\" (geral), \"Receita\" (moeda R$ #,##0.00), \"Custo\" (moeda R$ #,##0.00), \"Saldo\" (moeda R$ #,##0.00), \"Interno\" (geral, ex.: INT-01) e \"Observacao\" (geral).\n\nConfigure a estrutura de dados com:\n- Campo raiz (rootFields): \"Periodo\";\n- Agrupamentos hierárquicos: grupo \"Regioes\" pelo campo \"Regiao\", com subtotais \"SubtotalRegiao\" calculando \"QtdRegiao\" (contagem de Codigo) e \"SaldoRegiao\" (soma de Saldo); seguido do subgrupo \"Agencias\" pelo campo \"Agencia\", com subtotais \"SubtotalAgencia\" calculando \"QtdAgencia\" (contagem de Codigo) e \"SaldoAgencia\" (soma de Saldo);\n- Detalhe (detail): \"Lancamentos\" com os campos \"Codigo\", \"Data\", \"Produto\", \"Receita\", \"Saldo\", \"Interno\" e \"Observacao\";\n- Totais gerais (\"TotalGeral\"): \"QtdGeral\" (contagem de Codigo) e \"SaldoGeral\" (soma de Saldo);\n- Gráficos do plano: fonte \"Mix\" no caminho [\"Regioes\"] agrupado por \"AgenciaGrafico\" com métricas de soma de \"Receita\" e soma de \"Custo\".\n\nConfigure o documento em papel A4, orientação retrato e margens de 2,54 cm (todas as direções).\n\nNo Cabeçalho da página insira o texto:\n- \"HOMOLOGAÇÃO WORDEX  •  01 Grupos Paginacao\" (estilo: negrito, cor rgb(23, 54, 93), tamanho 10pt).\n\nNo Rodapé da página insira o texto alinhado à direita (9pt):\n- \"Dados fictícios • {{@Date}} • Página {{@PageNumber}} de {{@PageCount}}\".\n\nNo Corpo da página, crie uma tabela dinâmica vinculada ao caminho [\"Regioes\", \"Agencias\", \"Lancamentos\"] com 11 linhas e 6 colunas, configurada com a coluna 5 oculta (visibilidade das colunas: colunas 0 a 4 visíveis, coluna 5 oculta):\n- Linha 0 (Papel: TableHeader): mesclada nas 6 colunas, texto \"MOVIMENTO ANALÍTICO • {{Periodo}}\" (negrito, 13pt);\n- Linha 1 (Papel: TableHeader): cabeçalhos das colunas (negrito, 9pt) com os textos nas colunas 0 a 5 respectivamente: \"Código\", \"Data\", \"Produto\", \"Receita\", \"Saldo\", \"Interno\";\n- Linha 2 (Papel: GroupHeader 1 - Regioes): mesclada nas 6 colunas, texto \"REGIÃO: {{Regiao}}\" (negrito);\n- Linha 3 (Papel: GroupHeader 2 - Agencias): mesclada nas 6 colunas, texto \"UNIDADE: {{Agencia}}\" (negrito);\n- Linha 4 (Papel: Detail): colunas normais (9pt), com os campos:\n  • Coluna 0: \"{{Codigo}}\"\n  • Coluna 1: \"{{Data}}\"\n  • Coluna 2: \"{{Produto}}\"\n  • Coluna 3: \"{{Receita}}\" (alinhado à direita)\n  • Coluna 4: \"{{Saldo}}\" (alinhado à direita)\n  • Coluna 5: \"{{Interno}}\"\n- Linha 5 (Linha estendida do detalhe / extendsRow 4): mesclada nas 6 colunas, texto \"Complemento {{Codigo}} — {{Observacao}}\" (9pt);\n- Linha 6 (Papel: GroupFooter 2 - Agencias): mesclada nas 6 colunas, texto \"Subtotal {{Agencia}}: {{QtdAgencia}} lançamentos — {{SaldoAgencia}}\" (negrito);\n- Linha 7 (Papel: GroupFooter 1 - Regioes): mesclada nas 6 colunas, texto \"Subtotal {{Regiao}}: {{QtdRegiao}} lançamentos — {{SaldoRegiao}}\" (negrito);\n- Linha 8 (Linha estendida do GroupFooter 1 / extendsRow 7): mesclada nas 6 colunas, contendo uma tabela estática de 1 linha e 2 colunas com dois gráficos de pizza:\n  • Coluna 0: Gráfico de pizza com largura de 6.48 cm, título \"Receitas\", fonte \"Mix\", categoria \"AgenciaGrafico\", série de campo \"Receita\" (cor #4472c4);\n  • Coluna 1: Gráfico de pizza com largura de 6.48 cm, título \"Custos\", fonte \"Mix\", categoria \"AgenciaGrafico\", série de campo \"Custo\" (cor #4472c4);\n- Linha 9 (Papel: TableFooter): mesclada nas 6 colunas, texto \"TOTAL GERAL: {{QtdGeral}} lançamentos — {{SaldoGeral}}\" (negrito);\n- Linha 10 (Linha estendida do TableFooter / extendsRow 9): mesclada nas 6 colunas, texto \"Fim do relatório • {{Periodo}}\" (9pt).",
+    "StartedAt": "2026-12-16T17:55:32.430Z",
+    "Result": null
+  },
+  {
+    "Id": "0690e1ba-c037-4a85-95fc-c1abcad1c19b",
+    "Command": "Gere um relatório completo com dados fictícios, criando os dados e o documento do zero.\n\nCrie uma planilha de dados com uma aba chamada \"Mix\" contendo 10 e nas demais no mínimo 5 registros fictícios e os seguintes campos: \"Periodo\" (geral, valor fixo \"01/2025 a 03/2025\"), \"Regiao\" (geral, ex.: Sudeste), \"Agencia\" (geral, ex.: Agência Centro, Agência Paulista), \"AgenciaGrafico\" (geral), \"Codigo\" (geral, ex.: LNC-101), \"Data\" (data dd/mm/yyyy), \"Produto\" (geral), \"Receita\" (moeda R$ #,##0.00), \"Custo\" (moeda R$ #,##0.00), \"Saldo\" (moeda R$ #,##0.00), \"Interno\" (geral, ex.: INT-01) e \"Observacao\" (geral).\n\nConfigure a estrutura de dados com:\n- Campo raiz (rootFields): \"Periodo\";\n- Agrupamentos hierárquicos: grupo \"Regioes\" pelo campo \"Regiao\", com subtotais \"SubtotalRegiao\" calculando \"QtdRegiao\" (contagem de Codigo) e \"SaldoRegiao\" (soma de Saldo); seguido do subgrupo \"Agencias\" pelo campo \"Agencia\", com subtotais \"SubtotalAgencia\" calculando \"QtdAgencia\" (contagem de Codigo) e \"SaldoAgencia\" (soma de Saldo);\n- Detalhe (detail): \"Lancamentos\" com os campos \"Codigo\", \"Data\", \"Produto\", \"Receita\", \"Saldo\", \"Interno\" e \"Observacao\";\n- Totais gerais (\"TotalGeral\"): \"QtdGeral\" (contagem de Codigo) e \"SaldoGeral\" (soma de Saldo);\n- Gráficos do plano: fonte \"Mix\" no caminho [\"Regioes\"] agrupado por \"AgenciaGrafico\" com métricas de soma de \"Receita\" e soma de \"Custo\".\n\nConfigure o documento em papel A4, orientação retrato e margens de 2,54 cm (todas as direções).\n\nNo Cabeçalho da página insira o texto:\n- \"HOMOLOGAÇÃO WORDEX  •  01 Grupos Paginacao\" (estilo: negrito, cor rgb(23, 54, 93), tamanho 10pt).\n\nNo Rodapé da página insira o texto alinhado à direita (9pt):\n- \"Dados fictícios • {{@Date}} • Página {{@PageNumber}} de {{@PageCount}}\".\n\nNo Corpo da página, crie uma tabela dinâmica vinculada ao caminho [\"Regioes\", \"Agencias\", \"Lancamentos\"] com 11 linhas e 6 colunas, configurada com a coluna 5 oculta (visibilidade das colunas: colunas 0 a 4 visíveis, coluna 5 oculta):\n- Linha 0 (Papel: TableHeader): mesclada nas 6 colunas, texto \"MOVIMENTO ANALÍTICO • {{Periodo}}\" (negrito, 13pt);\n- Linha 1 (Papel: TableHeader): cabeçalhos das colunas (negrito, 9pt) com os textos nas colunas 0 a 5 respectivamente: \"Código\", \"Data\", \"Produto\", \"Receita\", \"Saldo\", \"Interno\";\n- Linha 2 (Papel: GroupHeader 1 - Regioes): mesclada nas 6 colunas, texto \"REGIÃO: {{Regiao}}\" (negrito);\n- Linha 3 (Papel: GroupHeader 2 - Agencias): mesclada nas 6 colunas, texto \"UNIDADE: {{Agencia}}\" (negrito);\n- Linha 4 (Papel: Detail): colunas normais (9pt), com os campos:\n  • Coluna 0: \"{{Codigo}}\"\n  • Coluna 1: \"{{Data}}\"\n  • Coluna 2: \"{{Produto}}\"\n  • Coluna 3: \"{{Receita}}\" (alinhado à direita)\n  • Coluna 4: \"{{Saldo}}\" (alinhado à direita)\n  • Coluna 5: \"{{Interno}}\"\n- Linha 5 (Linha estendida do detalhe / extendsRow 4): mesclada nas 6 colunas, texto \"Complemento {{Codigo}} — {{Observacao}}\" (9pt);\n- Linha 6 (Papel: GroupFooter 2 - Agencias): mesclada nas 6 colunas, texto \"Subtotal {{Agencia}}: {{QtdAgencia}} lançamentos — {{SaldoAgencia}}\" (negrito);\n- Linha 7 (Papel: GroupFooter 1 - Regioes): mesclada nas 6 colunas, texto \"Subtotal {{Regiao}}: {{QtdRegiao}} lançamentos — {{SaldoRegiao}}\" (negrito);\n- Linha 8 (Linha estendida do GroupFooter 1 / extendsRow 7): mesclada nas 6 colunas, contendo uma tabela estática de 1 linha e 2 colunas com dois gráficos de pizza:\n  • Coluna 0: Gráfico de pizza com largura de 6.48 cm, título \"Receitas\", fonte \"Mix\", categoria \"AgenciaGrafico\", série de campo \"Receita\" (cor #4472c4);\n  • Coluna 1: Gráfico de pizza com largura de 6.48 cm, título \"Custos\", fonte \"Mix\", categoria \"AgenciaGrafico\", série de campo \"Custo\" (cor #4472c4);\n- Linha 9 (Papel: TableFooter): mesclada nas 6 colunas, texto \"TOTAL GERAL: {{QtdGeral}} lançamentos — {{SaldoGeral}}\" (negrito);\n- Linha 10 (Linha estendida do TableFooter / extendsRow 9): mesclada nas 6 colunas, texto \"Fim do relatório • {{Periodo}}\" (9pt).\n\nem cada aba gere pelo menos 5 linhas de dados.",
+    "StartedAt": "2026-12-16T17:48:23.277Z",
+    "Result": {
+      "Messages": [
+        "Início: 14:48:23",
+        "Consultando a IA…",
+        "Plan e Dataset preparados: teste. Gerando o relatório…",
+        "Validação rejeitou os comandos. Corrigindo automaticamente (2/2)… Operação 4 (dynamicTable; section: \"body\"): Larguras explícitas devem somar 100%.",
+        "Erro: The operation was aborted due to timeout",
+        "Consultas: 4 | Tokens de entrada: 13.755 | Saída: 10.263 | Total do pedido: 24.018 (contagem parcial) | Total da sessão: 90.007 (contagem parcial)",
+        "Fim: 14:51:57 | Tempo decorrido: 00:03:33"
+      ],
+      "Operations": 0,
+      "Status": "Error",
+      "FinishedAt": "2026-12-16T17:51:57.011Z",
+      "ElapsedSeconds": 213,
+      "Queries": 4,
+      "InputTokens": 13755,
+      "OutputTokens": 10263,
+      "TotalTokens": 24018,
+      "SessionTotalTokens": 90007,
+      "MissingUsageQueries": 1,
+      "SessionMissingUsageQueries": 1
+    }
+  },
+  {
+    "Id": "a77c8285-0ac7-4447-a487-e5eea13c7063",
+    "Command": "Gere um relatório completo com dados fictícios, criando os dados e o documento do zero.\n\nCrie uma planilha de dados com uma aba chamada \"Mix\" contendo 8 registros fictícios e os seguintes campos: \"Periodo\" (geral, valor fixo \"01/2025 a 03/2025\"), \"Regiao\" (geral, ex.: Sudeste), \"Agencia\" (geral, ex.: Agência Centro, Agência Paulista), \"AgenciaGrafico\" (geral), \"Codigo\" (geral, ex.: LNC-101), \"Data\" (data dd/mm/yyyy), \"Produto\" (geral), \"Receita\" (moeda R$ #,##0.00), \"Custo\" (moeda R$ #,##0.00), \"Saldo\" (moeda R$ #,##0.00), \"Interno\" (geral, ex.: INT-01) e \"Observacao\" (geral).\n\nConfigure a estrutura de dados com:\n- Campo raiz (rootFields): \"Periodo\";\n- Agrupamentos hierárquicos: grupo \"Regioes\" pelo campo \"Regiao\", com subtotais \"SubtotalRegiao\" calculando \"QtdRegiao\" (contagem de Codigo) e \"SaldoRegiao\" (soma de Saldo); seguido do subgrupo \"Agencias\" pelo campo \"Agencia\", com subtotais \"SubtotalAgencia\" calculando \"QtdAgencia\" (contagem de Codigo) e \"SaldoAgencia\" (soma de Saldo);\n- Detalhe (detail): \"Lancamentos\" com os campos \"Codigo\", \"Data\", \"Produto\", \"Receita\", \"Saldo\", \"Interno\" e \"Observacao\";\n- Totais gerais (\"TotalGeral\"): \"QtdGeral\" (contagem de Codigo) e \"SaldoGeral\" (soma de Saldo);\n- Gráficos do plano: fonte \"Mix\" no caminho [\"Regioes\"] agrupado por \"AgenciaGrafico\" com métricas de soma de \"Receita\" e soma de \"Custo\".\n\nConfigure o documento em papel A4, orientação retrato e margens de 2,54 cm (todas as direções).\n\nNo Cabeçalho da página insira o texto:\n- \"HOMOLOGAÇÃO WORDEX  •  01 Grupos Paginacao\" (estilo: negrito, cor rgb(23, 54, 93), tamanho 10pt).\n\nNo Rodapé da página insira o texto alinhado à direita (9pt):\n- \"Dados fictícios • {{@Date}} • Página {{@PageNumber}} de {{@PageCount}}\".\n\nNo Corpo da página, crie uma tabela dinâmica vinculada ao caminho [\"Regioes\", \"Agencias\", \"Lancamentos\"] com 11 linhas e 6 colunas, configurada com a coluna 5 oculta (visibilidade das colunas: colunas 0 a 4 visíveis, coluna 5 oculta):\n- Linha 0 (Papel: TableHeader): mesclada nas 6 colunas, texto \"MOVIMENTO ANALÍTICO • {{Periodo}}\" (negrito, 13pt);\n- Linha 1 (Papel: TableHeader): cabeçalhos das colunas (negrito, 9pt) com os textos nas colunas 0 a 5 respectivamente: \"Código\", \"Data\", \"Produto\", \"Receita\", \"Saldo\", \"Interno\";\n- Linha 2 (Papel: GroupHeader 1 - Regioes): mesclada nas 6 colunas, texto \"REGIÃO: {{Regiao}}\" (negrito);\n- Linha 3 (Papel: GroupHeader 2 - Agencias): mesclada nas 6 colunas, texto \"UNIDADE: {{Agencia}}\" (negrito);\n- Linha 4 (Papel: Detail): colunas normais (9pt), com os campos:\n  • Coluna 0: \"{{Codigo}}\"\n  • Coluna 1: \"{{Data}}\"\n  • Coluna 2: \"{{Produto}}\"\n  • Coluna 3: \"{{Receita}}\" (alinhado à direita)\n  • Coluna 4: \"{{Saldo}}\" (alinhado à direita)\n  • Coluna 5: \"{{Interno}}\"\n- Linha 5 (Linha estendida do detalhe / extendsRow 4): mesclada nas 6 colunas, texto \"Complemento {{Codigo}} — {{Observacao}}\" (9pt);\n- Linha 6 (Papel: GroupFooter 2 - Agencias): mesclada nas 6 colunas, texto \"Subtotal {{Agencia}}: {{QtdAgencia}} lançamentos — {{SaldoAgencia}}\" (negrito);\n- Linha 7 (Papel: GroupFooter 1 - Regioes): mesclada nas 6 colunas, texto \"Subtotal {{Regiao}}: {{QtdRegiao}} lançamentos — {{SaldoRegiao}}\" (negrito);\n- Linha 8 (Linha estendida do GroupFooter 1 / extendsRow 7): mesclada nas 6 colunas, contendo uma tabela estática de 1 linha e 2 colunas com dois gráficos de pizza:\n  • Coluna 0: Gráfico de pizza com largura de 6.48 cm, título \"Receitas\", fonte \"Mix\", categoria \"AgenciaGrafico\", série de campo \"Receita\" (cor #4472c4);\n  • Coluna 1: Gráfico de pizza com largura de 6.48 cm, título \"Custos\", fonte \"Mix\", categoria \"AgenciaGrafico\", série de campo \"Custo\" (cor #4472c4);\n- Linha 9 (Papel: TableFooter): mesclada nas 6 colunas, texto \"TOTAL GERAL: {{QtdGeral}} lançamentos — {{SaldoGeral}}\" (negrito);\n- Linha 10 (Linha estendida do TableFooter / extendsRow 9): mesclada nas 6 colunas, texto \"Fim do relatório • {{Periodo}}\" (9pt).\n\nem cada aba gere pelo menos 5 linhas de dados.",
+    "StartedAt": "2026-12-16T17:46:07.253Z",
+    "Result": {
+      "Messages": [
+        "Início: 14:46:07",
+        "Consultando a IA…",
+        "Plan e Dataset preparados: teste. Gerando o relatório…",
+        "Template e Report salvos: teste.",
+        "Consultas: 3 | Tokens de entrada: 13.750 | Saída: 9.372 | Total do pedido: 23.122 | Total da sessão: 65.989",
+        "Fim: 14:47:04 | Tempo decorrido: 00:00:57"
+      ],
+      "Operations": 4,
+      "Status": "Success",
+      "FinishedAt": "2026-12-16T17:47:04.749Z",
+      "ElapsedSeconds": 57,
+      "Queries": 3,
+      "InputTokens": 13750,
+      "OutputTokens": 9372,
+      "TotalTokens": 23122,
+      "SessionTotalTokens": 65989,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "acc7ddb9-785e-49da-bf19-26689b580e6f",
+    "Command": "Gere um relatório completo com dados fictícios, criando os dados e o documento do zero.\n\nCrie uma planilha de dados com uma aba chamada \"Mix\" contendo 8 registros fictícios e os seguintes campos: \"Periodo\" (geral, valor fixo \"01/2025 a 03/2025\"), \"Regiao\" (geral, ex.: Sudeste), \"Agencia\" (geral, ex.: Agência Centro, Agência Paulista), \"AgenciaGrafico\" (geral), \"Codigo\" (geral, ex.: LNC-101), \"Data\" (data dd/mm/yyyy), \"Produto\" (geral), \"Receita\" (moeda R$ #,##0.00), \"Custo\" (moeda R$ #,##0.00), \"Saldo\" (moeda R$ #,##0.00), \"Interno\" (geral, ex.: INT-01) e \"Observacao\" (geral).\n\nConfigure a estrutura de dados com:\n- Campo raiz (rootFields): \"Periodo\";\n- Agrupamentos hierárquicos: grupo \"Regioes\" pelo campo \"Regiao\", com subtotais \"SubtotalRegiao\" calculando \"QtdRegiao\" (contagem de Codigo) e \"SaldoRegiao\" (soma de Saldo); seguido do subgrupo \"Agencias\" pelo campo \"Agencia\", com subtotais \"SubtotalAgencia\" calculando \"QtdAgencia\" (contagem de Codigo) e \"SaldoAgencia\" (soma de Saldo);\n- Detalhe (detail): \"Lancamentos\" com os campos \"Codigo\", \"Data\", \"Produto\", \"Receita\", \"Saldo\", \"Interno\" e \"Observacao\";\n- Totais gerais (\"TotalGeral\"): \"QtdGeral\" (contagem de Codigo) e \"SaldoGeral\" (soma de Saldo);\n- Gráficos do plano: fonte \"Mix\" no caminho [\"Regioes\"] agrupado por \"AgenciaGrafico\" com métricas de soma de \"Receita\" e soma de \"Custo\".\n\nConfigure o documento em papel A4, orientação retrato e margens de 2,54 cm (todas as direções).\n\nNo Cabeçalho da página insira o texto:\n- \"HOMOLOGAÇÃO WORDEX  •  01 Grupos Paginacao\" (estilo: negrito, cor rgb(23, 54, 93), tamanho 10pt).\n\nNo Rodapé da página insira o texto alinhado à direita (9pt):\n- \"Dados fictícios • {{@Date}} • Página {{@PageNumber}} de {{@PageCount}}\".\n\nNo Corpo da página, crie uma tabela dinâmica vinculada ao caminho [\"Regioes\", \"Agencias\", \"Lancamentos\"] com 11 linhas e 6 colunas, configurada com a coluna 5 oculta (visibilidade das colunas: colunas 0 a 4 visíveis, coluna 5 oculta):\n- Linha 0 (Papel: TableHeader): mesclada nas 6 colunas, texto \"MOVIMENTO ANALÍTICO • {{Periodo}}\" (negrito, 13pt);\n- Linha 1 (Papel: TableHeader): cabeçalhos das colunas (negrito, 9pt) com os textos nas colunas 0 a 5 respectivamente: \"Código\", \"Data\", \"Produto\", \"Receita\", \"Saldo\", \"Interno\";\n- Linha 2 (Papel: GroupHeader 1 - Regioes): mesclada nas 6 colunas, texto \"REGIÃO: {{Regiao}}\" (negrito);\n- Linha 3 (Papel: GroupHeader 2 - Agencias): mesclada nas 6 colunas, texto \"UNIDADE: {{Agencia}}\" (negrito);\n- Linha 4 (Papel: Detail): colunas normais (9pt), com os campos:\n  • Coluna 0: \"{{Codigo}}\"\n  • Coluna 1: \"{{Data}}\"\n  • Coluna 2: \"{{Produto}}\"\n  • Coluna 3: \"{{Receita}}\" (alinhado à direita)\n  • Coluna 4: \"{{Saldo}}\" (alinhado à direita)\n  • Coluna 5: \"{{Interno}}\"\n- Linha 5 (Linha estendida do detalhe / extendsRow 4): mesclada nas 6 colunas, texto \"Complemento {{Codigo}} — {{Observacao}}\" (9pt);\n- Linha 6 (Papel: GroupFooter 2 - Agencias): mesclada nas 6 colunas, texto \"Subtotal {{Agencia}}: {{QtdAgencia}} lançamentos — {{SaldoAgencia}}\" (negrito);\n- Linha 7 (Papel: GroupFooter 1 - Regioes): mesclada nas 6 colunas, texto \"Subtotal {{Regiao}}: {{QtdRegiao}} lançamentos — {{SaldoRegiao}}\" (negrito);\n- Linha 8 (Linha estendida do GroupFooter 1 / extendsRow 7): mesclada nas 6 colunas, contendo uma tabela estática de 1 linha e 2 colunas com dois gráficos de pizza:\n  • Coluna 0: Gráfico de pizza com largura de 6.48 cm, título \"Receitas\", fonte \"Mix\", categoria \"AgenciaGrafico\", série de campo \"Receita\" (cor #4472c4);\n  • Coluna 1: Gráfico de pizza com largura de 6.48 cm, título \"Custos\", fonte \"Mix\", categoria \"AgenciaGrafico\", série de campo \"Custo\" (cor #4472c4);\n- Linha 9 (Papel: TableFooter): mesclada nas 6 colunas, texto \"TOTAL GERAL: {{QtdGeral}} lançamentos — {{SaldoGeral}}\" (negrito);\n- Linha 10 (Linha estendida do TableFooter / extendsRow 9): mesclada nas 6 colunas, texto \"Fim do relatório • {{Periodo}}\" (9pt).\n\nem cada aba gere pelo menos 5 linhas de dados.",
+    "StartedAt": "2026-12-16T17:45:27.238Z",
+    "Result": {
+      "Messages": [
+        "Início: 14:45:27",
+        "Consultando a IA…",
+        "Dados estruturados conforme o pedido. Gerando o relatório…",
+        "O documento já está totalmente configurado e em conformidade com as especificações solicitadas: cabeçalho, rodapé, tabela dinâmica hierárquica (com os grupos Regiões e Agências, linhas de detalhe, complementos, subtotais, gráficos de pizza e total geral) e colunas devidamente ajustadas.",
+        "Consultas: 2 | Tokens de entrada: 17.240 | Saída: 3.467 | Total do pedido: 20.707 | Total da sessão: 42.867",
+        "Fim: 14:45:51 | Tempo decorrido: 00:00:24"
+      ],
+      "Operations": 0,
+      "Status": "Success",
+      "FinishedAt": "2026-12-16T17:45:51.977Z",
+      "ElapsedSeconds": 24,
+      "Queries": 2,
+      "InputTokens": 17240,
+      "OutputTokens": 3467,
+      "TotalTokens": 20707,
+      "SessionTotalTokens": 42867,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "9cf9c7df-2811-4e26-8ada-6df09711383d",
+    "Command": "Gere um relatório completo com dados fictícios, criando os dados e o documento do zero.\n\nCrie uma planilha de dados com uma aba chamada \"Mix\" contendo 8 registros fictícios e os seguintes campos: \"Periodo\" (geral, valor fixo \"01/2025 a 03/2025\"), \"Regiao\" (geral, ex.: Sudeste), \"Agencia\" (geral, ex.: Agência Centro, Agência Paulista), \"AgenciaGrafico\" (geral), \"Codigo\" (geral, ex.: LNC-101), \"Data\" (data dd/mm/yyyy), \"Produto\" (geral), \"Receita\" (moeda R$ #,##0.00), \"Custo\" (moeda R$ #,##0.00), \"Saldo\" (moeda R$ #,##0.00), \"Interno\" (geral, ex.: INT-01) e \"Observacao\" (geral).\n\nConfigure a estrutura de dados com:\n- Campo raiz (rootFields): \"Periodo\";\n- Agrupamentos hierárquicos: grupo \"Regioes\" pelo campo \"Regiao\", com subtotais \"SubtotalRegiao\" calculando \"QtdRegiao\" (contagem de Codigo) e \"SaldoRegiao\" (soma de Saldo); seguido do subgrupo \"Agencias\" pelo campo \"Agencia\", com subtotais \"SubtotalAgencia\" calculando \"QtdAgencia\" (contagem de Codigo) e \"SaldoAgencia\" (soma de Saldo);\n- Detalhe (detail): \"Lancamentos\" com os campos \"Codigo\", \"Data\", \"Produto\", \"Receita\", \"Saldo\", \"Interno\" e \"Observacao\";\n- Totais gerais (\"TotalGeral\"): \"QtdGeral\" (contagem de Codigo) e \"SaldoGeral\" (soma de Saldo);\n- Gráficos do plano: fonte \"Mix\" no caminho [\"Regioes\"] agrupado por \"AgenciaGrafico\" com métricas de soma de \"Receita\" e soma de \"Custo\".\n\nConfigure o documento em papel A4, orientação retrato e margens de 2,54 cm (todas as direções).\n\nNo Cabeçalho da página insira o texto:\n- \"HOMOLOGAÇÃO WORDEX  •  01 Grupos Paginacao\" (estilo: negrito, cor rgb(23, 54, 93), tamanho 10pt).\n\nNo Rodapé da página insira o texto alinhado à direita (9pt):\n- \"Dados fictícios • {{@Date}} • Página {{@PageNumber}} de {{@PageCount}}\".\n\nNo Corpo da página, crie uma tabela dinâmica vinculada ao caminho [\"Regioes\", \"Agencias\", \"Lancamentos\"] com 11 linhas e 6 colunas, configurada com a coluna 5 oculta (visibilidade das colunas: colunas 0 a 4 visíveis, coluna 5 oculta):\n- Linha 0 (Papel: TableHeader): mesclada nas 6 colunas, texto \"MOVIMENTO ANALÍTICO • {{Periodo}}\" (negrito, 13pt);\n- Linha 1 (Papel: TableHeader): cabeçalhos das colunas (negrito, 9pt) com os textos nas colunas 0 a 5 respectivamente: \"Código\", \"Data\", \"Produto\", \"Receita\", \"Saldo\", \"Interno\";\n- Linha 2 (Papel: GroupHeader 1 - Regioes): mesclada nas 6 colunas, texto \"REGIÃO: {{Regiao}}\" (negrito);\n- Linha 3 (Papel: GroupHeader 2 - Agencias): mesclada nas 6 colunas, texto \"UNIDADE: {{Agencia}}\" (negrito);\n- Linha 4 (Papel: Detail): colunas normais (9pt), com os campos:\n  • Coluna 0: \"{{Codigo}}\"\n  • Coluna 1: \"{{Data}}\"\n  • Coluna 2: \"{{Produto}}\"\n  • Coluna 3: \"{{Receita}}\" (alinhado à direita)\n  • Coluna 4: \"{{Saldo}}\" (alinhado à direita)\n  • Coluna 5: \"{{Interno}}\"\n- Linha 5 (Linha estendida do detalhe / extendsRow 4): mesclada nas 6 colunas, texto \"Complemento {{Codigo}} — {{Observacao}}\" (9pt);\n- Linha 6 (Papel: GroupFooter 2 - Agencias): mesclada nas 6 colunas, texto \"Subtotal {{Agencia}}: {{QtdAgencia}} lançamentos — {{SaldoAgencia}}\" (negrito);\n- Linha 7 (Papel: GroupFooter 1 - Regioes): mesclada nas 6 colunas, texto \"Subtotal {{Regiao}}: {{QtdRegiao}} lançamentos — {{SaldoRegiao}}\" (negrito);\n- Linha 8 (Linha estendida do GroupFooter 1 / extendsRow 7): mesclada nas 6 colunas, contendo uma tabela estática de 1 linha e 2 colunas com dois gráficos de pizza:\n  • Coluna 0: Gráfico de pizza com largura de 6.48 cm, título \"Receitas\", fonte \"Mix\", categoria \"AgenciaGrafico\", série de campo \"Receita\" (cor #4472c4);\n  • Coluna 1: Gráfico de pizza com largura de 6.48 cm, título \"Custos\", fonte \"Mix\", categoria \"AgenciaGrafico\", série de campo \"Custo\" (cor #4472c4);\n- Linha 9 (Papel: TableFooter): mesclada nas 6 colunas, texto \"TOTAL GERAL: {{QtdGeral}} lançamentos — {{SaldoGeral}}\" (negrito);\n- Linha 10 (Linha estendida do TableFooter / extendsRow 9): mesclada nas 6 colunas, texto \"Fim do relatório • {{Periodo}}\" (9pt).",
+    "StartedAt": "2026-12-16T17:39:21.213Z",
+    "Result": {
+      "Messages": [
+        "Início: 14:39:21",
+        "Consultando a IA…",
+        "Plan e Dataset preparados: teste. Gerando o relatório…",
+        "Template e Report salvos: teste.",
+        "Consultas: 3 | Tokens de entrada: 13.665 | Saída: 8.495 | Total do pedido: 22.160 | Total da sessão: 22.160",
+        "Fim: 14:40:20 | Tempo decorrido: 00:00:59"
+      ],
+      "Operations": 4,
+      "Status": "Success",
+      "FinishedAt": "2026-12-16T17:40:20.305Z",
+      "ElapsedSeconds": 59,
+      "Queries": 3,
+      "InputTokens": 13665,
+      "OutputTokens": 8495,
+      "TotalTokens": 22160,
+      "SessionTotalTokens": 22160,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "b918e9de-7d5e-435d-b3d4-dac524523bae",
+    "Command": "Gere um relatório completo com dados fictícios, criando os dados e o documento do zero.\n\nCrie uma planilha de dados com uma aba chamada \"Mix\" contendo 8 registros fictícios e os seguintes campos: \"Periodo\" (geral, valor fixo \"01/2025 a 03/2025\"), \"Regiao\" (geral, ex.: Sudeste), \"Agencia\" (geral, ex.: Agência Centro, Agência Paulista), \"AgenciaGrafico\" (geral), \"Codigo\" (geral, ex.: LNC-101), \"Data\" (data dd/mm/yyyy), \"Produto\" (geral), \"Receita\" (moeda R$ #,##0.00), \"Custo\" (moeda R$ #,##0.00), \"Saldo\" (moeda R$ #,##0.00), \"Interno\" (geral, ex.: INT-01) e \"Observacao\" (geral).\n\nConfigure a estrutura de dados com:\n- Campo raiz (rootFields): \"Periodo\";\n- Agrupamentos hierárquicos: grupo \"Regioes\" pelo campo \"Regiao\", com subtotais \"SubtotalRegiao\" calculando \"QtdRegiao\" (contagem de Codigo) e \"SaldoRegiao\" (soma de Saldo); seguido do subgrupo \"Agencias\" pelo campo \"Agencia\", com subtotais \"SubtotalAgencia\" calculando \"QtdAgencia\" (contagem de Codigo) e \"SaldoAgencia\" (soma de Saldo);\n- Detalhe (detail): \"Lancamentos\" com os campos \"Codigo\", \"Data\", \"Produto\", \"Receita\", \"Saldo\", \"Interno\" e \"Observacao\";\n- Totais gerais (\"TotalGeral\"): \"QtdGeral\" (contagem de Codigo) e \"SaldoGeral\" (soma de Saldo);\n- Gráficos do plano: fonte \"Mix\" no caminho [\"Regioes\"] agrupado por \"AgenciaGrafico\" com métricas de soma de \"Receita\" e soma de \"Custo\".\n\nConfigure o documento em papel A4, orientação retrato e margens de 2,54 cm (todas as direções).\n\nNo Cabeçalho da página insira o texto:\n- \"HOMOLOGAÇÃO WORDEX  •  01 Grupos Paginacao\" (estilo: negrito, cor rgb(23, 54, 93), tamanho 10pt).\n\nNo Rodapé da página insira o texto alinhado à direita (9pt):\n- \"Dados fictícios • {{@Date}} • Página {{@PageNumber}} de {{@PageCount}}\".\n\nNo Corpo da página, crie uma tabela dinâmica vinculada ao caminho [\"Regioes\", \"Agencias\", \"Lancamentos\"] com 11 linhas e 6 colunas, configurada com a coluna 5 oculta (visibilidade das colunas: colunas 0 a 4 visíveis, coluna 5 oculta):\n- Linha 0 (Papel: TableHeader): mesclada nas 6 colunas, texto \"MOVIMENTO ANALÍTICO • {{Periodo}}\" (negrito, 13pt);\n- Linha 1 (Papel: TableHeader): cabeçalhos das colunas (negrito, 9pt) com os textos nas colunas 0 a 5 respectivamente: \"Código\", \"Data\", \"Produto\", \"Receita\", \"Saldo\", \"Interno\";\n- Linha 2 (Papel: GroupHeader 1 - Regioes): mesclada nas 6 colunas, texto \"REGIÃO: {{Regiao}}\" (negrito);\n- Linha 3 (Papel: GroupHeader 2 - Agencias): mesclada nas 6 colunas, texto \"UNIDADE: {{Agencia}}\" (negrito);\n- Linha 4 (Papel: Detail): colunas normais (9pt), com os campos:\n  • Coluna 0: \"{{Codigo}}\"\n  • Coluna 1: \"{{Data}}\"\n  • Coluna 2: \"{{Produto}}\"\n  • Coluna 3: \"{{Receita}}\" (alinhado à direita)\n  • Coluna 4: \"{{Saldo}}\" (alinhado à direita)\n  • Coluna 5: \"{{Interno}}\"\n- Linha 5 (Linha estendida do detalhe / extendsRow 4): mesclada nas 6 colunas, texto \"Complemento {{Codigo}} — {{Observacao}}\" (9pt);\n- Linha 6 (Papel: GroupFooter 2 - Agencias): mesclada nas 6 colunas, texto \"Subtotal {{Agencia}}: {{QtdAgencia}} lançamentos — {{SaldoAgencia}}\" (negrito);\n- Linha 7 (Papel: GroupFooter 1 - Regioes): mesclada nas 6 colunas, texto \"Subtotal {{Regiao}}: {{QtdRegiao}} lançamentos — {{SaldoRegiao}}\" (negrito);\n- Linha 8 (Linha estendida do GroupFooter 1 / extendsRow 7): mesclada nas 6 colunas, contendo uma tabela estática de 1 linha e 2 colunas com dois gráficos de pizza:\n  • Coluna 0: Gráfico de pizza com largura de 6.48 cm, título \"Receitas\", fonte \"Mix\", categoria \"AgenciaGrafico\", série de campo \"Receita\" (cor #4472c4);\n  • Coluna 1: Gráfico de pizza com largura de 6.48 cm, título \"Custos\", fonte \"Mix\", categoria \"AgenciaGrafico\", série de campo \"Custo\" (cor #4472c4);\n- Linha 9 (Papel: TableFooter): mesclada nas 6 colunas, texto \"TOTAL GERAL: {{QtdGeral}} lançamentos — {{SaldoGeral}}\" (negrito);\n- Linha 10 (Linha estendida do TableFooter / extendsRow 9): mesclada nas 6 colunas, texto \"Fim do relatório • {{Periodo}}\" (9pt).",
+    "StartedAt": "2026-12-16T17:28:32.302Z",
+    "Result": {
+      "Messages": [
+        "Início: 14:28:32",
+        "Consultando a IA…",
+        "Plan e Dataset preparados: teste. Gerando o relatório…",
+        "Template e Report salvos: teste.",
+        "Consultas: 3 | Tokens de entrada: 13.705 | Saída: 8.636 | Total do pedido: 22.341 | Total da sessão: 22.341",
+        "Fim: 14:29:35 | Tempo decorrido: 00:01:03"
+      ],
+      "Operations": 4,
+      "Status": "Success",
+      "FinishedAt": "2026-12-16T17:29:35.340Z",
+      "ElapsedSeconds": 63,
+      "Queries": 3,
+      "InputTokens": 13705,
+      "OutputTokens": 8636,
+      "TotalTokens": 22341,
+      "SessionTotalTokens": 22341,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "e7b5e83e-bc2a-45da-a195-72f188f554b3",
+    "Command": "Gere um relatório completo com dados fictícios, criando os dados e o documento do zero.\n\nCrie uma planilha de dados com uma aba chamada \"Mix\" contendo 8 registros fictícios e os seguintes campos: \"Periodo\" (geral, valor fixo \"01/2025 a 03/2025\"), \"Regiao\" (geral, ex.: Sudeste), \"Agencia\" (geral, ex.: Agência Centro, Agência Paulista), \"AgenciaGrafico\" (geral), \"Codigo\" (geral, ex.: LNC-101), \"Data\" (data dd/mm/yyyy), \"Produto\" (geral), \"Receita\" (moeda R$ #,##0.00), \"Custo\" (moeda R$ #,##0.00), \"Saldo\" (moeda R$ #,##0.00), \"Interno\" (geral, ex.: INT-01) e \"Observacao\" (geral).\n\nConfigure a estrutura de dados com:\n- Campo raiz (rootFields): \"Periodo\";\n- Agrupamentos hierárquicos: grupo \"Regioes\" pelo campo \"Regiao\", com subtotais \"SubtotalRegiao\" calculando \"QtdRegiao\" (contagem de Codigo) e \"SaldoRegiao\" (soma de Saldo); seguido do subgrupo \"Agencias\" pelo campo \"Agencia\", com subtotais \"SubtotalAgencia\" calculando \"QtdAgencia\" (contagem de Codigo) e \"SaldoAgencia\" (soma de Saldo);\n- Detalhe (detail): \"Lancamentos\" com os campos \"Codigo\", \"Data\", \"Produto\", \"Receita\", \"Saldo\", \"Interno\" e \"Observacao\";\n- Totais gerais (\"TotalGeral\"): \"QtdGeral\" (contagem de Codigo) e \"SaldoGeral\" (soma de Saldo);\n- Gráficos do plano: fonte \"Mix\" no caminho [\"Regioes\"] agrupado por \"AgenciaGrafico\" com métricas de soma de \"Receita\" e soma de \"Custo\".\n\nConfigure o documento em papel A4, orientação retrato e margens de 2,54 cm (todas as direções).\n\nNo Cabeçalho da página insira o texto:\n- \"HOMOLOGAÇÃO WORDEX  •  01 Grupos Paginacao\" (estilo: negrito, cor rgb(23, 54, 93), tamanho 10pt).\n\nNo Rodapé da página insira o texto alinhado à direita (9pt):\n- \"Dados fictícios • {{@Date}} • Página {{@PageNumber}} de {{@PageCount}}\".\n\nNo Corpo da página, crie uma tabela dinâmica vinculada ao caminho [\"Regioes\", \"Agencias\", \"Lancamentos\"] com 11 linhas e 6 colunas, configurada com a coluna 5 oculta (visibilidade das colunas: colunas 0 a 4 visíveis, coluna 5 oculta):\n- Linha 0 (Papel: TableHeader): mesclada nas 6 colunas, texto \"MOVIMENTO ANALÍTICO • {{Periodo}}\" (negrito, 13pt);\n- Linha 1 (Papel: TableHeader): cabeçalhos das colunas (negrito, 9pt) com os textos nas colunas 0 a 5 respectivamente: \"Código\", \"Data\", \"Produto\", \"Receita\", \"Saldo\", \"Interno\";\n- Linha 2 (Papel: GroupHeader 1 - Regioes): mesclada nas 6 colunas, texto \"REGIÃO: {{Regiao}}\" (negrito);\n- Linha 3 (Papel: GroupHeader 2 - Agencias): mesclada nas 6 colunas, texto \"UNIDADE: {{Agencia}}\" (negrito);\n- Linha 4 (Papel: Detail): colunas normais (9pt), com os campos:\n  • Coluna 0: \"{{Codigo}}\"\n  • Coluna 1: \"{{Data}}\"\n  • Coluna 2: \"{{Produto}}\"\n  • Coluna 3: \"{{Receita}}\" (alinhado à direita)\n  • Coluna 4: \"{{Saldo}}\" (alinhado à direita)\n  • Coluna 5: \"{{Interno}}\"\n- Linha 5 (Linha estendida do detalhe / extendsRow 4): mesclada nas 6 colunas, texto \"Complemento {{Codigo}} — {{Observacao}}\" (9pt);\n- Linha 6 (Papel: GroupFooter 2 - Agencias): mesclada nas 6 colunas, texto \"Subtotal {{Agencia}}: {{QtdAgencia}} lançamentos — {{SaldoAgencia}}\" (negrito);\n- Linha 7 (Papel: GroupFooter 1 - Regioes): mesclada nas 6 colunas, texto \"Subtotal {{Regiao}}: {{QtdRegiao}} lançamentos — {{SaldoRegiao}}\" (negrito);\n- Linha 8 (Linha estendida do GroupFooter 1 / extendsRow 7): mesclada nas 6 colunas, contendo uma tabela estática de 1 linha e 2 colunas com dois gráficos de pizza:\n  • Coluna 0: Gráfico de pizza com largura de 6.48 cm, título \"Receitas\", fonte \"Mix\", categoria \"AgenciaGrafico\", série de campo \"Receita\" (cor #4472c4);\n  • Coluna 1: Gráfico de pizza com largura de 6.48 cm, título \"Custos\", fonte \"Mix\", categoria \"AgenciaGrafico\", série de campo \"Custo\" (cor #4472c4);\n- Linha 9 (Papel: TableFooter): mesclada nas 6 colunas, texto \"TOTAL GERAL: {{QtdGeral}} lançamentos — {{SaldoGeral}}\" (negrito);\n- Linha 10 (Linha estendida do TableFooter / extendsRow 9): mesclada nas 6 colunas, texto \"Fim do relatório • {{Periodo}}\" (9pt).",
+    "StartedAt": "2026-12-16T17:21:47.542Z",
+    "Result": {
+      "Messages": [
+        "Início: 14:21:47",
+        "Consultando a IA…",
+        "Plan e Dataset preparados: teste. Gerando o relatório…",
+        "Template e Report salvos: teste.",
+        "Consultas: 3 | Tokens de entrada: 12.894 | Saída: 14.868 | Total do pedido: 27.762 | Total da sessão: 27.762",
+        "Fim: 14:23:34 | Tempo decorrido: 00:01:47"
+      ],
+      "Operations": 3,
+      "Status": "Success",
+      "FinishedAt": "2026-12-16T17:23:34.678Z",
+      "ElapsedSeconds": 107,
+      "Queries": 3,
+      "InputTokens": 12894,
+      "OutputTokens": 14868,
+      "TotalTokens": 27762,
+      "SessionTotalTokens": 27762,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "af8e43f7-a0ef-4ea7-b487-1be24e772ee8",
+    "Command": "Gere um relatório completo com dados fictícios, criando os dados e o documento do zero.\n\nCrie uma planilha de dados com uma aba chamada \"Mix\" contendo 8 registros fictícios e os seguintes campos: \"Periodo\" (geral, valor fixo \"01/2025 a 03/2025\"), \"Regiao\" (geral, ex.: Sudeste), \"Agencia\" (geral, ex.: Agência Centro, Agência Paulista), \"AgenciaGrafico\" (geral), \"Codigo\" (geral, ex.: LNC-101), \"Data\" (data dd/mm/yyyy), \"Produto\" (geral), \"Receita\" (moeda R$ #,##0.00), \"Custo\" (moeda R$ #,##0.00), \"Saldo\" (moeda R$ #,##0.00), \"Interno\" (geral, ex.: INT-01) e \"Observacao\" (geral).\n\nConfigure a estrutura de dados com:\n- Campo raiz (rootFields): \"Periodo\";\n- Agrupamentos hierárquicos: grupo \"Regioes\" pelo campo \"Regiao\", com subtotais \"SubtotalRegiao\" calculando \"QtdRegiao\" (contagem de Codigo) e \"SaldoRegiao\" (soma de Saldo); seguido do subgrupo \"Agencias\" pelo campo \"Agencia\", com subtotais \"SubtotalAgencia\" calculando \"QtdAgencia\" (contagem de Codigo) e \"SaldoAgencia\" (soma de Saldo);\n- Detalhe (detail): \"Lancamentos\" com os campos \"Codigo\", \"Data\", \"Produto\", \"Receita\", \"Saldo\", \"Interno\" e \"Observacao\";\n- Totais gerais (\"TotalGeral\"): \"QtdGeral\" (contagem de Codigo) e \"SaldoGeral\" (soma de Saldo);\n- Gráficos do plano: fonte \"Mix\" no caminho [\"Regioes\"] agrupado por \"AgenciaGrafico\" com métricas de soma de \"Receita\" e soma de \"Custo\".\n\nConfigure o documento em papel A4, orientação retrato e margens de 2,54 cm (todas as direções).\n\nNo Cabeçalho da página insira o texto:\n- \"HOMOLOGAÇÃO WORDEX  •  01 Grupos Paginacao\" (estilo: negrito, cor rgb(23, 54, 93), tamanho 10pt).\n\nNo Rodapé da página insira o texto alinhado à direita (9pt):\n- \"Dados fictícios • {{@Date}} • Página {{@PageNumber}} de {{@PageCount}}\".\n\nNo Corpo da página, crie uma tabela dinâmica vinculada ao caminho [\"Regioes\", \"Agencias\", \"Lancamentos\"] com 11 linhas e 6 colunas, configurada com a coluna 5 oculta (visibilidade das colunas: colunas 0 a 4 visíveis, coluna 5 oculta):\n- Linha 0 (Papel: TableHeader): mesclada nas 6 colunas, texto \"MOVIMENTO ANALÍTICO • {{Periodo}}\" (negrito, 13pt);\n- Linha 1 (Papel: TableHeader): cabeçalhos das colunas (negrito, 9pt) com os textos nas colunas 0 a 5 respectivamente: \"Código\", \"Data\", \"Produto\", \"Receita\", \"Saldo\", \"Interno\";\n- Linha 2 (Papel: GroupHeader 1 - Regioes): mesclada nas 6 colunas, texto \"REGIÃO: {{Regiao}}\" (negrito);\n- Linha 3 (Papel: GroupHeader 2 - Agencias): mesclada nas 6 colunas, texto \"UNIDADE: {{Agencia}}\" (negrito);\n- Linha 4 (Papel: Detail): colunas normais (9pt), com os campos:\n  • Coluna 0: \"{{Codigo}}\"\n  • Coluna 1: \"{{Data}}\"\n  • Coluna 2: \"{{Produto}}\"\n  • Coluna 3: \"{{Receita}}\" (alinhado à direita)\n  • Coluna 4: \"{{Saldo}}\" (alinhado à direita)\n  • Coluna 5: \"{{Interno}}\"\n- Linha 5 (Linha estendida do detalhe / extendsRow 4): mesclada nas 6 colunas, texto \"Complemento {{Codigo}} — {{Observacao}}\" (9pt);\n- Linha 6 (Papel: GroupFooter 2 - Agencias): mesclada nas 6 colunas, texto \"Subtotal {{Agencia}}: {{QtdAgencia}} lançamentos — {{SaldoAgencia}}\" (negrito);\n- Linha 7 (Papel: GroupFooter 1 - Regioes): mesclada nas 6 colunas, texto \"Subtotal {{Regiao}}: {{QtdRegiao}} lançamentos — {{SaldoRegiao}}\" (negrito);\n- Linha 8 (Linha estendida do GroupFooter 1 / extendsRow 7): mesclada nas 6 colunas, contendo uma tabela estática de 1 linha e 2 colunas com dois gráficos de pizza:\n  • Coluna 0: Gráfico de pizza com largura de 6.48 cm, título \"Receitas\", fonte \"Mix\", categoria \"AgenciaGrafico\", série de campo \"Receita\" (cor #4472c4);\n  • Coluna 1: Gráfico de pizza com largura de 6.48 cm, título \"Custos\", fonte \"Mix\", categoria \"AgenciaGrafico\", série de campo \"Custo\" (cor #4472c4);\n- Linha 9 (Papel: TableFooter): mesclada nas 6 colunas, texto \"TOTAL GERAL: {{QtdGeral}} lançamentos — {{SaldoGeral}}\" (negrito);\n- Linha 10 (Linha estendida do TableFooter / extendsRow 9): mesclada nas 6 colunas, texto \"Fim do relatório • {{Periodo}}\" (9pt).",
+    "StartedAt": "2026-12-16T17:19:22.406Z",
+    "Result": {
+      "Messages": [
+        "Início: 14:19:22",
+        "Consultando a IA…",
+        "Plan e Dataset preparados: teste. Gerando o relatório…",
+        "Template e Report salvos: teste.",
+        "Consultas: 3 | Tokens de entrada: 12.897 | Saída: 7.057 | Total do pedido: 19.954 | Total da sessão: 19.954",
+        "Fim: 14:20:17 | Tempo decorrido: 00:00:55"
+      ],
+      "Operations": 4,
+      "Status": "Success",
+      "FinishedAt": "2026-12-16T17:20:17.848Z",
+      "ElapsedSeconds": 55,
+      "Queries": 3,
+      "InputTokens": 12897,
+      "OutputTokens": 7057,
+      "TotalTokens": 19954,
+      "SessionTotalTokens": 19954,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "9f472edb-5802-431b-9b61-161af3219631",
+    "Command": "Gere um relatório completo com dados fictícios, criando os dados e o documento do zero.\n\nCrie uma planilha de dados com uma aba chamada \"Mix\" contendo 8 registros fictícios e os seguintes campos: \"Periodo\" (geral, valor fixo \"01/2025 a 03/2025\"), \"Regiao\" (geral, ex.: Sudeste), \"Agencia\" (geral, ex.: Agência Centro, Agência Paulista), \"AgenciaGrafico\" (geral), \"Codigo\" (geral, ex.: LNC-101), \"Data\" (data dd/mm/yyyy), \"Produto\" (geral), \"Receita\" (moeda R$ #,##0.00), \"Custo\" (moeda R$ #,##0.00), \"Saldo\" (moeda R$ #,##0.00), \"Interno\" (geral, ex.: INT-01) e \"Observacao\" (geral).\n\nConfigure a estrutura de dados com:\n- Campo raiz (rootFields): \"Periodo\";\n- Agrupamentos hierárquicos: grupo \"Regioes\" pelo campo \"Regiao\", com subtotais \"SubtotalRegiao\" calculando \"QtdRegiao\" (contagem de Codigo) e \"SaldoRegiao\" (soma de Saldo); seguido do subgrupo \"Agencias\" pelo campo \"Agencia\", com subtotais \"SubtotalAgencia\" calculando \"QtdAgencia\" (contagem de Codigo) e \"SaldoAgencia\" (soma de Saldo);\n- Detalhe (detail): \"Lancamentos\" com os campos \"Codigo\", \"Data\", \"Produto\", \"Receita\", \"Saldo\", \"Interno\" e \"Observacao\";\n- Totais gerais (\"TotalGeral\"): \"QtdGeral\" (contagem de Codigo) e \"SaldoGeral\" (soma de Saldo);\n- Gráficos do plano: fonte \"Mix\" no caminho [\"Regioes\"] agrupado por \"AgenciaGrafico\" com métricas de soma de \"Receita\" e soma de \"Custo\".\n\nConfigure o documento em papel A4, orientação retrato e margens de 2,54 cm (todas as direções).\n\nNo Cabeçalho da página insira o texto:\n- \"HOMOLOGAÇÃO WORDEX  •  01 Grupos Paginacao\" (estilo: negrito, cor rgb(23, 54, 93), tamanho 10pt).\n\nNo Rodapé da página insira o texto alinhado à direita (9pt):\n- \"Dados fictícios • {{@Date}} • Página {{@PageNumber}} de {{@PageCount}}\".\n\nNo Corpo da página, crie uma tabela dinâmica vinculada ao caminho [\"Regioes\", \"Agencias\", \"Lancamentos\"] com 11 linhas e 6 colunas, configurada com a coluna 5 oculta (visibilidade das colunas: colunas 0 a 4 visíveis, coluna 5 oculta):\n- Linha 0 (Papel: TableHeader): mesclada nas 6 colunas, texto \"MOVIMENTO ANALÍTICO • {{Periodo}}\" (negrito, 13pt);\n- Linha 1 (Papel: TableHeader): cabeçalhos das colunas (negrito, 9pt) com os textos nas colunas 0 a 5 respectivamente: \"Código\", \"Data\", \"Produto\", \"Receita\", \"Saldo\", \"Interno\";\n- Linha 2 (Papel: GroupHeader 1 - Regioes): mesclada nas 6 colunas, texto \"REGIÃO: {{Regiao}}\" (negrito);\n- Linha 3 (Papel: GroupHeader 2 - Agencias): mesclada nas 6 colunas, texto \"UNIDADE: {{Agencia}}\" (negrito);\n- Linha 4 (Papel: Detail): colunas normais (9pt), com os campos:\n  • Coluna 0: \"{{Codigo}}\"\n  • Coluna 1: \"{{Data}}\"\n  • Coluna 2: \"{{Produto}}\"\n  • Coluna 3: \"{{Receita}}\" (alinhado à direita)\n  • Coluna 4: \"{{Saldo}}\" (alinhado à direita)\n  • Coluna 5: \"{{Interno}}\"\n- Linha 5 (Linha estendida do detalhe / extendsRow 4): mesclada nas 6 colunas, texto \"Complemento {{Codigo}} — {{Observacao}}\" (9pt);\n- Linha 6 (Papel: GroupFooter 2 - Agencias): mesclada nas 6 colunas, texto \"Subtotal {{Agencia}}: {{QtdAgencia}} lançamentos — {{SaldoAgencia}}\" (negrito);\n- Linha 7 (Papel: GroupFooter 1 - Regioes): mesclada nas 6 colunas, texto \"Subtotal {{Regiao}}: {{QtdRegiao}} lançamentos — {{SaldoRegiao}}\" (negrito);\n- Linha 8 (Linha estendida do GroupFooter 1 / extendsRow 7): mesclada nas 6 colunas, contendo uma tabela estática de 1 linha e 2 colunas com dois gráficos de pizza:\n  • Coluna 0: Gráfico de pizza com largura de 6.48 cm, título \"Receitas\", fonte \"Mix\", categoria \"AgenciaGrafico\", série de campo \"Receita\" (cor #4472c4);\n  • Coluna 1: Gráfico de pizza com largura de 6.48 cm, título \"Custos\", fonte \"Mix\", categoria \"AgenciaGrafico\", série de campo \"Custo\" (cor #4472c4);\n- Linha 9 (Papel: TableFooter): mesclada nas 6 colunas, texto \"TOTAL GERAL: {{QtdGeral}} lançamentos — {{SaldoGeral}}\" (negrito);\n- Linha 10 (Linha estendida do TableFooter / extendsRow 9): mesclada nas 6 colunas, texto \"Fim do relatório • {{Periodo}}\" (9pt).",
+    "StartedAt": "2026-12-16T17:17:46.350Z",
+    "Result": null
+  },
+  {
+    "Id": "ea49c726-d106-4fe7-9ab5-31b0a8ad0ff3",
+    "Command": "Gere um relatório completo com dados fictícios, criando os dados e o documento do zero.\n\nCrie uma planilha de dados com uma aba chamada \"Mix\" contendo 8 registros fictícios e os seguintes campos: \"Periodo\" (geral, valor fixo \"01/2025 a 03/2025\"), \"Regiao\" (geral, ex.: Sudeste), \"Agencia\" (geral, ex.: Agência Centro, Agência Paulista), \"AgenciaGrafico\" (geral), \"Codigo\" (geral, ex.: LNC-101), \"Data\" (data dd/mm/yyyy), \"Produto\" (geral), \"Receita\" (moeda R$ #,##0.00), \"Custo\" (moeda R$ #,##0.00), \"Saldo\" (moeda R$ #,##0.00), \"Interno\" (geral, ex.: INT-01) e \"Observacao\" (geral).\n\nConfigure a estrutura de dados com:\n- Campo raiz (rootFields): \"Periodo\";\n- Agrupamentos hierárquicos: grupo \"Regioes\" pelo campo \"Regiao\", com subtotais \"SubtotalRegiao\" calculando \"QtdRegiao\" (contagem de Codigo) e \"SaldoRegiao\" (soma de Saldo); seguido do subgrupo \"Agencias\" pelo campo \"Agencia\", com subtotais \"SubtotalAgencia\" calculando \"QtdAgencia\" (contagem de Codigo) e \"SaldoAgencia\" (soma de Saldo);\n- Detalhe (detail): \"Lancamentos\" com os campos \"Codigo\", \"Data\", \"Produto\", \"Receita\", \"Saldo\", \"Interno\" e \"Observacao\";\n- Totais gerais (\"TotalGeral\"): \"QtdGeral\" (contagem de Codigo) e \"SaldoGeral\" (soma de Saldo);\n- Gráficos do plano: fonte \"Mix\" no caminho [\"Regioes\"] agrupado por \"AgenciaGrafico\" com métricas de soma de \"Receita\" e soma de \"Custo\".\n\nConfigure o documento em papel A4, orientação retrato e margens de 2,54 cm (todas as direções).\n\nNo Cabeçalho da página insira o texto:\n- \"HOMOLOGAÇÃO WORDEX  •  01 Grupos Paginacao\" (estilo: negrito, cor rgb(23, 54, 93), tamanho 10pt).\n\nNo Rodapé da página insira o texto alinhado à direita (9pt):\n- \"Dados fictícios • {{@Date}} • Página {{@PageNumber}} de {{@PageCount}}\".\n\nNo Corpo da página, crie uma tabela dinâmica vinculada ao caminho [\"Regioes\", \"Agencias\", \"Lancamentos\"] com 11 linhas e 6 colunas, configurada com a coluna 5 oculta (visibilidade das colunas: colunas 0 a 4 visíveis, coluna 5 oculta):\n- Linha 0 (Papel: TableHeader): mesclada nas 6 colunas, texto \"MOVIMENTO ANALÍTICO • {{Periodo}}\" (negrito, 13pt);\n- Linha 1 (Papel: TableHeader): cabeçalhos das colunas (negrito, 9pt) com os textos nas colunas 0 a 5 respectivamente: \"Código\", \"Data\", \"Produto\", \"Receita\", \"Saldo\", \"Interno\";\n- Linha 2 (Papel: GroupHeader 1 - Regioes): mesclada nas 6 colunas, texto \"REGIÃO: {{Regiao}}\" (negrito);\n- Linha 3 (Papel: GroupHeader 2 - Agencias): mesclada nas 6 colunas, texto \"UNIDADE: {{Agencia}}\" (negrito);\n- Linha 4 (Papel: Detail): colunas normais (9pt), com os campos:\n  • Coluna 0: \"{{Codigo}}\"\n  • Coluna 1: \"{{Data}}\"\n  • Coluna 2: \"{{Produto}}\"\n  • Coluna 3: \"{{Receita}}\" (alinhado à direita)\n  • Coluna 4: \"{{Saldo}}\" (alinhado à direita)\n  • Coluna 5: \"{{Interno}}\"\n- Linha 5 (Linha estendida do detalhe / extendsRow 4): mesclada nas 6 colunas, texto \"Complemento {{Codigo}} — {{Observacao}}\" (9pt);\n- Linha 6 (Papel: GroupFooter 2 - Agencias): mesclada nas 6 colunas, texto \"Subtotal {{Agencia}}: {{QtdAgencia}} lançamentos — {{SaldoAgencia}}\" (negrito);\n- Linha 7 (Papel: GroupFooter 1 - Regioes): mesclada nas 6 colunas, texto \"Subtotal {{Regiao}}: {{QtdRegiao}} lançamentos — {{SaldoRegiao}}\" (negrito);\n- Linha 8 (Linha estendida do GroupFooter 1 / extendsRow 7): mesclada nas 6 colunas, contendo uma tabela estática de 1 linha e 2 colunas com dois gráficos de pizza:\n  • Coluna 0: Gráfico de pizza com largura de 6.48 cm, título \"Receitas\", fonte \"Mix\", categoria \"AgenciaGrafico\", série de campo \"Receita\" (cor #4472c4);\n  • Coluna 1: Gráfico de pizza com largura de 6.48 cm, título \"Custos\", fonte \"Mix\", categoria \"AgenciaGrafico\", série de campo \"Custo\" (cor #4472c4);\n- Linha 9 (Papel: TableFooter): mesclada nas 6 colunas, texto \"TOTAL GERAL: {{QtdGeral}} lançamentos — {{SaldoGeral}}\" (negrito);\n- Linha 10 (Linha estendida do TableFooter / extendsRow 9): mesclada nas 6 colunas, texto \"Fim do relatório • {{Periodo}}\" (9pt).",
+    "StartedAt": "2026-12-16T17:15:39.326Z",
+    "Result": null
+  },
+  {
+    "Id": "e72d03ff-ce26-4abd-aa93-4ff8781e8a03",
+    "Command": "Gere um relatório completo com dados fictícios, criando os dados e o documento do zero.\n\nCrie uma planilha de dados com uma aba chamada \"Mix\" contendo 8 registros fictícios e os seguintes campos: \"Periodo\" (geral, valor fixo \"01/2025 a 03/2025\"), \"Regiao\" (geral, ex.: Sudeste), \"Agencia\" (geral, ex.: Agência Centro, Agência Paulista), \"AgenciaGrafico\" (geral), \"Codigo\" (geral, ex.: LNC-101), \"Data\" (data dd/mm/yyyy), \"Produto\" (geral), \"Receita\" (moeda R$ #,##0.00), \"Custo\" (moeda R$ #,##0.00), \"Saldo\" (moeda R$ #,##0.00), \"Interno\" (geral, ex.: INT-01) e \"Observacao\" (geral).\n\nConfigure a estrutura de dados com:\n- Campo raiz (rootFields): \"Periodo\";\n- Agrupamentos hierárquicos: grupo \"Regioes\" pelo campo \"Regiao\", com subtotais \"SubtotalRegiao\" calculando \"QtdRegiao\" (contagem de Codigo) e \"SaldoRegiao\" (soma de Saldo); seguido do subgrupo \"Agencias\" pelo campo \"Agencia\", com subtotais \"SubtotalAgencia\" calculando \"QtdAgencia\" (contagem de Codigo) e \"SaldoAgencia\" (soma de Saldo);\n- Detalhe (detail): \"Lancamentos\" com os campos \"Codigo\", \"Data\", \"Produto\", \"Receita\", \"Saldo\", \"Interno\" e \"Observacao\";\n- Totais gerais (\"TotalGeral\"): \"QtdGeral\" (contagem de Codigo) e \"SaldoGeral\" (soma de Saldo);\n- Gráficos do plano: fonte \"Mix\" no caminho [\"Regioes\"] agrupado por \"AgenciaGrafico\" com métricas de soma de \"Receita\" e soma de \"Custo\".\n\nConfigure o documento em papel A4, orientação retrato e margens de 2,54 cm (todas as direções).\n\nNo Cabeçalho da página insira o texto:\n- \"HOMOLOGAÇÃO WORDEX  •  01 Grupos Paginacao\" (estilo: negrito, cor rgb(23, 54, 93), tamanho 10pt).\n\nNo Rodapé da página insira o texto alinhado à direita (9pt):\n- \"Dados fictícios • {{@Date}} • Página {{@PageNumber}} de {{@PageCount}}\".\n\nNo Corpo da página, crie uma tabela dinâmica vinculada ao caminho [\"Regioes\", \"Agencias\", \"Lancamentos\"] com 11 linhas e 6 colunas, configurada com a coluna 5 oculta (visibilidade das colunas: colunas 0 a 4 visíveis, coluna 5 oculta):\n- Linha 0 (Papel: TableHeader): mesclada nas 6 colunas, texto \"MOVIMENTO ANALÍTICO • {{Periodo}}\" (negrito, 13pt);\n- Linha 1 (Papel: TableHeader): cabeçalhos das colunas (negrito, 9pt) com os textos nas colunas 0 a 5 respectivamente: \"Código\", \"Data\", \"Produto\", \"Receita\", \"Saldo\", \"Interno\";\n- Linha 2 (Papel: GroupHeader 1 - Regioes): mesclada nas 6 colunas, texto \"REGIÃO: {{Regiao}}\" (negrito);\n- Linha 3 (Papel: GroupHeader 2 - Agencias): mesclada nas 6 colunas, texto \"UNIDADE: {{Agencia}}\" (negrito);\n- Linha 4 (Papel: Detail): colunas normais (9pt), com os campos:\n  • Coluna 0: \"{{Codigo}}\"\n  • Coluna 1: \"{{Data}}\"\n  • Coluna 2: \"{{Produto}}\"\n  • Coluna 3: \"{{Receita}}\" (alinhado à direita)\n  • Coluna 4: \"{{Saldo}}\" (alinhado à direita)\n  • Coluna 5: \"{{Interno}}\"\n- Linha 5 (Linha estendida do detalhe / extendsRow 4): mesclada nas 6 colunas, texto \"Complemento {{Codigo}} — {{Observacao}}\" (9pt);\n- Linha 6 (Papel: GroupFooter 2 - Agencias): mesclada nas 6 colunas, texto \"Subtotal {{Agencia}}: {{QtdAgencia}} lançamentos — {{SaldoAgencia}}\" (negrito);\n- Linha 7 (Papel: GroupFooter 1 - Regioes): mesclada nas 6 colunas, texto \"Subtotal {{Regiao}}: {{QtdRegiao}} lançamentos — {{SaldoRegiao}}\" (negrito);\n- Linha 8 (Linha estendida do GroupFooter 1 / extendsRow 7): mesclada nas 6 colunas, contendo uma tabela estática de 1 linha e 2 colunas com dois gráficos de pizza:\n  • Coluna 0: Gráfico de pizza com largura de 6.48 cm, título \"Receitas\", fonte \"Mix\", categoria \"AgenciaGrafico\", série de campo \"Receita\" (cor #4472c4);\n  • Coluna 1: Gráfico de pizza com largura de 6.48 cm, título \"Custos\", fonte \"Mix\", categoria \"AgenciaGrafico\", série de campo \"Custo\" (cor #4472c4);\n- Linha 9 (Papel: TableFooter): mesclada nas 6 colunas, texto \"TOTAL GERAL: {{QtdGeral}} lançamentos — {{SaldoGeral}}\" (negrito);\n- Linha 10 (Linha estendida do TableFooter / extendsRow 9): mesclada nas 6 colunas, texto \"Fim do relatório • {{Periodo}}\" (9pt).",
+    "StartedAt": "2026-12-16T17:04:16.182Z",
+    "Result": {
+      "Messages": [
+        "Início: 14:04:16",
+        "Consultando a IA…",
+        "Dados fictícios e plano salvos: MixMovimento. Gerando o relatório…",
+        "Planilha gerada e salva: MixMovimento-2.workbook.xlsx.",
+        "Consultas: 4 | Tokens de entrada: 14.087 | Saída: 9.828 | Total do pedido: 23.915 | Total da sessão: 23.915",
+        "Fim: 14:05:20 | Tempo decorrido: 00:01:04"
+      ],
+      "Operations": 1,
+      "Status": "Success",
+      "FinishedAt": "2026-12-16T17:05:20.874Z",
+      "ElapsedSeconds": 64,
+      "Queries": 4,
+      "InputTokens": 14087,
+      "OutputTokens": 9828,
+      "TotalTokens": 23915,
+      "SessionTotalTokens": 23915,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "018f1630-0828-4bbe-bd4e-d63536d6a2c0",
+    "Command": "Gere um relatório completo com dados fictícios, criando os dados e o documento do zero.\n\nCrie uma planilha de dados com uma aba chamada \"Mix\" contendo 8 registros fictícios e os seguintes campos: \"Periodo\" (geral, valor fixo \"01/2025 a 03/2025\"), \"Regiao\" (geral, ex.: Sudeste), \"Agencia\" (geral, ex.: Agência Centro, Agência Paulista), \"AgenciaGrafico\" (geral), \"Codigo\" (geral, ex.: LNC-101), \"Data\" (data dd/mm/yyyy), \"Produto\" (geral), \"Receita\" (moeda R$ #,##0.00), \"Custo\" (moeda R$ #,##0.00), \"Saldo\" (moeda R$ #,##0.00), \"Interno\" (geral, ex.: INT-01) e \"Observacao\" (geral).\n\nConfigure a estrutura de dados com:\n- Campo raiz (rootFields): \"Periodo\";\n- Agrupamentos hierárquicos: grupo \"Regioes\" pelo campo \"Regiao\", com subtotais \"SubtotalRegiao\" calculando \"QtdRegiao\" (contagem de Codigo) e \"SaldoRegiao\" (soma de Saldo); seguido do subgrupo \"Agencias\" pelo campo \"Agencia\", com subtotais \"SubtotalAgencia\" calculando \"QtdAgencia\" (contagem de Codigo) e \"SaldoAgencia\" (soma de Saldo);\n- Detalhe (detail): \"Lancamentos\" com os campos \"Codigo\", \"Data\", \"Produto\", \"Receita\", \"Saldo\", \"Interno\" e \"Observacao\";\n- Totais gerais (\"TotalGeral\"): \"QtdGeral\" (contagem de Codigo) e \"SaldoGeral\" (soma de Saldo);\n- Gráficos do plano: fonte \"Mix\" no caminho [\"Regioes\"] agrupado por \"AgenciaGrafico\" com métricas de soma de \"Receita\" e soma de \"Custo\".\n\nConfigure o documento em papel A4, orientação retrato e margens de 2,54 cm (todas as direções).\n\nNo Cabeçalho da página insira o texto:\n- \"HOMOLOGAÇÃO WORDEX  •  01 Grupos Paginacao\" (estilo: negrito, cor rgb(23, 54, 93), tamanho 10pt).\n\nNo Rodapé da página insira o texto alinhado à direita (9pt):\n- \"Dados fictícios • {{@Date}} • Página {{@PageNumber}} de {{@PageCount}}\".\n\nNo Corpo da página, crie uma tabela dinâmica vinculada ao caminho [\"Regioes\", \"Agencias\", \"Lancamentos\"] com 11 linhas e 6 colunas, configurada com a coluna 5 oculta (visibilidade das colunas: colunas 0 a 4 visíveis, coluna 5 oculta):\n- Linha 0 (Papel: TableHeader): mesclada nas 6 colunas, texto \"MOVIMENTO ANALÍTICO • {{Periodo}}\" (negrito, 13pt);\n- Linha 1 (Papel: TableHeader): cabeçalhos das colunas (negrito, 9pt) com os textos nas colunas 0 a 5 respectivamente: \"Código\", \"Data\", \"Produto\", \"Receita\", \"Saldo\", \"Interno\";\n- Linha 2 (Papel: GroupHeader 1 - Regioes): mesclada nas 6 colunas, texto \"REGIÃO: {{Regiao}}\" (negrito);\n- Linha 3 (Papel: GroupHeader 2 - Agencias): mesclada nas 6 colunas, texto \"UNIDADE: {{Agencia}}\" (negrito);\n- Linha 4 (Papel: Detail): colunas normais (9pt), com os campos:\n  • Coluna 0: \"{{Codigo}}\"\n  • Coluna 1: \"{{Data}}\"\n  • Coluna 2: \"{{Produto}}\"\n  • Coluna 3: \"{{Receita}}\" (alinhado à direita)\n  • Coluna 4: \"{{Saldo}}\" (alinhado à direita)\n  • Coluna 5: \"{{Interno}}\"\n- Linha 5 (Linha estendida do detalhe / extendsRow 4): mesclada nas 6 colunas, texto \"Complemento {{Codigo}} — {{Observacao}}\" (9pt);\n- Linha 6 (Papel: GroupFooter 2 - Agencias): mesclada nas 6 colunas, texto \"Subtotal {{Agencia}}: {{QtdAgencia}} lançamentos — {{SaldoAgencia}}\" (negrito);\n- Linha 7 (Papel: GroupFooter 1 - Regioes): mesclada nas 6 colunas, texto \"Subtotal {{Regiao}}: {{QtdRegiao}} lançamentos — {{SaldoRegiao}}\" (negrito);\n- Linha 8 (Linha estendida do GroupFooter 1 / extendsRow 7): mesclada nas 6 colunas, contendo uma tabela estática de 1 linha e 2 colunas com dois gráficos de pizza:\n  • Coluna 0: Gráfico de pizza com largura de 6.48 cm, título \"Receitas\", fonte \"Mix\", categoria \"AgenciaGrafico\", série de campo \"Receita\" (cor #4472c4);\n  • Coluna 1: Gráfico de pizza com largura de 6.48 cm, título \"Custos\", fonte \"Mix\", categoria \"AgenciaGrafico\", série de campo \"Custo\" (cor #4472c4);\n- Linha 9 (Papel: TableFooter): mesclada nas 6 colunas, texto \"TOTAL GERAL: {{QtdGeral}} lançamentos — {{SaldoGeral}}\" (negrito);\n- Linha 10 (Linha estendida do TableFooter / extendsRow 9): mesclada nas 6 colunas, texto \"Fim do relatório • {{Periodo}}\" (9pt).",
+    "StartedAt": "2026-12-16T17:03:34.747Z",
+    "Result": {
+      "Status": "Success",
+      "Messages": [
+        "Comando de reprodução gerado automaticamente pela IA para o relatório teste100. Ainda não executado."
+      ],
+      "FinishedAt": "2026-12-16T17:03:34.747Z",
+      "ElapsedSeconds": 0,
+      "Operations": 0,
+      "Queries": 0,
+      "InputTokens": 0,
+      "OutputTokens": 0,
+      "TotalTokens": 0,
+      "SessionTotalTokens": 0,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "65128f7a-e89c-498d-b511-b15314ebd935",
+    "Command": "Gere um relatório completo com dados fictícios, criando os dados e o documento do zero.\n\nGere um relatório completo com dados fictícios, criando os dados e o documento do zero. Crie uma planilha com a aba \"Dados\" contendo exatamente 1 registro e as colunas de texto \"Nome\", \"Endereco\", \"lugar\", \"bebida\" e \"coisa\" (exemplo: Nome: \"Carlos Silva\", Endereco: \"Rua das Palmeiras, 100\", lugar: \"barco\", bebida: \"refrigerante\", coisa: \"conchinhas\"). Na estruturação dos dados, defina a aba \"Dados\" com os campos raiz Nome, Endereco, lugar, bebida e coisa, e uma coleção de detalhe chamada \"Detail\" com esses mesmos campos, sem agrupamentos, totais ou gráficos. Configure a página em formato A4, orientação retrato, com margens de 2,54 cm (superior, inferior, esquerda e direita). Deixe o cabeçalho e o rodapé vazios. No corpo do documento, adicione um elemento de texto formatado com fonte Calibri (ou Arial), tamanho 11pt e espaçamento entre linhas de 1.25, contendo o seguinte conteúdo literal com macros: \"Caro senhor {{Nome}}\\n\\nFui ao seu endereço {{Endereco}}Portanto, vá tomar no {{lugar}}e depois encha a cara com {{bebida}}e mais tarde vá catar {{coisa}}\".",
+    "StartedAt": "2026-12-16T16:20:08.926Z",
+    "Result": {
+      "Messages": [
+        "Início: 13:20:08",
+        "Consultando a IA…",
+        "Dados estruturados conforme o pedido. Gerando o relatório…",
+        "O documento já está configurado com a formatação solicitada (A4, orientação retrato, margens de 2,54 cm, cabeçalho e rodapé vazios) e o corpo já contém o texto com as macros de acordo com o modelo de dados atualizado.",
+        "Consultas: 2 | Tokens de entrada: 7.535 | Saída: 1.169 | Total do pedido: 8.704 | Total da sessão: 8.704",
+        "Fim: 13:20:18 | Tempo decorrido: 00:00:09"
+      ],
+      "Operations": 0,
+      "Status": "Success",
+      "FinishedAt": "2026-12-16T16:20:18.925Z",
+      "ElapsedSeconds": 9,
+      "Queries": 2,
+      "InputTokens": 7535,
+      "OutputTokens": 1169,
+      "TotalTokens": 8704,
+      "SessionTotalTokens": 8704,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "acc1be31-7929-483c-96bb-de55bfef81af",
+    "Command": "Gere um relatório completo com dados fictícios, criando os dados e o documento do zero.\n\nGere um relatório completo com dados fictícios, criando os dados e o documento do zero. Crie uma planilha com a aba \"Dados\" contendo exatamente 1 registro e as colunas de texto \"Nome\", \"Endereco\", \"lugar\", \"bebida\" e \"coisa\" (exemplo: Nome: \"Carlos Silva\", Endereco: \"Rua das Palmeiras, 100\", lugar: \"barco\", bebida: \"refrigerante\", coisa: \"conchinhas\"). Na estruturação dos dados, defina a aba \"Dados\" com os campos raiz Nome, Endereco, lugar, bebida e coisa, e uma coleção de detalhe chamada \"Detail\" com esses mesmos campos, sem agrupamentos, totais ou gráficos. Configure a página em formato A4, orientação retrato, com margens de 2,54 cm (superior, inferior, esquerda e direita). Deixe o cabeçalho e o rodapé vazios. No corpo do documento, adicione um elemento de texto formatado com fonte Calibri (ou Arial), tamanho 11pt e espaçamento entre linhas de 1.25, contendo o seguinte conteúdo literal com macros: \"Caro senhor {{Nome}}\\n\\nFui ao seu endereço {{Endereco}}Portanto, vá tomar no {{lugar}}e depois encha a cara com {{bebida}}e mais tarde vá catar {{coisa}}\".",
+    "StartedAt": "2026-12-16T16:17:12.822Z",
+    "Result": {
+      "Status": "Success",
+      "Messages": [
+        "Comando de reprodução gerado automaticamente pela IA para o relatório teste5. Ainda não executado."
+      ],
+      "FinishedAt": "2026-12-16T16:17:12.822Z",
+      "ElapsedSeconds": 0,
+      "Operations": 0,
+      "Queries": 0,
+      "InputTokens": 0,
+      "OutputTokens": 0,
+      "TotalTokens": 0,
+      "SessionTotalTokens": 0,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "4d216193-3c82-4a7e-b64f-e2ed7d67f2a7",
+    "Command": "Importe a planilha Vendas_Comercial.workbook.xlsx gerando um relatório de vendas utilizando os dados das três abas da planilha carregada: Clientes, Produtos e Vendas.\n\nRelacione as vendas aos respectivos clientes e produtos por meio de seus códigos.\n\nAgrupe as vendas por cliente e categoria de produto.\n\nApresente nos detalhes a data da venda, o nome do produto, a quantidade, o preço unitário e o valor total.\n\nApresente subtotais por categoria, subtotais por cliente e total geral.\n\nInclua um gráfico de barras horizontais com o faturamento por cliente e um gráfico de pizza com o faturamento por categoria de produto.\n\nNo cabeçalho, coloque o título \"RELATÓRIO COMERCIAL DE VENDAS\", centralizado, em negrito e azul-escuro.\n\nNo rodapé, coloque a numeração das páginas.\n\nFormate os valores monetários em reais.\n\nUtilize exclusivamente os dados existentes na planilha. Não invente dados.",
+    "StartedAt": "2026-12-16T14:27:32.032Z",
+    "Result": {
+      "Messages": [
+        "Início: 11:27:32",
+        "Consultando a IA…",
+        "Importando Vendas_Comercial.workbook.xlsx conforme o pedido…",
+        "Novo Plan e Dataset preparados: Vendas_Comercial. Gerando o Template…",
+        "Importação concluída. Template e Report salvos: Vendas_Comercial.",
+        "Consultas: 2 | Tokens de entrada: 8.650 | Saída: 4.626 | Total do pedido: 13.276 | Total da sessão: 13.276",
+        "Fim: 11:28:05 | Tempo decorrido: 00:00:33"
+      ],
+      "Operations": 6,
+      "Status": "Success",
+      "FinishedAt": "2026-12-16T14:28:05.593Z",
+      "ElapsedSeconds": 33,
+      "Queries": 2,
+      "InputTokens": 8650,
+      "OutputTokens": 4626,
+      "TotalTokens": 13276,
+      "SessionTotalTokens": 13276,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "79ffb5fc-dbbc-4efe-8741-0bddd61f9bad",
+    "Command": "Importe a planilha Vendas.workbook.xlsx gerando um relatório de vendas utilizando os dados das três abas da planilha carregada: Clientes, Produtos e Vendas.\n\nRelacione as vendas aos respectivos clientes e produtos por meio de seus códigos.\n\nAgrupe as vendas por cliente e categoria de produto.\n\nApresente nos detalhes a data da venda, o nome do produto, a quantidade, o preço unitário e o valor total.\n\nApresente subtotais por categoria, subtotais por cliente e total geral.\n\nInclua um gráfico de barras horizontais com o faturamento por cliente e um gráfico de pizza com o faturamento por categoria de produto.\n\nNo cabeçalho, coloque o título \"RELATÓRIO COMERCIAL DE VENDAS\", centralizado, em negrito e azul-escuro.\n\nNo rodapé, coloque a numeração das páginas.\n\nFormate os valores monetários em reais.\n\nUtilize exclusivamente os dados existentes na planilha. Não invente dados.",
+    "StartedAt": "2026-12-16T14:26:33.841Z",
+    "Result": {
+      "Messages": [
+        "Início: 11:26:33",
+        "Consultando a IA…",
+        "Erro: A planilha indicada no comando não foi encontrada em work/workbooks. Verifique o nome do arquivo.",
+        "Consultas: 0 | Tokens de entrada: 0 | Saída: 0 | Total do pedido: 0 | Total da sessão: 0",
+        "Fim: 11:26:33 | Tempo decorrido: 00:00:00"
+      ],
+      "Operations": 0,
+      "Status": "Error",
+      "FinishedAt": "2026-12-16T14:26:33.901Z",
+      "ElapsedSeconds": 0,
+      "Queries": 0,
+      "InputTokens": 0,
+      "OutputTokens": 0,
+      "TotalTokens": 0,
+      "SessionTotalTokens": 0,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "1343fde3-0614-4aca-be8a-35115b4d2b17",
+    "Command": "Gere um relatório de vendas utilizando os dados das três abas da planilha carregada: Clientes, Produtos e Vendas.\n\nRelacione as vendas aos respectivos clientes e produtos por meio de seus códigos.\n\nAgrupe as vendas por cliente e categoria de produto.\n\nApresente nos detalhes a data da venda, o nome do produto, a quantidade, o preço unitário e o valor total.\n\nApresente subtotais por categoria, subtotais por cliente e total geral.\n\nInclua um gráfico de barras horizontais com o faturamento por cliente e um gráfico de pizza com o faturamento por categoria de produto.\n\nNo cabeçalho, coloque o título \"RELATÓRIO COMERCIAL DE VENDAS\", centralizado, em negrito e azul-escuro.\n\nNo rodapé, coloque a numeração das páginas.\n\nFormate os valores monetários em reais.\n\nUtilize exclusivamente os dados existentes na planilha. Não invente dados.",
+    "StartedAt": "2026-12-16T14:18:11.376Z",
+    "Result": null
+  },
+  {
+    "Id": "bd295ec7-838d-49c5-8b33-910f3be4e251",
+    "Command": "Importe a planilha Vendas.workbook.xlsx gerando um relatório de vendas utilizando os dados das três abas da planilha carregada: Clientes, Produtos e Vendas.\n\nRelacione as vendas aos respectivos clientes e produtos por meio de seus códigos.\n\nAgrupe as vendas por cliente e categoria de produto.\n\nApresente nos detalhes a data da venda, o nome do produto, a quantidade, o preço unitário e o valor total.\n\nApresente subtotais por categoria, subtotais por cliente e total geral.\n\nInclua um gráfico de barras horizontais com o faturamento por cliente e um gráfico de pizza com o faturamento por categoria de produto.\n\nNo cabeçalho, coloque o título \"RELATÓRIO COMERCIAL DE VENDAS\", centralizado, em negrito e azul-escuro.\n\nNo rodapé, coloque a numeração das páginas.\n\nFormate os valores monetários em reais.\n\nUtilize exclusivamente os dados existentes na planilha. Não invente dados.",
+    "StartedAt": "2026-12-16T14:17:11.591Z",
+    "Result": {
+      "Messages": [
+        "Início: 11:17:11",
+        "Consultando a IA…",
+        "A planilha 'Vendas.workbook.xlsx' não está carregada no aplicativo (jsonLoaded é falso) e não há operação disponível para importar arquivos externos diretamente pelo chat. Por favor, carregue a planilha no Wordex para disponibilizar as fontes de dados necessárias para a criação do relatório e dos gráficos.",
+        "Consultas: 1 | Tokens de entrada: 4.003 | Saída: 834 | Total do pedido: 4.837 | Total da sessão: 16.178",
+        "Fim: 11:17:18 | Tempo decorrido: 00:00:07"
+      ],
+      "Operations": 0,
+      "Status": "Success",
+      "FinishedAt": "2026-12-16T14:17:18.911Z",
+      "ElapsedSeconds": 7,
+      "Queries": 1,
+      "InputTokens": 4003,
+      "OutputTokens": 834,
+      "TotalTokens": 4837,
+      "SessionTotalTokens": 16178,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
+    "Id": "3b996a85-7428-4528-ba32-4a57d77ce4ed",
+    "Command": "Importe a planilha Vendas.workbook.xlsx gerando um relatório de vendas utilizando os dados das três abas da planilha carregada: Clientes, Produtos e Vendas.\n\nRelacione as vendas aos respectivos clientes e produtos por meio de seus códigos.\n\nAgrupe as vendas por cliente e categoria de produto.\n\nApresente nos detalhes a data da venda, o nome do produto, a quantidade, o preço unitário e o valor total.\n\nApresente subtotais por categoria, subtotais por cliente e total geral.\n\nInclua um gráfico de barras horizontais com o faturamento por cliente e um gráfico de pizza com o faturamento por categoria de produto.\n\nNo cabeçalho, coloque o título \"RELATÓRIO COMERCIAL DE VENDAS\", centralizado, em negrito e azul-escuro.\n\nNo rodapé, coloque a numeração das páginas.\n\nFormate os valores monetários em reais.\n\nUtilize exclusivamente os dados existentes na planilha. Não invente dados.",
+    "StartedAt": "2026-12-16T14:16:07.736Z",
+    "Result": {
+      "Messages": [
+        "Início: 11:16:07",
+        "Consultando a IA…",
+        "Não é possível importar arquivos externos ou planilhas diretamente através do chat. O dataset atualmente carregado é \"TESTE_01_Grupos_Paginacao.dataset.json\", que não contém as informações da planilha \"Vendas.workbook.xlsx\" (abas Clientes, Produtos e Vendas). Por favor, realize a importação da planilha pela interface do Wordex para disponibilizar seus dados no contexto do relatório antes de solicitar a geração da estrutura.",
+        "Consultas: 1 | Tokens de entrada: 10.660 | Saída: 681 | Total do pedido: 11.341 | Total da sessão: 11.341",
+        "Fim: 11:16:13 | Tempo decorrido: 00:00:05"
+      ],
+      "Operations": 0,
+      "Status": "Success",
+      "FinishedAt": "2026-12-16T14:16:13.686Z",
+      "ElapsedSeconds": 5,
+      "Queries": 1,
+      "InputTokens": 10660,
+      "OutputTokens": 681,
+      "TotalTokens": 11341,
+      "SessionTotalTokens": 11341,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
     "Id": "ce479a4b-114f-428f-bad6-217a8c763f36",
     "Command": "Gere um relatório de vendas utilizando os dados das três abas da planilha carregada: Clientes, Produtos e Vendas.\n\nRelacione as vendas aos respectivos clientes e produtos por meio de seus códigos.\n\nAgrupe as vendas por cliente e categoria de produto.\n\nApresente nos detalhes a data da venda, o nome do produto, a quantidade, o preço unitário e o valor total.\n\nApresente subtotais por categoria, subtotais por cliente e total geral.\n\nInclua um gráfico de barras horizontais com o faturamento por cliente e um gráfico de pizza com o faturamento por categoria de produto.\n\nNo cabeçalho, coloque o título \"RELATÓRIO COMERCIAL DE VENDAS\", centralizado, em negrito e azul-escuro.\n\nNo rodapé, coloque a numeração das páginas.\n\nFormate os valores monetários em reais.\n\nUtilize exclusivamente os dados existentes na planilha. Não invente dados.",
     "StartedAt": "2026-12-15T00:37:33.311Z",

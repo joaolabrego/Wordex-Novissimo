@@ -1,0 +1,8 @@
+{
+  "name": "wordex-local",
+  "private": true,
+  "version": "3.92.0",
+  "dependencies": {
+    "playwright-core": "^1.57.0"
+  }
+}

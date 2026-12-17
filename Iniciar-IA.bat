@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-title WORDEX - Servidor de IA
+title WORDEX - Servidor PDF e IA
 where node.exe >nul 2>nul
 if errorlevel 1 (
     echo Node.js nao encontrado no PATH.

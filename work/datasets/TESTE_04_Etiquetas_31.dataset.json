@@ -1,0 +1,815 @@
+[
+  {
+    "Destinatarios": {
+      "Kind": "details",
+      "Items": [
+        {
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Destinatário de Teste 01"
+          },
+          "Endereco": {
+            "Alignment": "left",
+            "Value": "Rua Exemplo, 101"
+          },
+          "Complemento": {
+            "Alignment": "left",
+            "Value": "Sala 01"
+          },
+          "CidadeUF": {
+            "Alignment": "left",
+            "Value": "Barueri – SP"
+          },
+          "CEP": {
+            "Alignment": "left",
+            "Value": "00000-001"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "CX-0001"
+          }
+        },
+        {
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Destinatário de Teste 02"
+          },
+          "Endereco": {
+            "Alignment": "left",
+            "Value": "Rua Exemplo, 102"
+          },
+          "Complemento": {
+            "Alignment": "left",
+            "Value": "Sala 02"
+          },
+          "CidadeUF": {
+            "Alignment": "left",
+            "Value": "Barueri – SP"
+          },
+          "CEP": {
+            "Alignment": "left",
+            "Value": "00000-002"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "CX-0002"
+          }
+        },
+        {
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Destinatário de Teste 03"
+          },
+          "Endereco": {
+            "Alignment": "left",
+            "Value": "Rua Exemplo, 103"
+          },
+          "Complemento": {
+            "Alignment": "left",
+            "Value": "Sala 03"
+          },
+          "CidadeUF": {
+            "Alignment": "left",
+            "Value": "Barueri – SP"
+          },
+          "CEP": {
+            "Alignment": "left",
+            "Value": "00000-003"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "CX-0003"
+          }
+        },
+        {
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Destinatário de Teste 04"
+          },
+          "Endereco": {
+            "Alignment": "left",
+            "Value": "Rua Exemplo, 104"
+          },
+          "Complemento": {
+            "Alignment": "left",
+            "Value": "Sala 04"
+          },
+          "CidadeUF": {
+            "Alignment": "left",
+            "Value": "Barueri – SP"
+          },
+          "CEP": {
+            "Alignment": "left",
+            "Value": "00000-004"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "CX-0004"
+          }
+        },
+        {
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Destinatário de Teste 05"
+          },
+          "Endereco": {
+            "Alignment": "left",
+            "Value": "Rua Exemplo, 105"
+          },
+          "Complemento": {
+            "Alignment": "left",
+            "Value": "Sala 05"
+          },
+          "CidadeUF": {
+            "Alignment": "left",
+            "Value": "Barueri – SP"
+          },
+          "CEP": {
+            "Alignment": "left",
+            "Value": "00000-005"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "CX-0005"
+          }
+        },
+        {
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Destinatário de Teste 06"
+          },
+          "Endereco": {
+            "Alignment": "left",
+            "Value": "Rua Exemplo, 106"
+          },
+          "Complemento": {
+            "Alignment": "left",
+            "Value": "Sala 06"
+          },
+          "CidadeUF": {
+            "Alignment": "left",
+            "Value": "Barueri – SP"
+          },
+          "CEP": {
+            "Alignment": "left",
+            "Value": "00000-006"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "CX-0006"
+          }
+        },
+        {
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Destinatário de Teste 07"
+          },
+          "Endereco": {
+            "Alignment": "left",
+            "Value": "Rua Exemplo, 107"
+          },
+          "Complemento": {
+            "Alignment": "left",
+            "Value": "Sala 07"
+          },
+          "CidadeUF": {
+            "Alignment": "left",
+            "Value": "Barueri – SP"
+          },
+          "CEP": {
+            "Alignment": "left",
+            "Value": "00000-007"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "CX-0007"
+          }
+        },
+        {
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Destinatário de Teste 08"
+          },
+          "Endereco": {
+            "Alignment": "left",
+            "Value": "Rua Exemplo, 108"
+          },
+          "Complemento": {
+            "Alignment": "left",
+            "Value": "Sala 08"
+          },
+          "CidadeUF": {
+            "Alignment": "left",
+            "Value": "Barueri – SP"
+          },
+          "CEP": {
+            "Alignment": "left",
+            "Value": "00000-008"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "CX-0008"
+          }
+        },
+        {
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Destinatário de Teste 09"
+          },
+          "Endereco": {
+            "Alignment": "left",
+            "Value": "Rua Exemplo, 109"
+          },
+          "Complemento": {
+            "Alignment": "left",
+            "Value": "Sala 09"
+          },
+          "CidadeUF": {
+            "Alignment": "left",
+            "Value": "Barueri – SP"
+          },
+          "CEP": {
+            "Alignment": "left",
+            "Value": "00000-009"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "CX-0009"
+          }
+        },
+        {
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Destinatário de Teste 10"
+          },
+          "Endereco": {
+            "Alignment": "left",
+            "Value": "Rua Exemplo, 110"
+          },
+          "Complemento": {
+            "Alignment": "left",
+            "Value": "Sala 10"
+          },
+          "CidadeUF": {
+            "Alignment": "left",
+            "Value": "Barueri – SP"
+          },
+          "CEP": {
+            "Alignment": "left",
+            "Value": "00000-010"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "CX-0010"
+          }
+        },
+        {
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Destinatário de Teste 11"
+          },
+          "Endereco": {
+            "Alignment": "left",
+            "Value": "Rua Exemplo, 111"
+          },
+          "Complemento": {
+            "Alignment": "left",
+            "Value": "Sala 11"
+          },
+          "CidadeUF": {
+            "Alignment": "left",
+            "Value": "Barueri – SP"
+          },
+          "CEP": {
+            "Alignment": "left",
+            "Value": "00000-011"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "CX-0011"
+          }
+        },
+        {
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Destinatário de Teste 12"
+          },
+          "Endereco": {
+            "Alignment": "left",
+            "Value": "Rua Exemplo, 112"
+          },
+          "Complemento": {
+            "Alignment": "left",
+            "Value": "Sala 12"
+          },
+          "CidadeUF": {
+            "Alignment": "left",
+            "Value": "Barueri – SP"
+          },
+          "CEP": {
+            "Alignment": "left",
+            "Value": "00000-012"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "CX-0012"
+          }
+        },
+        {
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Destinatário de Teste 13"
+          },
+          "Endereco": {
+            "Alignment": "left",
+            "Value": "Rua Exemplo, 113"
+          },
+          "Complemento": {
+            "Alignment": "left",
+            "Value": "Sala 13"
+          },
+          "CidadeUF": {
+            "Alignment": "left",
+            "Value": "Barueri – SP"
+          },
+          "CEP": {
+            "Alignment": "left",
+            "Value": "00000-013"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "CX-0013"
+          }
+        },
+        {
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Destinatário de Teste 14"
+          },
+          "Endereco": {
+            "Alignment": "left",
+            "Value": "Rua Exemplo, 114"
+          },
+          "Complemento": {
+            "Alignment": "left",
+            "Value": "Sala 14"
+          },
+          "CidadeUF": {
+            "Alignment": "left",
+            "Value": "Barueri – SP"
+          },
+          "CEP": {
+            "Alignment": "left",
+            "Value": "00000-014"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "CX-0014"
+          }
+        },
+        {
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Destinatário de Teste 15"
+          },
+          "Endereco": {
+            "Alignment": "left",
+            "Value": "Rua Exemplo, 115"
+          },
+          "Complemento": {
+            "Alignment": "left",
+            "Value": "Sala 15"
+          },
+          "CidadeUF": {
+            "Alignment": "left",
+            "Value": "Barueri – SP"
+          },
+          "CEP": {
+            "Alignment": "left",
+            "Value": "00000-015"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "CX-0015"
+          }
+        },
+        {
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Destinatário de Teste 16"
+          },
+          "Endereco": {
+            "Alignment": "left",
+            "Value": "Rua Exemplo, 116"
+          },
+          "Complemento": {
+            "Alignment": "left",
+            "Value": "Sala 16"
+          },
+          "CidadeUF": {
+            "Alignment": "left",
+            "Value": "Barueri – SP"
+          },
+          "CEP": {
+            "Alignment": "left",
+            "Value": "00000-016"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "CX-0016"
+          }
+        },
+        {
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Destinatário de Teste 17"
+          },
+          "Endereco": {
+            "Alignment": "left",
+            "Value": "Rua Exemplo, 117"
+          },
+          "Complemento": {
+            "Alignment": "left",
+            "Value": "Sala 17"
+          },
+          "CidadeUF": {
+            "Alignment": "left",
+            "Value": "Barueri – SP"
+          },
+          "CEP": {
+            "Alignment": "left",
+            "Value": "00000-017"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "CX-0017"
+          }
+        },
+        {
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Destinatário de Teste 18"
+          },
+          "Endereco": {
+            "Alignment": "left",
+            "Value": "Rua Exemplo, 118"
+          },
+          "Complemento": {
+            "Alignment": "left",
+            "Value": "Sala 18"
+          },
+          "CidadeUF": {
+            "Alignment": "left",
+            "Value": "Barueri – SP"
+          },
+          "CEP": {
+            "Alignment": "left",
+            "Value": "00000-018"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "CX-0018"
+          }
+        },
+        {
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Destinatário de Teste 19"
+          },
+          "Endereco": {
+            "Alignment": "left",
+            "Value": "Rua Exemplo, 119"
+          },
+          "Complemento": {
+            "Alignment": "left",
+            "Value": "Sala 19"
+          },
+          "CidadeUF": {
+            "Alignment": "left",
+            "Value": "Barueri – SP"
+          },
+          "CEP": {
+            "Alignment": "left",
+            "Value": "00000-019"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "CX-0019"
+          }
+        },
+        {
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Destinatário de Teste 20"
+          },
+          "Endereco": {
+            "Alignment": "left",
+            "Value": "Rua Exemplo, 120"
+          },
+          "Complemento": {
+            "Alignment": "left",
+            "Value": "Sala 20"
+          },
+          "CidadeUF": {
+            "Alignment": "left",
+            "Value": "Barueri – SP"
+          },
+          "CEP": {
+            "Alignment": "left",
+            "Value": "00000-020"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "CX-0020"
+          }
+        },
+        {
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Destinatário de Teste 21"
+          },
+          "Endereco": {
+            "Alignment": "left",
+            "Value": "Rua Exemplo, 121"
+          },
+          "Complemento": {
+            "Alignment": "left",
+            "Value": "Sala 21"
+          },
+          "CidadeUF": {
+            "Alignment": "left",
+            "Value": "Barueri – SP"
+          },
+          "CEP": {
+            "Alignment": "left",
+            "Value": "00000-021"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "CX-0021"
+          }
+        },
+        {
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Destinatário de Teste 22"
+          },
+          "Endereco": {
+            "Alignment": "left",
+            "Value": "Rua Exemplo, 122"
+          },
+          "Complemento": {
+            "Alignment": "left",
+            "Value": "Sala 22"
+          },
+          "CidadeUF": {
+            "Alignment": "left",
+            "Value": "Barueri – SP"
+          },
+          "CEP": {
+            "Alignment": "left",
+            "Value": "00000-022"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "CX-0022"
+          }
+        },
+        {
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Destinatário de Teste 23"
+          },
+          "Endereco": {
+            "Alignment": "left",
+            "Value": "Rua Exemplo, 123"
+          },
+          "Complemento": {
+            "Alignment": "left",
+            "Value": "Sala 23"
+          },
+          "CidadeUF": {
+            "Alignment": "left",
+            "Value": "Barueri – SP"
+          },
+          "CEP": {
+            "Alignment": "left",
+            "Value": "00000-023"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "CX-0023"
+          }
+        },
+        {
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Destinatário de Teste 24"
+          },
+          "Endereco": {
+            "Alignment": "left",
+            "Value": "Rua Exemplo, 124"
+          },
+          "Complemento": {
+            "Alignment": "left",
+            "Value": "Sala 24"
+          },
+          "CidadeUF": {
+            "Alignment": "left",
+            "Value": "Barueri – SP"
+          },
+          "CEP": {
+            "Alignment": "left",
+            "Value": "00000-024"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "CX-0024"
+          }
+        },
+        {
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Destinatário de Teste 25"
+          },
+          "Endereco": {
+            "Alignment": "left",
+            "Value": "Rua Exemplo, 125"
+          },
+          "Complemento": {
+            "Alignment": "left",
+            "Value": "Sala 25"
+          },
+          "CidadeUF": {
+            "Alignment": "left",
+            "Value": "Barueri – SP"
+          },
+          "CEP": {
+            "Alignment": "left",
+            "Value": "00000-025"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "CX-0025"
+          }
+        },
+        {
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Destinatário de Teste 26"
+          },
+          "Endereco": {
+            "Alignment": "left",
+            "Value": "Rua Exemplo, 126"
+          },
+          "Complemento": {
+            "Alignment": "left",
+            "Value": "Sala 26"
+          },
+          "CidadeUF": {
+            "Alignment": "left",
+            "Value": "Barueri – SP"
+          },
+          "CEP": {
+            "Alignment": "left",
+            "Value": "00000-026"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "CX-0026"
+          }
+        },
+        {
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Destinatário de Teste 27"
+          },
+          "Endereco": {
+            "Alignment": "left",
+            "Value": "Rua Exemplo, 127"
+          },
+          "Complemento": {
+            "Alignment": "left",
+            "Value": "Sala 27"
+          },
+          "CidadeUF": {
+            "Alignment": "left",
+            "Value": "Barueri – SP"
+          },
+          "CEP": {
+            "Alignment": "left",
+            "Value": "00000-027"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "CX-0027"
+          }
+        },
+        {
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Destinatário de Teste 28"
+          },
+          "Endereco": {
+            "Alignment": "left",
+            "Value": "Rua Exemplo, 128"
+          },
+          "Complemento": {
+            "Alignment": "left",
+            "Value": "Sala 28"
+          },
+          "CidadeUF": {
+            "Alignment": "left",
+            "Value": "Barueri – SP"
+          },
+          "CEP": {
+            "Alignment": "left",
+            "Value": "00000-028"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "CX-0028"
+          }
+        },
+        {
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Destinatário de Teste 29"
+          },
+          "Endereco": {
+            "Alignment": "left",
+            "Value": "Rua Exemplo, 129"
+          },
+          "Complemento": {
+            "Alignment": "left",
+            "Value": "Sala 29"
+          },
+          "CidadeUF": {
+            "Alignment": "left",
+            "Value": "Barueri – SP"
+          },
+          "CEP": {
+            "Alignment": "left",
+            "Value": "00000-029"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "CX-0029"
+          }
+        },
+        {
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Destinatário de Teste 30"
+          },
+          "Endereco": {
+            "Alignment": "left",
+            "Value": "Rua Exemplo, 130"
+          },
+          "Complemento": {
+            "Alignment": "left",
+            "Value": "Sala 30"
+          },
+          "CidadeUF": {
+            "Alignment": "left",
+            "Value": "Barueri – SP"
+          },
+          "CEP": {
+            "Alignment": "left",
+            "Value": "00000-030"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "CX-0030"
+          }
+        },
+        {
+          "Nome": {
+            "Alignment": "left",
+            "Value": "Destinatário de Teste 31"
+          },
+          "Endereco": {
+            "Alignment": "left",
+            "Value": "Rua Exemplo, 131"
+          },
+          "Complemento": {
+            "Alignment": "left",
+            "Value": "Sala 31"
+          },
+          "CidadeUF": {
+            "Alignment": "left",
+            "Value": "Barueri – SP"
+          },
+          "CEP": {
+            "Alignment": "left",
+            "Value": "00000-031"
+          },
+          "Codigo": {
+            "Alignment": "left",
+            "Value": "CX-0031"
+          }
+        }
+      ]
+    }
+  }
+]

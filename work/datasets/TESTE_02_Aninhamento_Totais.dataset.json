@@ -1,0 +1,1510 @@
+[
+  {
+    "Referencia": {
+      "Alignment": "left",
+      "Value": "Carteira de teste"
+    },
+    "Clientes": {
+      "Kind": "details",
+      "Items": [
+        {
+          "Cliente": {
+            "Alignment": "left",
+            "Value": "Cliente Fictício 01"
+          },
+          "Documento": {
+            "Alignment": "left",
+            "Value": "DOC-TESTE-001"
+          },
+          "Contratos": {
+            "Kind": "details",
+            "Items": [
+              {
+                "Contrato": {
+                  "Alignment": "left",
+                  "Value": "CT-01-01"
+                },
+                "Modalidade": {
+                  "Alignment": "left",
+                  "Value": "Capital de giro"
+                },
+                "Parcelas": {
+                  "Kind": "details",
+                  "Items": [
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "1",
+                        "RawValue": 1
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/01/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 1.150,00",
+                        "RawValue": 1150
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "2",
+                        "RawValue": 2
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/02/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 1.200,00",
+                        "RawValue": 1200
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "3",
+                        "RawValue": 3
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/03/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 1.250,00",
+                        "RawValue": 1250
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "4",
+                        "RawValue": 4
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/04/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 1.300,00",
+                        "RawValue": 1300
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    }
+                  ]
+                },
+                "SaldoContrato": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 4.900,00",
+                  "RawValue": 4900
+                }
+              },
+              {
+                "Contrato": {
+                  "Alignment": "left",
+                  "Value": "CT-01-02"
+                },
+                "Modalidade": {
+                  "Alignment": "left",
+                  "Value": "Leasing"
+                },
+                "Parcelas": {
+                  "Kind": "details",
+                  "Items": [
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "1",
+                        "RawValue": 1
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/01/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 1.250,00",
+                        "RawValue": 1250
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "2",
+                        "RawValue": 2
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/02/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 1.300,00",
+                        "RawValue": 1300
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "3",
+                        "RawValue": 3
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/03/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 1.350,00",
+                        "RawValue": 1350
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "4",
+                        "RawValue": 4
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/04/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 1.400,00",
+                        "RawValue": 1400
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    }
+                  ]
+                },
+                "SaldoContrato": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 5.300,00",
+                  "RawValue": 5300
+                }
+              },
+              {
+                "Contrato": {
+                  "Alignment": "left",
+                  "Value": "CT-01-03"
+                },
+                "Modalidade": {
+                  "Alignment": "left",
+                  "Value": "Recebíveis"
+                },
+                "Parcelas": {
+                  "Kind": "details",
+                  "Items": [
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "1",
+                        "RawValue": 1
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/01/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 1.350,00",
+                        "RawValue": 1350
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "2",
+                        "RawValue": 2
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/02/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 1.400,00",
+                        "RawValue": 1400
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "3",
+                        "RawValue": 3
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/03/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 1.450,00",
+                        "RawValue": 1450
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "4",
+                        "RawValue": 4
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/04/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 1.500,00",
+                        "RawValue": 1500
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    }
+                  ]
+                },
+                "SaldoContrato": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 5.700,00",
+                  "RawValue": 5700
+                }
+              }
+            ]
+          },
+          "TotaisCliente": {
+            "Kind": "subtotals",
+            "Items": [
+              {
+                "TipoTotal": {
+                  "Alignment": "left",
+                  "Value": "Contratos ativos"
+                },
+                "MedidaTotal": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "3",
+                  "RawValue": 3
+                }
+              },
+              {
+                "TipoTotal": {
+                  "Alignment": "left",
+                  "Value": "Saldo consolidado"
+                },
+                "MedidaTotal": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 15.900,00",
+                  "RawValue": 15900
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Cliente": {
+            "Alignment": "left",
+            "Value": "Cliente Fictício 02"
+          },
+          "Documento": {
+            "Alignment": "left",
+            "Value": "DOC-TESTE-002"
+          },
+          "Contratos": {
+            "Kind": "details",
+            "Items": [
+              {
+                "Contrato": {
+                  "Alignment": "left",
+                  "Value": "CT-02-01"
+                },
+                "Modalidade": {
+                  "Alignment": "left",
+                  "Value": "Capital de giro"
+                },
+                "Parcelas": {
+                  "Kind": "details",
+                  "Items": [
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "1",
+                        "RawValue": 1
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/01/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 2.150,00",
+                        "RawValue": 2150
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "2",
+                        "RawValue": 2
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/02/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 2.200,00",
+                        "RawValue": 2200
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "3",
+                        "RawValue": 3
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/03/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 2.250,00",
+                        "RawValue": 2250
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "4",
+                        "RawValue": 4
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/04/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 2.300,00",
+                        "RawValue": 2300
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    }
+                  ]
+                },
+                "SaldoContrato": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 8.900,00",
+                  "RawValue": 8900
+                }
+              },
+              {
+                "Contrato": {
+                  "Alignment": "left",
+                  "Value": "CT-02-02"
+                },
+                "Modalidade": {
+                  "Alignment": "left",
+                  "Value": "Leasing"
+                },
+                "Parcelas": {
+                  "Kind": "details",
+                  "Items": [
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "1",
+                        "RawValue": 1
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/01/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 2.250,00",
+                        "RawValue": 2250
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "2",
+                        "RawValue": 2
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/02/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 2.300,00",
+                        "RawValue": 2300
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "3",
+                        "RawValue": 3
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/03/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 2.350,00",
+                        "RawValue": 2350
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "4",
+                        "RawValue": 4
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/04/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 2.400,00",
+                        "RawValue": 2400
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    }
+                  ]
+                },
+                "SaldoContrato": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 9.300,00",
+                  "RawValue": 9300
+                }
+              },
+              {
+                "Contrato": {
+                  "Alignment": "left",
+                  "Value": "CT-02-03"
+                },
+                "Modalidade": {
+                  "Alignment": "left",
+                  "Value": "Recebíveis"
+                },
+                "Parcelas": {
+                  "Kind": "details",
+                  "Items": [
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "1",
+                        "RawValue": 1
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/01/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 2.350,00",
+                        "RawValue": 2350
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "2",
+                        "RawValue": 2
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/02/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 2.400,00",
+                        "RawValue": 2400
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "3",
+                        "RawValue": 3
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/03/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 2.450,00",
+                        "RawValue": 2450
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "4",
+                        "RawValue": 4
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/04/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 2.500,00",
+                        "RawValue": 2500
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    }
+                  ]
+                },
+                "SaldoContrato": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 9.700,00",
+                  "RawValue": 9700
+                }
+              }
+            ]
+          },
+          "TotaisCliente": {
+            "Kind": "subtotals",
+            "Items": [
+              {
+                "TipoTotal": {
+                  "Alignment": "left",
+                  "Value": "Contratos ativos"
+                },
+                "MedidaTotal": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "3",
+                  "RawValue": 3
+                }
+              },
+              {
+                "TipoTotal": {
+                  "Alignment": "left",
+                  "Value": "Saldo consolidado"
+                },
+                "MedidaTotal": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 27.900,00",
+                  "RawValue": 27900
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Cliente": {
+            "Alignment": "left",
+            "Value": "Cliente Fictício 03"
+          },
+          "Documento": {
+            "Alignment": "left",
+            "Value": "DOC-TESTE-003"
+          },
+          "Contratos": {
+            "Kind": "details",
+            "Items": [
+              {
+                "Contrato": {
+                  "Alignment": "left",
+                  "Value": "CT-03-01"
+                },
+                "Modalidade": {
+                  "Alignment": "left",
+                  "Value": "Capital de giro"
+                },
+                "Parcelas": {
+                  "Kind": "details",
+                  "Items": [
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "1",
+                        "RawValue": 1
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/01/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 3.150,00",
+                        "RawValue": 3150
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "2",
+                        "RawValue": 2
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/02/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 3.200,00",
+                        "RawValue": 3200
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "3",
+                        "RawValue": 3
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/03/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 3.250,00",
+                        "RawValue": 3250
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "4",
+                        "RawValue": 4
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/04/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 3.300,00",
+                        "RawValue": 3300
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    }
+                  ]
+                },
+                "SaldoContrato": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 12.900,00",
+                  "RawValue": 12900
+                }
+              },
+              {
+                "Contrato": {
+                  "Alignment": "left",
+                  "Value": "CT-03-02"
+                },
+                "Modalidade": {
+                  "Alignment": "left",
+                  "Value": "Leasing"
+                },
+                "Parcelas": {
+                  "Kind": "details",
+                  "Items": [
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "1",
+                        "RawValue": 1
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/01/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 3.250,00",
+                        "RawValue": 3250
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "2",
+                        "RawValue": 2
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/02/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 3.300,00",
+                        "RawValue": 3300
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "3",
+                        "RawValue": 3
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/03/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 3.350,00",
+                        "RawValue": 3350
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "4",
+                        "RawValue": 4
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/04/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 3.400,00",
+                        "RawValue": 3400
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    }
+                  ]
+                },
+                "SaldoContrato": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 13.300,00",
+                  "RawValue": 13300
+                }
+              },
+              {
+                "Contrato": {
+                  "Alignment": "left",
+                  "Value": "CT-03-03"
+                },
+                "Modalidade": {
+                  "Alignment": "left",
+                  "Value": "Recebíveis"
+                },
+                "Parcelas": {
+                  "Kind": "details",
+                  "Items": [
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "1",
+                        "RawValue": 1
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/01/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 3.350,00",
+                        "RawValue": 3350
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "2",
+                        "RawValue": 2
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/02/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 3.400,00",
+                        "RawValue": 3400
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "3",
+                        "RawValue": 3
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/03/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 3.450,00",
+                        "RawValue": 3450
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "4",
+                        "RawValue": 4
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/04/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 3.500,00",
+                        "RawValue": 3500
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    }
+                  ]
+                },
+                "SaldoContrato": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 13.700,00",
+                  "RawValue": 13700
+                }
+              }
+            ]
+          },
+          "TotaisCliente": {
+            "Kind": "subtotals",
+            "Items": [
+              {
+                "TipoTotal": {
+                  "Alignment": "left",
+                  "Value": "Contratos ativos"
+                },
+                "MedidaTotal": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "3",
+                  "RawValue": 3
+                }
+              },
+              {
+                "TipoTotal": {
+                  "Alignment": "left",
+                  "Value": "Saldo consolidado"
+                },
+                "MedidaTotal": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 39.900,00",
+                  "RawValue": 39900
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Cliente": {
+            "Alignment": "left",
+            "Value": "Cliente Fictício 04"
+          },
+          "Documento": {
+            "Alignment": "left",
+            "Value": "DOC-TESTE-004"
+          },
+          "Contratos": {
+            "Kind": "details",
+            "Items": [
+              {
+                "Contrato": {
+                  "Alignment": "left",
+                  "Value": "CT-04-01"
+                },
+                "Modalidade": {
+                  "Alignment": "left",
+                  "Value": "Capital de giro"
+                },
+                "Parcelas": {
+                  "Kind": "details",
+                  "Items": [
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "1",
+                        "RawValue": 1
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/01/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 4.150,00",
+                        "RawValue": 4150
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "2",
+                        "RawValue": 2
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/02/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 4.200,00",
+                        "RawValue": 4200
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "3",
+                        "RawValue": 3
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/03/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 4.250,00",
+                        "RawValue": 4250
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "4",
+                        "RawValue": 4
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/04/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 4.300,00",
+                        "RawValue": 4300
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    }
+                  ]
+                },
+                "SaldoContrato": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 16.900,00",
+                  "RawValue": 16900
+                }
+              },
+              {
+                "Contrato": {
+                  "Alignment": "left",
+                  "Value": "CT-04-02"
+                },
+                "Modalidade": {
+                  "Alignment": "left",
+                  "Value": "Leasing"
+                },
+                "Parcelas": {
+                  "Kind": "details",
+                  "Items": [
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "1",
+                        "RawValue": 1
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/01/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 4.250,00",
+                        "RawValue": 4250
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "2",
+                        "RawValue": 2
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/02/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 4.300,00",
+                        "RawValue": 4300
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "3",
+                        "RawValue": 3
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/03/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 4.350,00",
+                        "RawValue": 4350
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "4",
+                        "RawValue": 4
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/04/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 4.400,00",
+                        "RawValue": 4400
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    }
+                  ]
+                },
+                "SaldoContrato": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 17.300,00",
+                  "RawValue": 17300
+                }
+              },
+              {
+                "Contrato": {
+                  "Alignment": "left",
+                  "Value": "CT-04-03"
+                },
+                "Modalidade": {
+                  "Alignment": "left",
+                  "Value": "Recebíveis"
+                },
+                "Parcelas": {
+                  "Kind": "details",
+                  "Items": [
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "1",
+                        "RawValue": 1
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/01/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 4.350,00",
+                        "RawValue": 4350
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "2",
+                        "RawValue": 2
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/02/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 4.400,00",
+                        "RawValue": 4400
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "3",
+                        "RawValue": 3
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/03/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 4.450,00",
+                        "RawValue": 4450
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    },
+                    {
+                      "NumeroParcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "4",
+                        "RawValue": 4
+                      },
+                      "Vencimento": {
+                        "Alignment": "left",
+                        "Value": "15/04/2027"
+                      },
+                      "Parcela": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 4.500,00",
+                        "RawValue": 4500
+                      },
+                      "Situacao": {
+                        "Alignment": "left",
+                        "Value": "A vencer"
+                      }
+                    }
+                  ]
+                },
+                "SaldoContrato": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 17.700,00",
+                  "RawValue": 17700
+                }
+              }
+            ]
+          },
+          "TotaisCliente": {
+            "Kind": "subtotals",
+            "Items": [
+              {
+                "TipoTotal": {
+                  "Alignment": "left",
+                  "Value": "Contratos ativos"
+                },
+                "MedidaTotal": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "3",
+                  "RawValue": 3
+                }
+              },
+              {
+                "TipoTotal": {
+                  "Alignment": "left",
+                  "Value": "Saldo consolidado"
+                },
+                "MedidaTotal": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 51.900,00",
+                  "RawValue": 51900
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "TotalGeral": {
+      "Kind": "totals",
+      "Items": [
+        {
+          "TotalContratos": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "12",
+            "RawValue": 12
+          }
+        }
+      ]
+    }
+  }
+]

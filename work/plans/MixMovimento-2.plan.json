@@ -1,0 +1,32 @@
+{
+  "op": "excelPlan",
+  "report": false,
+  "sheet": "Mix",
+  "formats": {
+    "Receita": "currency",
+    "Custo": "currency",
+    "Saldo": "currency"
+  },
+  "joins": [],
+  "groups": [],
+  "detail": {
+    "name": "Mix",
+    "fields": [
+      "Periodo",
+      "Regiao",
+      "Agencia",
+      "AgenciaGrafico",
+      "Codigo",
+      "Data",
+      "Produto",
+      "Receita",
+      "Custo",
+      "Saldo",
+      "Interno",
+      "Observacao"
+    ]
+  },
+  "totals": [],
+  "charts": [],
+  "workbookStructure": "[[\"Mix\",[\"Agencia\",\"AgenciaGrafico\",\"Codigo\",\"Custo\",\"Data\",\"Interno\",\"Observacao\",\"Periodo\",\"Produto\",\"Receita\",\"Regiao\",\"Saldo\"]]]"
+}

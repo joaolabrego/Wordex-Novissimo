@@ -1,0 +1,31 @@
+{
+  "format": "wordex-template",
+  "document": {
+    "theme": "",
+    "styles": "",
+    "labels": "{\"mode\":\"envelope\",\"preset\":\"custom\",\"sw\":220,\"sh\":110,\"w\":220,\"h\":110,\"px\":220,\"py\":110,\"cols\":1,\"rows\":1,\"top\":0,\"left\":0,\"inset\":6,\"path\":[\"Destinatarios\"]}",
+    "paper": "A4",
+    "orientation": "portrait",
+    "preset": "normal",
+    "margins": [
+      2.54,
+      2.54,
+      2.54,
+      2.54
+    ],
+    "watermark": "",
+    "pageFill": "",
+    "pageBorder": "",
+    "sectionBorders": [
+      "",
+      "",
+      ""
+    ],
+    "content": [
+      "<span class=\"section-name\" contenteditable=\"false\" aria-hidden=\"true\">Cabeçalho</span><div class=\"paragraph\"><br></div>",
+      "<span class=\"section-name\" contenteditable=\"false\" aria-hidden=\"true\">Corpo</span><div class=\"paragraph\" style=\"font-weight:bold;font-size:9pt;\">REMETENTE</div><div class=\"paragraph\" style=\"font-size:9pt;\">Empresa Fictícia • Rua Modelo, 1 • São Paulo – SP</div><div class=\"paragraph\"><br></div><div class=\"paragraph\" style=\"font-weight:bold;margin-left:70mm;\">DESTINATÁRIO</div><div class=\"paragraph\" style=\"font-weight:bold;margin-left:70mm;font-size:13pt;\">{{Nome}}</div><div class=\"paragraph\" style=\"margin-left:70mm;\">{{Endereco}} • {{Complemento}}</div><div class=\"paragraph\" style=\"margin-left:70mm;\">{{CidadeUF}} • CEP {{CEP}}</div><div class=\"paragraph\" style=\"font-size:9pt;margin-left:70mm;\">Controle: {{Codigo}}</div>",
+      "<span class=\"section-name\" contenteditable=\"false\" aria-hidden=\"true\">Rodapé</span><div class=\"paragraph\"><br></div>"
+    ]
+  },
+  "fileName": "TESTE_05_Envelopes_5.template.json"
+}

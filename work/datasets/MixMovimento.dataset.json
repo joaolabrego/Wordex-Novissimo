@@ -1,0 +1,565 @@
+[
+  {
+    "Regioes": {
+      "Kind": "details",
+      "Items": [
+        {
+          "Regiao": {
+            "Alignment": "left",
+            "Value": "Sudeste"
+          },
+          "Agencias": {
+            "Kind": "details",
+            "Items": [
+              {
+                "Agencia": {
+                  "Alignment": "left",
+                  "Value": "Agência Centro"
+                },
+                "Lancamentos": {
+                  "Kind": "details",
+                  "Items": [
+                    {
+                      "Codigo": {
+                        "Alignment": "left",
+                        "Value": "LNC-101"
+                      },
+                      "Data": {
+                        "Alignment": "left",
+                        "Value": "15/01/2025",
+                        "RawValue": "2025-01-15"
+                      },
+                      "Produto": {
+                        "Alignment": "left",
+                        "Value": "Consultoria A"
+                      },
+                      "Receita": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 15.000,00",
+                        "RawValue": 15000
+                      },
+                      "Saldo": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 10.000,00",
+                        "RawValue": 10000
+                      },
+                      "Interno": {
+                        "Alignment": "left",
+                        "Value": "INT-01"
+                      },
+                      "Observacao": {
+                        "Alignment": "left",
+                        "Value": "Contrato inicial concluído com êxito"
+                      }
+                    },
+                    {
+                      "Codigo": {
+                        "Alignment": "left",
+                        "Value": "LNC-102"
+                      },
+                      "Data": {
+                        "Alignment": "left",
+                        "Value": "20/01/2025",
+                        "RawValue": "2025-01-20"
+                      },
+                      "Produto": {
+                        "Alignment": "left",
+                        "Value": "Suporte B"
+                      },
+                      "Receita": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 8.000,00",
+                        "RawValue": 8000
+                      },
+                      "Saldo": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 5.000,00",
+                        "RawValue": 5000
+                      },
+                      "Interno": {
+                        "Alignment": "left",
+                        "Value": "INT-02"
+                      },
+                      "Observacao": {
+                        "Alignment": "left",
+                        "Value": "Atendimento e suporte técnico mensal"
+                      }
+                    }
+                  ]
+                },
+                "Subtotal": {
+                  "Kind": "subtotals",
+                  "Items": [
+                    {
+                      "CodigoCount": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "2",
+                        "RawValue": 2
+                      },
+                      "SaldoSum": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 15.000,00",
+                        "RawValue": 15000
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "Agencia": {
+                  "Alignment": "left",
+                  "Value": "Agência Paulista"
+                },
+                "Lancamentos": {
+                  "Kind": "details",
+                  "Items": [
+                    {
+                      "Codigo": {
+                        "Alignment": "left",
+                        "Value": "LNC-103"
+                      },
+                      "Data": {
+                        "Alignment": "left",
+                        "Value": "10/02/2025",
+                        "RawValue": "2025-02-10"
+                      },
+                      "Produto": {
+                        "Alignment": "left",
+                        "Value": "Licenciamento C"
+                      },
+                      "Receita": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 22.000,00",
+                        "RawValue": 22000
+                      },
+                      "Saldo": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 15.000,00",
+                        "RawValue": 15000
+                      },
+                      "Interno": {
+                        "Alignment": "left",
+                        "Value": "INT-03"
+                      },
+                      "Observacao": {
+                        "Alignment": "left",
+                        "Value": "Renovação anual de licenças"
+                      }
+                    },
+                    {
+                      "Codigo": {
+                        "Alignment": "left",
+                        "Value": "LNC-104"
+                      },
+                      "Data": {
+                        "Alignment": "left",
+                        "Value": "18/02/2025",
+                        "RawValue": "2025-02-18"
+                      },
+                      "Produto": {
+                        "Alignment": "left",
+                        "Value": "Treinamento D"
+                      },
+                      "Receita": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 6.000,00",
+                        "RawValue": 6000
+                      },
+                      "Saldo": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 4.000,00",
+                        "RawValue": 4000
+                      },
+                      "Interno": {
+                        "Alignment": "left",
+                        "Value": "INT-04"
+                      },
+                      "Observacao": {
+                        "Alignment": "left",
+                        "Value": "Capacitação de equipe interna"
+                      }
+                    }
+                  ]
+                },
+                "Subtotal": {
+                  "Kind": "subtotals",
+                  "Items": [
+                    {
+                      "CodigoCount": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "2",
+                        "RawValue": 2
+                      },
+                      "SaldoSum": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 19.000,00",
+                        "RawValue": 19000
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "Subtotal": {
+            "Kind": "subtotals",
+            "Items": [
+              {
+                "CodigoCount": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "4",
+                  "RawValue": 4
+                },
+                "SaldoSum": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 34.000,00",
+                  "RawValue": 34000
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Regiao": {
+            "Alignment": "left",
+            "Value": "Sul"
+          },
+          "Agencias": {
+            "Kind": "details",
+            "Items": [
+              {
+                "Agencia": {
+                  "Alignment": "left",
+                  "Value": "Agência Curitiba"
+                },
+                "Lancamentos": {
+                  "Kind": "details",
+                  "Items": [
+                    {
+                      "Codigo": {
+                        "Alignment": "left",
+                        "Value": "LNC-105"
+                      },
+                      "Data": {
+                        "Alignment": "left",
+                        "Value": "25/02/2025",
+                        "RawValue": "2025-02-25"
+                      },
+                      "Produto": {
+                        "Alignment": "left",
+                        "Value": "Consultoria A"
+                      },
+                      "Receita": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 12.000,00",
+                        "RawValue": 12000
+                      },
+                      "Saldo": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 8.000,00",
+                        "RawValue": 8000
+                      },
+                      "Interno": {
+                        "Alignment": "left",
+                        "Value": "INT-05"
+                      },
+                      "Observacao": {
+                        "Alignment": "left",
+                        "Value": "Implantação de módulo financeiro"
+                      }
+                    },
+                    {
+                      "Codigo": {
+                        "Alignment": "left",
+                        "Value": "LNC-106"
+                      },
+                      "Data": {
+                        "Alignment": "left",
+                        "Value": "05/03/2025",
+                        "RawValue": "2025-03-05"
+                      },
+                      "Produto": {
+                        "Alignment": "left",
+                        "Value": "Suporte B"
+                      },
+                      "Receita": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 9.500,00",
+                        "RawValue": 9500
+                      },
+                      "Saldo": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 6.000,00",
+                        "RawValue": 6000
+                      },
+                      "Interno": {
+                        "Alignment": "left",
+                        "Value": "INT-06"
+                      },
+                      "Observacao": {
+                        "Alignment": "left",
+                        "Value": "Manutenção e revisão periódica"
+                      }
+                    }
+                  ]
+                },
+                "Subtotal": {
+                  "Kind": "subtotals",
+                  "Items": [
+                    {
+                      "CodigoCount": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "2",
+                        "RawValue": 2
+                      },
+                      "SaldoSum": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 14.000,00",
+                        "RawValue": 14000
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "Agencia": {
+                  "Alignment": "left",
+                  "Value": "Agência Porto Alegre"
+                },
+                "Lancamentos": {
+                  "Kind": "details",
+                  "Items": [
+                    {
+                      "Codigo": {
+                        "Alignment": "left",
+                        "Value": "LNC-107"
+                      },
+                      "Data": {
+                        "Alignment": "left",
+                        "Value": "12/03/2025",
+                        "RawValue": "2025-03-12"
+                      },
+                      "Produto": {
+                        "Alignment": "left",
+                        "Value": "Licenciamento C"
+                      },
+                      "Receita": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 18.000,00",
+                        "RawValue": 18000
+                      },
+                      "Saldo": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 12.000,00",
+                        "RawValue": 12000
+                      },
+                      "Interno": {
+                        "Alignment": "left",
+                        "Value": "INT-07"
+                      },
+                      "Observacao": {
+                        "Alignment": "left",
+                        "Value": "Expansão de usuários simultâneos"
+                      }
+                    },
+                    {
+                      "Codigo": {
+                        "Alignment": "left",
+                        "Value": "LNC-108"
+                      },
+                      "Data": {
+                        "Alignment": "left",
+                        "Value": "22/03/2025",
+                        "RawValue": "2025-03-22"
+                      },
+                      "Produto": {
+                        "Alignment": "left",
+                        "Value": "Treinamento D"
+                      },
+                      "Receita": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 7.500,00",
+                        "RawValue": 7500
+                      },
+                      "Saldo": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 5.000,00",
+                        "RawValue": 5000
+                      },
+                      "Interno": {
+                        "Alignment": "left",
+                        "Value": "INT-08"
+                      },
+                      "Observacao": {
+                        "Alignment": "left",
+                        "Value": "Workshop prático de operações"
+                      }
+                    }
+                  ]
+                },
+                "Subtotal": {
+                  "Kind": "subtotals",
+                  "Items": [
+                    {
+                      "CodigoCount": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "2",
+                        "RawValue": 2
+                      },
+                      "SaldoSum": {
+                        "Kind": "number",
+                        "Alignment": "right",
+                        "Value": "R$ 17.000,00",
+                        "RawValue": 17000
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "Subtotal": {
+            "Kind": "subtotals",
+            "Items": [
+              {
+                "CodigoCount": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "4",
+                  "RawValue": 4
+                },
+                "SaldoSum": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 31.000,00",
+                  "RawValue": 31000
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "TotalGeral": {
+      "Kind": "totals",
+      "Items": [
+        {
+          "CodigoGeneralCount": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "8",
+            "RawValue": 8
+          },
+          "SaldoGeneralSum": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 65.000,00",
+            "RawValue": 65000
+          }
+        }
+      ]
+    },
+    "Mix": {
+      "Kind": "graph",
+      "Items": [
+        {
+          "AgenciaGrafico": {
+            "Alignment": "left",
+            "Value": "Centro"
+          },
+          "ReceitaGraphSum": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 23.000,00",
+            "RawValue": 23000
+          },
+          "CustoGraphSum": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 8.000,00",
+            "RawValue": 8000
+          }
+        },
+        {
+          "AgenciaGrafico": {
+            "Alignment": "left",
+            "Value": "Paulista"
+          },
+          "ReceitaGraphSum": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 28.000,00",
+            "RawValue": 28000
+          },
+          "CustoGraphSum": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 9.000,00",
+            "RawValue": 9000
+          }
+        },
+        {
+          "AgenciaGrafico": {
+            "Alignment": "left",
+            "Value": "Curitiba"
+          },
+          "ReceitaGraphSum": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 21.500,00",
+            "RawValue": 21500
+          },
+          "CustoGraphSum": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 7.500,00",
+            "RawValue": 7500
+          }
+        },
+        {
+          "AgenciaGrafico": {
+            "Alignment": "left",
+            "Value": "Porto Alegre"
+          },
+          "ReceitaGraphSum": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 25.500,00",
+            "RawValue": 25500
+          },
+          "CustoGraphSum": {
+            "Kind": "number",
+            "Alignment": "right",
+            "Value": "R$ 8.500,00",
+            "RawValue": 8500
+          }
+        }
+      ]
+    }
+  }
+]
