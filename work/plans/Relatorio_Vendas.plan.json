@@ -16,7 +16,8 @@
           "field": "Cidade",
           "as": "Cidade"
         }
-      ]
+      ],
+      "RequireMatch": true
     },
     {
       "sheet": "Produtos",
@@ -31,7 +32,8 @@
           "field": "Categoria",
           "as": "Categoria"
         }
-      ]
+      ],
+      "RequireMatch": true
     }
   ],
   "groups": [

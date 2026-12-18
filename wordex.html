@@ -288,11 +288,25 @@ function wxAlert(message){return wxMessage('alert',message);}
 function wxConfirm(message){return wxMessage('confirm',message);}
 function wxPrompt(message,initial=''){return wxMessage('prompt',message,initial);}
 
-const WORDEX_VERSION = 444;
+const WORDEX_VERSION = 462;
 document.title = `Wordex v${WORDEX_VERSION}`;
 const WORDEX_RELEASE_DATE = '2026-12-18';
 Object.defineProperty(window, 'WORDEX_VERSION', {value: WORDEX_VERSION, enumerable: true});
 const IsEmbedded = window.self !== window.top;
+// Feedback visual breve também para cliques rápidos e comandos pelo teclado.
+// Não altera a ação do botão, o foco, a seleção ou o seu estado permanente.
+const wxButtonFlashTimers = new WeakMap();
+document.addEventListener('click', event=>{
+    const button=event.target.closest?.('button');
+    if(!button||button.matches(':disabled,[aria-disabled="true"],.image-handle,.page button'))return;
+    clearTimeout(wxButtonFlashTimers.get(button));
+    button.classList.add('wx-click-flash');
+    wxButtonFlashTimers.set(button,setTimeout(()=>{
+        button.classList.remove('wx-click-flash');
+        wxButtonFlashTimers.delete(button);
+    },300));
+},true);
+
 // O cabeçalho interno é dispensado em qualquer modo de aplicativo instalado.
 // Abas do navegador e Reports embarcados mantêm seu cabeçalho original.
 function wxUseAppStatus(){return !IsEmbedded&&wxIsStandaloneWindow();}
@@ -1437,6 +1451,62 @@ dialog label:has(input[type=checkbox]:enabled), dialog label[for^="mergeFieldCho
     cursor:text;
     z-index:1;
     overflow-wrap:anywhere;
+    transform-origin:center;
+}
+
+/* Stretch: o limite intrínseco é a largura da linha de texto sem quebra.
+   A largura pode ser menor, mas nunca maior; a altura é sempre natural. */
+.textbox[data-wx-stretch="1"] {
+    height:auto!important;
+    min-height:0;
+    max-height:none;
+    max-width:max-content;
+}
+/* Títulos e legendas são as mesmas caixas de texto do editor.
+   O quadradinho da série/fatia acompanha a caixa quando ela é movida. */
+.textbox[data-wx-chart-box] {
+    background:transparent;
+    border:0;
+    padding:1px 2px;
+    min-height:0;
+}
+.textbox[data-wx-chart-box] > .paragraph {
+    margin:0;
+    min-height:0;
+    line-height:1.13;
+    white-space:pre-wrap;
+}
+.textbox[data-wx-chart-color] {
+    padding-left:1.05em;
+}
+.textbox[data-wx-chart-color]::before {
+    content:"";
+    position:absolute;
+    left:1px;
+    top:.22em;
+    width:.72em;
+    height:.72em;
+    background:var(--wx-chart-color);
+    print-color-adjust:exact;
+    -webkit-print-color-adjust:exact;
+}
+
+/* As linhas pertencem ao gráfico, mas ficam numa camada independente para
+   acompanhar o posicionamento das caixas. Não capturam cliques. */
+.object-host > .wx-chart-guides {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:0;
+    overflow:hidden;
+}
+.wx-chart-guides polyline { fill:none; stroke-linejoin:round; stroke-linecap:round; }
+/* Um transform reduz a caixa visual, mas seu tamanho lógico pode gerar
+   excedente de rolagem. Contenha esse excedente apenas nesse caso. */
+.object-host:has(> .textbox[style*="scale("]) {
+    overflow:clip;
 }
 
 .textbox > .paragraph:last-child {
@@ -3351,6 +3421,30 @@ body:not(.assistant-collapsed) #wxAssistantOpen { display: none; }
 #wxRefDialog{border:1px solid #a8b1bf;border-radius:6px;padding:20px;min-width:330px;max-width: min(520px,90vw);box-shadow:0 8px 30px #0003}
 #wxRefDialog form{display:grid;gap:12px}#wxRefFields{display:grid;gap:10px}#wxRefFields label{display:grid;gap:4px;font-size:13px}#wxRefFields input,#wxRefFields select,#wxRefFields textarea{font:inherit;padding:6px;border:1px solid #a8b1bf;width:100%;box-sizing:border-box}#wxRefDialog footer{display:flex;justify-content:flex-end;gap:8px}#wxRefDialog footer button{padding:6px 14px}
 </style>
+<style id="wxButtonFeedback">
+/* Feedback comum a botões da faixa, diálogos, menus e visualizadores.
+   Mantenha os tons reais de amostras de cores e o desenho dos manipuladores. */
+button:not(:disabled):not([aria-disabled="true"]):not(.page button):not(.image-handle):not([data-color]):not(.pc-swatches button):not(.border-dialog-close):hover {
+    background:#dce9fa!important;
+}
+button:not(:disabled):not([aria-disabled="true"]):not(.page button):not(.image-handle):not([data-color]):not(.pc-swatches button):not(.border-dialog-close):is(:active,.wx-click-flash) {
+    background:#a9c7f0!important;
+}
+button:not(:disabled):not([aria-disabled="true"]):not(.page button):not(.image-handle):not([data-color]):not(.pc-swatches button):not(.border-dialog-close):is(.active,[aria-pressed="true"],[aria-selected="true"],[aria-current="page"]):hover:not(:active):not(.wx-click-flash) {
+    background:#cbdff8!important;
+}
+#wxManualPlan .wx-plan-icon[data-action="delete"]:hover:not(:disabled) {background:#f9dfe0!important;}
+#wxManualPlan .wx-plan-icon[data-action="delete"]:is(:active,.wx-click-flash):not(:disabled) {background:#efb4b7!important;}
+button.border-dialog-close:hover:not(:disabled) {background:#c42b1c!important;color:white!important;}
+button.border-dialog-close:is(:active,.wx-click-flash):not(:disabled) {background:#941d14!important;color:white!important;}
+/* Um realce de contorno confirma a interação sem falsificar a cor escolhida. */
+button[data-color]:not(:disabled):hover,.pc-swatches button:not(:disabled):hover {
+    outline:2px solid #2b579a!important;outline-offset:0;
+}
+button[data-color]:not(:disabled):is(:active,.wx-click-flash),.pc-swatches button:not(:disabled):is(:active,.wx-click-flash) {
+    outline:3px solid #123f7c!important;outline-offset:0;z-index:1;
+}
+</style>
 </head>
 <body>
 <!-- Barra de título e faixa de ferramentas --><div class="titlebar" hidden><span class="logo">W</span><strong>Wordex</strong><span id="wxReportName"></span><span class="version"></span></div>
@@ -3394,7 +3488,7 @@ body:not(.assistant-collapsed) #wxAssistantOpen { display: none; }
         type="button"
         class="control image-tool"
         data-border-context="textbox"
-        title="Bordas e Sombreamento"><svg viewBox="0 0 28 28"><rect x="4" y="4" width="20" height="20"/><path d="M14 4v20M4 14h20" stroke-dasharray="2 2"/></svg><span>Bordas e Sombreamento</span></button></div><div class="group-name">Estilos da Caixa de Texto</div></div></div>
+        title="Bordas e Sombreamento"><svg viewBox="0 0 28 28"><rect x="4" y="4" width="20" height="20"/><path d="M14 4v20M4 14h20" stroke-dasharray="2 2"/></svg><span>Bordas e Sombreamento</span></button></div><div class="group-name">Estilos da Caixa de Texto</div></div><div class="group"><div class="controls"><label title="Ajusta a altura ao conteúdo e limita a largura ao texto sem quebras automáticas"><input type="checkbox" id="wxTextboxStretch"> Ajustar ao texto</label></div><div class="group-name">Tamanho</div></div></div>
   <div class="ribbon-content" id="layoutPanel" hidden>
     <div class="group">
       <div class="controls">
@@ -5736,7 +5830,7 @@ function selectedObjectParagraph(range) {
     const p = parent.childNodes[r.startOffset];
     return p?.classList?.contains('object-paragraph') && activeSection.contains(p) ? p : null;
 }
-function primaryObject(p) { return p?.querySelector(':scope > .object-host > :not(.textbox), :scope > img, :scope > .image-frame, :scope > table') || null; }
+function primaryObject(p) { return p?.querySelector(':scope > .object-host > :not(.textbox):not(.wx-chart-guides), :scope > img, :scope > .image-frame, :scope > table') || null; }
 function selectedImageParagraph(range) { const p = selectedObjectParagraph(range); return primaryObject(p)?.matches('img,.image-frame') ? p : null; }
 function selectImageParagraph(p, showFormat = false) { selectObjectParagraph(p, showFormat); }
 function selectObjectParagraph(p, showFormat = false) {
@@ -5800,6 +5894,7 @@ function wxTableRect(w) {
 function placeTableOverlay() {
     wxClipSelectionLayer();
     const w = wxCurrentTable();
+    wxConstrainObjectHost(w?.table?.closest('.object-host'),wxViewScale());
     const r = wxTableRect(w), area = document.querySelector('.workspace').getBoundingClientRect();
     if (!r || r.bottom <= area.top || r.top >= area.bottom || r.right <= area.left || r.left >= area.right) {
         tableOverlay.hidden = true;
@@ -5942,6 +6037,7 @@ function placeImageOverlay() {
         imageOverlay.hidden = true;
         return;
     }
+    wxConstrainObjectHost(p.querySelector(':scope > .object-host'),wxViewScale());
     const r = img.getBoundingClientRect(), w = document.querySelector('.workspace').getBoundingClientRect();
     const frame = img.closest('.image-frame'), scale = Number(frame?.dataset.scale) || 1;
     const width = img.offsetWidth * scale * wxViewScale(), height = img.offsetHeight * scale * wxViewScale();
@@ -5969,7 +6065,7 @@ function updateImageSelection() {
     setContextTabAvailable(imageTab, !!img);
     document.getElementById("editChart").hidden = !img?.dataset.chart;
     updateBorderContextTabs();
-    document.getElementById('insertTextBox').disabled = !obj;
+    document.getElementById('insertTextBox').disabled = !primaryObject(obj);
     placeTableOverlay();
     for (const control of document.querySelectorAll("#layoutArrange select"))
         control.disabled = !img;
@@ -6126,11 +6222,13 @@ for (const control of document.querySelectorAll('[data-image-turn]'))
         updateImageSelection();
     });
 document.getElementById('imageReset').addEventListener('click', () => { restoreDocumentSelection(); const p = selectedImageParagraph(), img = p?.querySelector('img'); if (!img)
-    return; historyRemember(); const frame = img.closest('.image-frame'); if (frame)
+    return; historyRemember(); const keepChart=chartRead(img)?img.dataset.chart:null; const frame = img.closest('.image-frame'); if (frame)
     frame.replaceWith(img); img.style.cssText = ''; for (const k of Object.keys(img.dataset))
     if (k !== 'imageField')
         delete img.dataset[k]; if (img.dataset.imageField)
-    img.style.objectFit = 'fill'; sizeImage(p, img, img.naturalWidth, img.naturalHeight, true); historyCommit(); updateImageSelection(); });
+    img.style.objectFit = 'fill'; sizeImage(p, img, img.naturalWidth, img.naturalHeight, true);
+    if(keepChart){img.dataset.chart=keepChart;chartEditorRefresh(img);}
+    historyCommit(); updateImageSelection(); });
 document.getElementById('imageDelete').addEventListener('click', () => { restoreDocumentSelection(); removeSelectedImage(); });
 document.querySelector('.workspace').addEventListener('scroll', placeImageOverlay, { passive: true });
 window.addEventListener('resize', () => { layoutObjectExtents(); placeImageOverlay(); });
@@ -6156,26 +6254,169 @@ function selectedTextbox() {
     const box = el?.closest('.textbox');
     return box && activeSection.contains(box) ? box : null;
 }
-// A geometria do host permanece a referência das caixas absolutas.
-// Margens de fluxo reservam a extensão vertical sem mudar essa referência.
-function layoutObjectExtents() {
-    for (const section of sections)
-        for (const host of section.querySelectorAll('.object-host')) {
-            const r = host.getBoundingClientRect();
-            let above = 0, below = 0;
-            for (const box of host.querySelectorAll(':scope > .textbox')) {
-                const b = box.getBoundingClientRect();
-                above = Math.max(above, r.top - b.top);
-                below = Math.max(below, b.bottom - r.bottom);
-            }
-            for (const [key, value] of [['marginTop', above], ['marginBottom', below]]) {
-                const css = Math.ceil(Math.max(0, value) / wxViewScale() - 0.001) + 'px';
-                if (host.style[key] !== css)
-                    host.style[key] = css;
-            }
-        }
-}
+// A caixa é parte do objeto: sua área visual nunca pode ultrapassar
+// o retângulo ocupado pelo objeto principal, inclusive após rotação.
 function textboxAngle(box) { return Number((box.style.transform.match(/rotate\((-?[0-9.]+)deg\)/) || [])[1]) || 0; }
+function textboxScale(box) { return Number((box.style.transform.match(/scale\(([0-9.eE+-]+)\)/) || [])[1]) || 1; }
+function wxTextboxStretchEnabled(box) { return box?.dataset.wxStretch==='1'; }
+function wxSetTextboxStretch(box,enabled) {
+    if(!box||wxTextboxStretchEnabled(box)===enabled)return;
+    if(enabled){
+        box.dataset.wxStretch='1';
+        // Largura automática até o limite do conteúdo e do objeto pai.
+        box.style.width='100%';
+        box.style.removeProperty('height');
+    } else {
+        // Voltar ao modo convencional sem salto nas dimensões visuais.
+        const size=getComputedStyle(box),w=size.width,h=size.height;
+        box.dataset.wxStretch='0';
+        box.style.width=w;box.style.height=h;
+    }
+}
+function wxTextboxFitGeometry(bounds, width, height, angle, cx, cy) {
+    const rad = angle * Math.PI / 180;
+    const c = Math.abs(Math.cos(rad)), sn = Math.abs(Math.sin(rad));
+    const rw = width * c + height * sn, rh = width * sn + height * c;
+    // Reduz somente quando o conteúdo ou a rotação não cabe; não modifica fontes.
+    const scale = Math.min(1, bounds.width / Math.max(rw, .001), bounds.height / Math.max(rh, .001));
+    const hw = rw * scale / 2, hh = rh * scale / 2;
+    return {
+        scale,
+        cx: Math.max(bounds.left + hw, Math.min(cx, bounds.left + bounds.width - hw)),
+        cy: Math.max(bounds.top + hh, Math.min(cy, bounds.top + bounds.height - hh))
+    };
+}
+// Âncora de uma linha no gráfico, incluindo rotação/reflexão do objeto.
+function wxChartGuidePoint(point, image) {
+    const a=image.angle*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+    const x=(point[0]/480-.5)*image.width*image.fx;
+    const y=(point[1]/300-.5)*image.height*image.fy;
+    return [image.cx+x*c-y*s,image.cy+x*s+y*c];
+}
+function wxChartGuideEndpoint(from, rect) {
+    // Interseção do raio com a caixa (inclusive caixas rotacionadas).
+    const a=rect.angle*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+    const dx=from[0]-rect.cx,dy=from[1]-rect.cy;
+    const x=dx*c+dy*s,y=-dx*s+dy*c;
+    const hw=rect.width/2,hh=rect.height/2;
+    const fx=Math.abs(x)/Math.max(hw,.01),fy=Math.abs(y)/Math.max(hh,.01);
+    const f=Math.max(fx,fy);
+    if(f<=1)return null; // a caixa encobre a extremidade; não desenhar por dentro.
+    // Se a borda atingida está visível, unir a linha à moldura.
+    // Em uma caixa sem borda, preserve um respiro de 3px do texto.
+    const side=fx>=fy?(x<0?'left':'right'):(y<0?'top':'bottom');
+    const gap=rect.borders?.[side]>0?0:3;
+    const k=Math.min(1,1/f+gap/Math.max(3,Math.hypot(x,y)));
+    return [rect.cx+dx*k,rect.cy+dy*k];
+}
+function wxChartLayoutGuides(host,z) {
+    const labels=[...host.querySelectorAll(':scope > .textbox[data-wx-chart-guide]')];
+    let svg=host.querySelector(':scope > .wx-chart-guides');
+    if(!labels.length){svg?.remove();return;}
+    const img=host.querySelector('img[data-chart]');
+    if(!img){svg?.remove();return;}
+    const h=host.getBoundingClientRect(),r=img.getBoundingClientRect();
+    if(!h.width||!h.height||!r.width||!r.height)return;
+    const scale=Number(img.closest('.image-frame')?.dataset.scale)||1;
+    const image={cx:(r.left+r.width/2-h.left)/z,cy:(r.top+r.height/2-h.top)/z,
+        width:img.offsetWidth*scale,height:img.offsetHeight*scale,angle:imageAngle(img),
+        fx:img.dataset.flipX==='true'?-1:1,fy:img.dataset.flipY==='true'?-1:1};
+    const round=n=>String(Math.round(n*100)/100);
+    const paths=[];
+    for(const box of labels){
+        let guide;try{guide=JSON.parse(box.dataset.wxChartGuide);}catch{continue;}
+        if(!Array.isArray(guide?.points)||guide.points.length!==2||
+           !guide.points.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite))||
+           !/^#[0-9a-f]{3,8}$/i.test(guide.color||''))continue;
+        const [start,bend]=guide.points.map(p=>wxChartGuidePoint(p,image));
+        const b=box.getBoundingClientRect(),cs=getComputedStyle(box),bs=textboxScale(box);
+        if(!b.width||!b.height)continue;
+        const rect={cx:(b.left+b.width/2-h.left)/z,cy:(b.top+b.height/2-h.top)/z,
+            width:(parseFloat(cs.width)||box.offsetWidth)*bs,
+            height:(parseFloat(cs.height)||box.offsetHeight)*bs,angle:textboxAngle(box),
+            borders:{left:parseFloat(cs.borderLeftWidth)||0,right:parseFloat(cs.borderRightWidth)||0,
+                top:parseFloat(cs.borderTopWidth)||0,bottom:parseFloat(cs.borderBottomWidth)||0}};
+        const end=wxChartGuideEndpoint(bend,rect);
+        if(!end)continue;
+        const points=[start,bend,end].map(p=>p.map(round).join(',')).join(' ');
+        paths.push({points,color:guide.color});
+    }
+    if(!svg){
+        svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+        svg.setAttribute('class','wx-chart-guides');
+        svg.setAttribute('aria-hidden','true');
+        svg.setAttribute('contenteditable','false');
+        host.append(svg);
+    }
+    const attr=(el,n,v)=>{if(el.getAttribute(n)!==v)el.setAttribute(n,v);};
+    attr(svg,'viewBox','0 0 '+round(h.width/z)+' '+round(h.height/z));
+    attr(svg,'preserveAspectRatio','none');
+    const width=round(Math.max(.75,Math.min(1.5,image.width/480)));
+    for(const [i,path] of paths.entries()){
+        let line=svg.children[i];
+        if(!line){line=document.createElementNS('http://www.w3.org/2000/svg','polyline');svg.append(line);}
+        attr(line,'points',path.points);attr(line,'stroke',path.color);
+        attr(line,'stroke-width',width);attr(line,'fill','none');
+    }
+    while(svg.children.length>paths.length)svg.lastElementChild.remove();
+}
+function wxConstrainObjectHost(host, z) {
+    if (!host || !host.isConnected) return;
+    const primary = host.querySelector(':scope > :not(.textbox):not(.wx-chart-guides)');
+    if (!primary) return;
+    const r = host.getBoundingClientRect(), p = primary.getBoundingClientRect();
+    if (!r.width || !r.height || !p.width || !p.height) return;
+    // Em tabelas, o host pode ser mais largo que a tabela propriamente dita.
+    const bounds = {left:(p.left-r.left)/z, top:(p.top-r.top)/z, width:p.width/z, height:p.height/z};
+    for (const box of host.querySelectorAll(':scope > .textbox')) {
+        // Uma altura manual menor que o conteúdo não deve esconder o texto.
+        const stretch=wxTextboxStretchEnabled(box);
+        if (!stretch && box.scrollHeight > box.clientHeight + 1)
+            box.style.height = (box.offsetHeight + box.scrollHeight - box.clientHeight) + 'px';
+        const style = getComputedStyle(box);
+        const w = parseFloat(style.width) || box.offsetWidth, h = parseFloat(style.height) || box.offsetHeight;
+        if (!w || !h) continue;
+        const b = box.getBoundingClientRect();
+        const cx = (b.left+b.width/2-r.left)/z, cy = (b.top+b.height/2-r.top)/z;
+        const anchor=Number(box.dataset.wxChartAnchor);
+        const automatic=box.hasAttribute('data-wx-chart-box')&&!box.hasAttribute('data-wx-chart-positioned')&&
+            box.dataset.wxChartAnchor!==undefined&&Number.isFinite(anchor);
+        const auto=stretch&&automatic;
+        const columnY=Number(box.dataset.wxChartColumnY);
+        const column=automatic&&box.dataset.wxChartColumnY!==undefined&&Number.isFinite(columnY);
+        const factor=box.dataset.wxChartAlign==='right'?1:box.dataset.wxChartAlign==='center' ? .5 : 0;
+        const angle=textboxAngle(box);
+        const desiredX=column?bounds.left+bounds.width*anchor:auto?bounds.left+bounds.width*anchor+(.5-factor)*w:cx;
+        // Na coluna vertical o texto gira -90° e termina pouco acima da
+        // borda superior da barra. O tamanho real da caixa (após edição ou
+        // mudança de fonte) determina a posição; nunca altere a fonte.
+        let desiredY=cy;
+        if(column){
+            const rad=angle*Math.PI/180;
+            const rh=Math.abs(w*Math.sin(rad))+Math.abs(h*Math.cos(rad));
+            const scale=wxTextboxFitGeometry(bounds,w,h,angle,desiredX,cy).scale;
+            desiredY=bounds.top+bounds.height*columnY-4*bounds.height/300-rh*scale/2;
+        }
+        const fit = wxTextboxFitGeometry(bounds,w,h,angle,desiredX,desiredY);
+        // A escala não altera a caixa lógica nem o conteúdo, e volta a 1 se couber.
+        const scale = Math.min(1, Math.floor(fit.scale * 1000000) / 1000000 || fit.scale);
+        const transform = (angle ? 'rotate('+angle+'deg)' : '') + (scale < 1 ? (angle?' ':'')+'scale('+scale+')' : '');
+        if (box.style.transform !== transform) box.style.transform = transform;
+        if (Math.abs(fit.cx-cx) > .025) box.style.left = (fit.cx-w/2) + 'px';
+        if (Math.abs(fit.cy-cy) > .025) box.style.top = (fit.cy-h/2) + 'px';
+    }
+    wxChartLayoutGuides(host,z);
+    // Versões anteriores reservavam espaço de fluxo para caixas soltas.
+    for (const key of ['marginTop','marginBottom'])
+        if (host.style[key] && host.style[key] !== '0px') host.style[key] = '0px';
+}
+function wxConstrainTextboxes(root, z = 1) {
+    for (const host of root.querySelectorAll('.object-host'))
+        wxConstrainObjectHost(host,z);
+}
+function layoutObjectExtents() {
+    for (const section of sections) wxConstrainTextboxes(section,wxViewScale());
+}
 function placeTextboxOverlay() {
     wxClipSelectionLayer();
     const box = selectedTextbox();
@@ -6183,22 +6424,30 @@ function placeTextboxOverlay() {
         textboxOverlay.hidden = true;
         return;
     }
-    const r = box.getBoundingClientRect(), w = document.querySelector('.workspace').getBoundingClientRect(), z = wxViewScale();
+    const stretch=wxTextboxStretchEnabled(box);
+    for(const handle of textboxOverlay.querySelectorAll('[data-wx-textbox-resize-y]'))
+        handle.hidden=stretch&&Number(handle.dataset.wxTextboxResizeY)!==.5;
+    const z = wxViewScale();
+    wxConstrainObjectHost(box.parentElement,z);
+    const r = box.getBoundingClientRect(), w = document.querySelector('.workspace').getBoundingClientRect();
+    const scale = textboxScale(box), bw = box.offsetWidth * z * scale, bh = box.offsetHeight * z * scale;
     textboxOverlay.hidden = r.bottom < w.top || r.top > w.bottom || r.right < w.left || r.left > w.right;
-    Object.assign(textboxOverlay.style, { left: (r.left + r.width / 2 - box.offsetWidth * z / 2) + 'px', top: (r.top + r.height / 2 - box.offsetHeight * z / 2) + 'px', width: box.offsetWidth * z + 'px', height: box.offsetHeight * z + 'px', transform: `rotate(${textboxAngle(box)}deg)` });
+    Object.assign(textboxOverlay.style, { left: (r.left + r.width / 2 - bw / 2) + 'px', top: (r.top + r.height / 2 - bh / 2) + 'px', width: bw + 'px', height: bh + 'px', transform: `rotate(${textboxAngle(box)}deg)` });
 }
 function textboxGesture(handle, mode, x = 0, y = 0) {
     handle.addEventListener('pointerdown', e => {
         const box = selectedTextbox();
         if (!box || e.button !== 0)
             return;
+        const stretch=wxTextboxStretchEnabled(box);
+        if(stretch&&mode==='resize'&&y!==.5)return;
         e.preventDefault();
         e.stopPropagation();
         historyRemember();
         textboxDrag = box;
         imageResizeInProgress = true;
         const sx = e.clientX, sy = e.clientY, w = box.offsetWidth, h = box.offsetHeight, l = box.offsetLeft, t = box.offsetTop;
-        const original = box.style.cssText, angle = textboxAngle(box), rad = angle * Math.PI / 180, c = Math.cos(rad), sn = Math.sin(rad);
+        const original = box.style.cssText, oldPositioned=box.dataset.wxChartPositioned, angle = textboxAngle(box), scale = textboxScale(box), rad = angle * Math.PI / 180, c = Math.cos(rad), sn = Math.sin(rad);
         const r = box.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, start = Math.atan2(sy - cy, sx - cx);
         handle.setPointerCapture(e.pointerId);
         const move = ev => {
@@ -6214,17 +6463,26 @@ function textboxGesture(handle, mode, x = 0, y = 0) {
                 box.style.transform = `rotate(${Math.round(a * 10) / 10}deg)`;
             }
             else {
-                const nw = Math.max(24, w + (dx * c + dy * sn) * Math.sign(x - .5));
-                const nh = Math.max(24, h + (-dx * sn + dy * c) * Math.sign(y - .5));
-                if (x !== .5)
+                const nw = Math.max(stretch?8:24, w + (dx * c + dy * sn) * Math.sign(x - .5) / scale);
+                const nh = Math.max(24, h + (-dx * sn + dy * c) * Math.sign(y - .5) / scale);
+                if (x !== .5){
                     box.style.width = nw + 'px';
-                if (y !== .5)
+                    if(stretch){
+                        // CSS max-content limita o tamanho usado. Se a borda
+                        // encostou nesse limite, volta à largura automática.
+                        const used=parseFloat(getComputedStyle(box).width)||box.offsetWidth;
+                        if(used+0.25<nw)box.style.width='100%';
+                    }
+                }
+                if (!stretch && y !== .5)
                     box.style.height = nh + 'px';
                 const dw = box.offsetWidth - w, dh = box.offsetHeight - h;
-                const ax = (x - .5) * dw, ay = (y - .5) * dh;
-                box.style.left = l + ax * c - ay * sn - dw / 2 + 'px';
-                box.style.top = t + ax * sn + ay * c - dh / 2 + 'px';
+                const ax = (x - .5) * dw, ay = stretch ? dh/2 : (y - .5) * dh;
+                box.style.left = l + (ax * c - ay * sn) * scale - dw / 2 + 'px';
+                box.style.top = t + (ax * sn + ay * c) * scale - dh / 2 + 'px';
             }
+            if(box.hasAttribute('data-wx-chart-box')&&box.style.cssText!==original)
+                box.dataset.wxChartPositioned='1';
             layoutObjectExtents();
             placeTextboxOverlay();
         };
@@ -6232,8 +6490,11 @@ function textboxGesture(handle, mode, x = 0, y = 0) {
             handle.removeEventListener('pointermove', move);
             handle.removeEventListener('pointerup', finish);
             handle.removeEventListener('pointercancel', finish);
-            if (ev.type === 'pointercancel')
+            if (ev.type === 'pointercancel'){
                 box.style.cssText = original;
+                if(oldPositioned===undefined)delete box.dataset.wxChartPositioned;
+                else box.dataset.wxChartPositioned=oldPositioned;
+            }
             textboxDrag = null;
             imageResizeInProgress = false;
             historyCommit();
@@ -6252,6 +6513,7 @@ for (const [x, y] of [[0, 0], [.5, 0], [1, 0], [0, .5], [1, .5], [0, 1], [.5, 1]
     handle.style.top = y * 100 + '%';
     handle.style.cursor = x === .5 ? 'ns-resize' : y === .5 ? 'ew-resize' : x === y ? 'nwse-resize' : 'nesw-resize';
     handle.setAttribute('aria-label', 'Redimensionar caixa de texto');
+    handle.dataset.wxTextboxResizeY=String(y);
     textboxOverlay.append(handle);
     textboxGesture(handle, 'resize', x, y);
 }
@@ -6271,7 +6533,14 @@ textboxRotate.title = 'Girar caixa de texto';
 textboxOverlay.append(textboxRotate);
 textboxGesture(textboxRotate, 'rotate');
 for (const section of sections)
-    section.addEventListener('input', () => requestAnimationFrame(placeTextboxOverlay));
+    section.addEventListener('input', e => {
+        const box=e.target.closest?.('.textbox[data-wx-chart-title]');
+        if(box)wxChartTitleChanged(box);
+        requestAnimationFrame(placeTextboxOverlay);
+    });
+// As caixas do gráfico aceitam a mesma edição das demais caixas de texto.
+// O texto materializado permanece separado do texto visível: editar uma
+// legenda não altera os dados que determinaram a geometria do gráfico.
 // A seleção nativa muda durante o arraste; a interface contextual só muda ao soltar.
 document.addEventListener('pointerdown', event => {
     if (event.button === 0 && sections.some(section => section.contains(event.target)))
@@ -6392,8 +6661,15 @@ function clipboardObjectParagraph(data) {
             box.contentEditable = 'true';
             box.tabIndex = 0;
             copyStyles(src, box, 'left top width height transform');
-            if (!/^rotate\(-?[0-9.]+deg\)$/.test(box.style.transform))
-                box.style.transform = '';
+            if(src.dataset.wxStretch==='1'||src.dataset.wxStretch==='0')box.dataset.wxStretch=src.dataset.wxStretch;
+            if(src.hasAttribute('data-wx-chart-box')){
+                for(const k of ['wxChartBox','wxChartText','wxChartTitle','wxChartColor','wxChartPositioned','wxChartAnchor','wxChartAlign','wxChartGuide','wxChartColumnY'])
+                    if(Object.hasOwn(src.dataset,k))box.dataset[k]=src.dataset[k];
+                copyStyles(src,box,'font font-family font-size font-weight color background-color padding padding-left border');
+                if(/^#[0-9a-f]{3,8}$/i.test(src.dataset.wxChartColor||''))box.style.setProperty('--wx-chart-color',src.dataset.wxChartColor);
+            }
+            const angle = textboxAngle(box);
+            box.style.transform = angle ? 'rotate('+angle+'deg)' : '';
             for (const para of src.querySelectorAll(':scope > .paragraph'))
                 box.append(safeText(para));
             if (!box.children.length) {
@@ -6813,7 +7089,7 @@ function removeSelectedObject() {
 document.getElementById('insertTextBox').addEventListener('click', () => {
     restoreDocumentSelection();
     const p = selectedObjectParagraph();
-    if (!p)
+    if (!primaryObject(p))
         return;
     historyRemember();
     let host = p.querySelector(':scope > .object-host');
@@ -7177,7 +7453,27 @@ for (const id of ['hfPageMacro', 'hfDateMacro'])
 // 14 — Bordas, sombreamento e aparência da página
 // ============================================================================
 function borderTable() { const o = primaryObject(selectedObjectParagraph(documentRange)); return o?.matches('table') ? o : (documentParagraph || activeParagraph)?.closest('table.wordex-table'); }
-function updateBorderContextTabs() { setContextTabAvailable(document.querySelector('[data-tab="textboxFormat"]'), !!selectedTextbox()); }
+let wxLastFormattedTextbox = null;
+function updateBorderContextTabs() {
+    const tab = document.querySelector('[data-tab="textboxFormat"]'), box = selectedTextbox();
+    const changed = box !== wxLastFormattedTextbox;
+    wxLastFormattedTextbox = box;
+    const stretchControl=document.getElementById('wxTextboxStretch');
+    stretchControl.disabled=!box;stretchControl.checked=wxTextboxStretchEnabled(box);
+    setContextTabAvailable(tab, !!box);
+    // Ative ao entrar em outra caixa, sem impedir a troca manual para outras guias.
+    if (box && changed && !document.querySelector('dialog[open]'))
+        activateRibbonTab(tab);
+}
+document.getElementById('wxTextboxStretch').addEventListener('change', e=>{
+    const box=selectedTextbox(), enabled=e.target.checked;
+    if(!box)return;
+    historyRemember();
+    wxSetTextboxStretch(box,enabled);
+    layoutObjectExtents();
+    restoreDocumentSelection();
+    historyCommit();updateImageSelection();
+});
 const borderOuter = ['top', 'right', 'bottom', 'left'];
 const borderUI = Object.fromEntries(['Dialog', 'Form', 'Editor', 'FillPanel', 'LineStyle', 'LineColor', 'LineWidth', 'Sample', 'NoFill', 'FillColor', 'Scope', 'Cancel', 'Options', 'OptionsDialog', 'OptionsForm', 'OptionsCancel', 'MeasurePanel', 'Measure', 'Front', 'Art', 'ArtControls', 'ArtFile', 'ArtStatus', 'Pattern', 'PatternColor', 'ZebraPanel', 'Zebra', 'ZebraColorPanel', 'ZebraColor', 'GapTop', 'GapRight', 'GapBottom', 'GapLeft'].map(k => [k, document.getElementById('border' + k)]));
 let borderDraft = null, borderTargets = [], borderContext = '', borderCurrentTable = null, borderCurrentCell = null, borderCurrentSection = null, borderInitial = '', borderGeometryInitial = null;
@@ -7218,7 +7514,7 @@ function borderPatternCSS(d) { const c = d.patternColor || '#808080'; switch (d.
     case 'dots': return `radial-gradient(circle,${c} 0 1px,transparent 1.4px)`;
     default: return 'none';
 } }
-function borderFill(el, d) { el.style.backgroundColor = d.fill || ''; el.style.backgroundImage = borderPatternCSS(d); el.style.backgroundSize = d.pattern === 'dots' ? '7px 7px' : ''; }
+function borderFill(el, d) { el.style.backgroundColor = d.fill || (el.matches('.textbox') ? 'transparent' : ''); el.style.backgroundImage = borderPatternCSS(d); el.style.backgroundSize = d.pattern === 'dots' ? '7px 7px' : ''; }
 function borderRadiusCSS(d) { return (d.art ? [0, 0, 0, 0] : d.radii || [0, 0, 0, 0]).map(n => Math.max(0, Number(n) || 0) + 'pt').join(' '); }
 function borderArtURL(d) { return d.art && d.artSource ? `url("${d.artSource}")` : 'none'; }
 function borderOverlay(el, d, isPage, pageNumber = 1) { if (!borderAppliesToPage(d, pageNumber))
@@ -7652,29 +7948,61 @@ else
     delete page.dataset.pageFill; paintPageFill(page, d); }
 const pc = id => document.getElementById('pc' + id), pcMenu = document.getElementById('pageColorMenu'), pcButton = document.getElementById('openPageColor'), pcDialog = document.getElementById('pageFillDialog');
 let colorTarget = null;
+function pcNoColorCheckbox(target) {
+    const id = target?.id === 'wxShapeFill' ? 'wxShapeNoFill' :
+        target?.id === 'borderFillColor' ? 'borderNoFill' : null;
+    return id ? document.getElementById(id) : null;
+}
 function closePageColor() { if (pcMenu.matches(':popover-open'))
-    pcMenu.hidePopover(); pcMenu.hidden = true; (colorTarget || pcButton).setAttribute('aria-expanded', 'false'); colorTarget = null; document.body.append(pcMenu); }
+    pcMenu.hidePopover(); pcMenu.hidden = true; (colorTarget || pcButton).setAttribute('aria-expanded', 'false'); colorTarget = null; if (pcMenu.parentElement !== document.body) document.body.append(pcMenu); }
 function openColorPalette(target = null) { if (!pcMenu.hidden) {
     const same = colorTarget === target;
     closePageColor();
     if (same)
         return;
-} colorTarget = target; const anchor = target || pcButton; const host = anchor.closest('dialog[open]') || document.body; host.append(pcMenu); pc('None').hidden = !!target && target !== highlightColor; pc('Effects').hidden = !!target; pcMenu.hidden = false; pcMenu.showPopover(); const r = anchor.getBoundingClientRect(); pcMenu.style.left = Math.max(4, Math.min(r.left, innerWidth - pcMenu.offsetWidth - 4)) + 'px'; pcMenu.style.top = Math.max(4, Math.min(r.bottom, innerHeight - pcMenu.offsetHeight - 4)) + 'px'; anchor.setAttribute('aria-expanded', 'true'); }
+} colorTarget = target; const anchor = target || pcButton; const host = anchor.closest('dialog[open]') || document.body; host.append(pcMenu); pc('None').hidden = !!target && target !== highlightColor && !pcNoColorCheckbox(target); pc('Effects').hidden = !!target; pcMenu.hidden = false; pcMenu.showPopover(); const r = anchor.getBoundingClientRect(); pcMenu.style.left = Math.max(4, Math.min(r.left, innerWidth - pcMenu.offsetWidth - 4)) + 'px'; pcMenu.style.top = Math.max(4, Math.min(r.bottom, innerHeight - pcMenu.offsetHeight - 4)) + 'px'; anchor.setAttribute('aria-expanded', 'true'); }
 function choosePaletteColor(color) { const target = colorTarget; if (!target) {
     applyPageFill({ kind: 'solid', color });
     return;
-} closePageColor(); target.value = color; target.dispatchEvent(new Event('input', { bubbles: true })); target.dispatchEvent(new Event('change', { bubbles: true })); }
-function bindPaletteInput(input) { input.setAttribute('aria-haspopup', 'true'); input.setAttribute('aria-expanded', 'false'); input.addEventListener('click', e => { e.preventDefault(); if (!input.matches(':disabled'))
-    openColorPalette(input); }); }
-for (const input of document.querySelectorAll('input[type="color"]:not(#pcCustom)'))
+} closePageColor(); if (!target.isConnected || target.matches(':disabled')) return;
+    target.value = color; target.dispatchEvent(new Event('input', { bubbles: true })); target.dispatchEvent(new Event('change', { bubbles: true })); }
+// Um único manipulador delegado atende também os diálogos criados ou
+// reconstruídos depois da inicialização (formas, estilos, séries de gráficos...).
+const pcInputSelector = 'input[type="color"]:not(#pcCustom)';
+function bindPaletteInput(input) {
+    input.setAttribute('aria-haspopup', 'true');
+    if (!input.hasAttribute('aria-expanded')) input.setAttribute('aria-expanded', 'false');
+}
+for (const input of document.querySelectorAll(pcInputSelector)) bindPaletteInput(input);
+document.addEventListener('focusin', e => {
+    if (e.target.matches?.(pcInputSelector)) bindPaletteInput(e.target);
+}, true);
+document.addEventListener('click', e => {
+    const input = e.target.closest?.(pcInputSelector);
+    if (!input) return;
+    // Impede o seletor nativo, reservado à opção "Mais Cores...".
+    e.preventDefault();
+    if (input.matches(':disabled')) return;
     bindPaletteInput(input);
+    openColorPalette(input);
+}, true);
+document.addEventListener('input', e => {
+    // Escolher uma cor de preenchimento volta a preencher a forma,
+    // inclusive quando a escolha vem de "Mais Cores...".
+    if (e.target.id === 'wxShapeFill') {
+        const none = pcNoColorCheckbox(e.target);
+        if (none) none.checked = false;
+    }
+}, true);
 pcMenu.addEventListener('mousedown', e => { if (e.target.closest('button'))
     e.preventDefault(); });
 for (const b of pcMenu.querySelectorAll('button'))
     b.type = 'button';
-for (const d of document.querySelectorAll('dialog'))
-    d.addEventListener('close', () => { if (colorTarget?.closest('dialog') === d)
-        closePageColor(); });
+// O evento close não propaga; capture também os diálogos dinâmicos.
+document.addEventListener('close', e => {
+    if (e.target.matches?.('dialog') && !e.target.open && colorTarget?.closest('dialog') === e.target)
+        closePageColor();
+}, true);
 function applyPageFill(d) { historyRemember(); restorePageFill(d ? JSON.stringify(d) : ''); historyCommit(); closePageColor(); restoreDocumentSelection(); }
 const pcThemeColors = ['#ffffff', '#000000', '#e7e6e6', '#44546a', '#4472c4', '#ed7d31', '#a5a5a5', '#ffc000', '#5b9bd5', '#70ad47'];
 function pcMix(hex, to, amount) { return '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - amount) + to * amount).toString(16).padStart(2, '0')).join(''); }
@@ -7702,15 +8030,21 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pcMenu.hi
     e.stopImmediatePropagation();
 } }, true);
 window.addEventListener('resize', closePageColor);
-pc('None').addEventListener('click', () => { if (colorTarget === highlightColor) {
-    closePageColor();
-    fontCommand('hiliteColor', 'transparent');
-}
-else
-    applyPageFill(null); });
+pc('None').addEventListener('click', () => {
+    const target = colorTarget, checkbox = pcNoColorCheckbox(target);
+    if (target === highlightColor) {
+        closePageColor();
+        fontCommand('hiliteColor', 'transparent');
+    } else if (checkbox) {
+        closePageColor();
+        checkbox.checked = true;
+        checkbox.dispatchEvent(new Event('input', {bubbles:true}));
+        checkbox.dispatchEvent(new Event('change', {bubbles:true}));
+    } else if (!target) applyPageFill(null);
+});
 pc('More').addEventListener('click', () => { const target = colorTarget; if (target) {
     closePageColor();
-    if (typeof target.showPicker === 'function')
+    if (target.isConnected && !target.matches(':disabled') && typeof target.showPicker === 'function')
         target.showPicker();
     return;
 } let d; try {
@@ -8994,7 +9328,217 @@ function chartEChartsOption(chart, floor = chartMinTextPx) {
     if(type==='lollipop'){opt.legend.show=false;opt.series.push(...series.map(a=>({name:a.name,type:'scatter',data:a.data,symbolSize:10,itemStyle:{color:a.color},label:{show:false}})));}
     return opt;
 }
-function chartSVG(chart, floor = chartMinTextPx) {
+// IDs semânticos: não se usa o valor numérico como identidade da legenda.
+// Categorias e campos persistem mesmo quando a fonte de dados é atualizada.
+function wxChartLabelKey(chart, option, i, j, text, dataType) {
+    const series = option.series[i], datum = series?.data?.[j], src = chart.series?.[i];
+    const field = src?.field || series?.name || src?.label || i;
+    let category = datum?.name;
+    if (series?.type === 'heatmap' && Array.isArray(datum?.value)) {
+        const [x,y] = datum.value;
+        return JSON.stringify(['label',chart.chartType,chart.series?.[y]?.field || chart.series?.[y]?.label || y,chart.categories?.[x] ?? x]);
+    }
+    if (['treemap','sunburst','sankey'].includes(chart.chartType))
+        return JSON.stringify(['label',chart.chartType,i,dataType||'',String(text).split('\n')[0],j]);
+    const axis = [].concat(option.xAxis || [],option.yAxis || []).find(a=>a.type==='category');
+    category ??= axis?.data?.[j] ?? chart.categories?.[j] ?? j;
+    return JSON.stringify(['label',chart.chartType,field,category]);
+}
+function wxChartTextRect(x,y,w,h) {
+    return {x:Math.max(0,Math.min(480-Math.min(480,w),x)),y:Math.max(0,Math.min(300-Math.min(300,h),y)),
+        width:Math.min(480,Math.max(6,w)),height:Math.min(300,Math.max(6,h))};
+}
+function wxChartBoxEntries(chart, option, floor, output) {
+    const taken = new Map(), captureSeries = new Set(), captured = new Set();
+    const ctx = document.createElement('canvas').getContext('2d');
+    const measure = (text,size) => {
+        if(ctx)ctx.font=size+'px Arial, sans-serif';
+        return Math.max(1,...String(text).split('\n').map(t=>ctx?ctx.measureText(t).width:t.length*size*.58));
+    };
+    const add = (key,text,rect,size,color='#333',swatch='',align='left',title=false) => {
+        text=String(text??''); if(!text.trim())return;
+        const count=taken.get(key)||0;taken.set(key,count+1);
+        const k=count ? key+'#'+count : key;
+        const w=Math.max(rect.width+6,measure(text,size)+6+(swatch?size+2:0));
+        const h=Math.max(rect.height+2,size*1.14*text.split('\n').length+3);
+        const x=align==='right'?rect.x+rect.width-w:align==='center'?rect.x+(rect.width-w)/2:rect.x;
+        const entry={key:k,text,rect:wxChartTextRect(x,rect.y,w,h),size,color,swatch,align,title};
+        output.push(entry);return entry;
+    };
+    // Somente o tipo Colunas verticais usa rótulos de valores verticais.
+    // Reserve espaço acima das colunas para a altura dos rótulos girados.
+    const verticalColumns=chart.chartType==='bar';
+    if(verticalColumns&&option.grid){
+        const labels=(option.series||[]).filter(ser=>ser.type==='bar'&&ser.label?.show!==false)
+            .flatMap(ser=>(ser.data||[]).filter(d=>d?.value!=null).map(d=>({text:d.formatted??d.value,size:Math.max(floor,ser.label?.fontSize||0)})));
+        if(labels.length){
+            const span=Math.max(...labels.map(d=>measure(d.text,d.size)));
+            const top=(chart.title?Math.max(22,floor+10):8)+span+10;
+            option.grid.top=Math.max(Number(option.grid.top)||0,Math.min(120,Math.ceil(top)));
+        }
+    }
+    // Título e legenda de séries possuem conteúdo e posição independentes.
+    if(option.title?.show && chart.title) {
+        const size=Math.max(14,floor), width=measure(chart.title,size);
+        add('title',chart.title,{x:(480-width)/2,y:4,width,height:size*1.2},size,'#333','','center',true);
+        option.title.show=false;
+    }
+    if(option.legend?.show) {
+        const seen=new Set(), list=[];
+        for(const [i,ser] of (option.series||[]).entries()) {
+            if(!ser.name||seen.has(ser.name))continue;
+            seen.add(ser.name);
+            const color=ser.itemStyle?.color || chart.series?.[i]?.color || chartPalette[i%chartPalette.length];
+            list.push({name:ser.name,color,key:JSON.stringify(['series',chart.series?.[i]?.field||ser.name])});
+        }
+        const size=Math.max(floor,10), widths=list.map(d=>measure(d.name,size)+size+16), total=widths.reduce((a,b)=>a+b,0);
+        let x=Math.max(6,(480-total)/2),y=300-size*1.35-3;
+        for(const [i,d] of list.entries()) {
+            const w=Math.min(468,widths[i]);
+            if(x+w>474&&x>6){x=6;y=Math.max(0,y-size*1.35-4);}
+            add(d.key,d.name,{x,y,width:w-6,height:size},size,'#333',d.color);
+            x+=w;
+        }
+        option.legend.show=false;
+    }
+    // Rótulos dos eixos de categoria e de valor também são caixas.
+    // Não ocultar axisLabel no option: containLabel alteraria a área do gráfico.
+    // Marca-se o texto no motor SVG e remove-se apenas o span já posicionado.
+    const categoryMarkers = new Map();
+    const usedColors=JSON.stringify(option).toLowerCase();
+    let markerIndex=1;
+    const markAxis = (object, prop, key, allTicks=false, kind='category') => {
+        const style=object[prop]||{};
+        if(style.show===false)return;
+        let marker;
+        do{marker='#'+(markerIndex++).toString(16).padStart(6,'0');}
+        while(usedColors.includes(marker)||categoryMarkers.has(marker));
+        categoryMarkers.set(marker,{key,kind,color:typeof style.color==='string'?style.color:'#54555a'});
+        // Não descarte categorias só por densidade quando o usuário optou
+        // por controlar manualmente a disposição delas.
+        object[prop]={...style,color:marker,hideOverlap:false,...(allTicks?{interval:0}:{})};
+    };
+    for(const name of ['xAxis','yAxis','angleAxis','radiusAxis']) {
+        for(const [i,axis] of [].concat(option[name]||[]).entries())
+            if(axis?.type==='category')markAxis(axis,'axisLabel',name+':'+i,true);
+            else if(axis?.type==='value')markAxis(axis,'axisLabel',name+':'+i,false,'value');
+    }
+    for(const [i,radar] of [].concat(option.radar||[]).entries())
+        if(radar)markAxis(radar,'axisName','radar:'+i);
+    const pie=['pie','doughnut','rose'].includes(chart.chartType);
+    // A legenda lateral da pizza é construída em graphic, não por legend/label.
+    if(pie&&Array.isArray(option.graphic)&&option.graphic.length) {
+        for(const [i,d] of (option.series[0]?.data||[]).entries()) {
+            const x=option.graphic[3*i]?.shape?.x, y=option.graphic[3*i+1]?.style?.y;
+            if(!Number.isFinite(x)||!Number.isFinite(y))continue;
+            add(wxChartLabelKey(chart,option,0,i,d.name),d.name+'\n'+d.formatted,
+                {x,y,width:Math.max(20,480-x-8),height:floor*2.3},floor,'#333',d.itemStyle?.color||'');
+        }
+        delete option.graphic;
+    }
+    let collecting=true;
+    for(const [i,ser] of (option.series||[]).entries()) {
+        // Os medidores utilizam title e detail, não labelLayout.
+        if(ser.type==='gauge'&&ser.data?.[0]) {
+            const d=ser.data[0],cx=parseFloat(ser.center?.[0])*4.8,cy=parseFloat(ser.center?.[1])*3,r=parseFloat(ser.radius)*1.5;
+            const raw=typeof ser.detail?.formatter==='function'?ser.detail.formatter(d.value):d.value;
+            const text=d.name+'\n'+raw;
+            if(Number.isFinite(cx)&&Number.isFinite(cy)&&Number.isFinite(r)) {
+                add(JSON.stringify(['gauge',d.name]),text,{x:cx-48,y:cy+r*.28,width:96,height:floor*2.3},floor,'#333','','center');
+                ser.title={...ser.title,show:false};ser.detail={...ser.detail,show:false};
+            }
+            continue;
+        }
+        // Gráfico de cascata usa renderItem; seus textos vêm da própria execução.
+        if(ser.type==='custom'&&typeof ser.renderItem==='function') {
+            const render=ser.renderItem;
+            ser.renderItem=(params,api)=>{
+                const result=render(params,api);
+                if(result?.children)result.children=result.children.filter(child=>{
+                    if(child.type!=='text')return true;
+                    const st=child.style||{},key=wxChartLabelKey(chart,option,i,params.dataIndex,st.text);
+                    if(collecting&&!captured.has(key)) {
+                        captured.add(key);const size=Math.max(floor,st.fontSize||0),w=measure(st.text,size);
+                        add(key,st.text,{x:st.x-w/2,y:st.y-size/2,width:w,height:size},size,st.fill||'#333','','center');
+                    }
+                    return false;
+                });
+                return result;
+            };
+            continue;
+        }
+        const layout=ser.labelLayout;
+        ser.labelLayout=p=>{
+            if(collecting&&p?.labelRect&&p.text!=null&&String(p.text).trim()) {
+                const ident=JSON.stringify([i,p.dataIndex,p.dataType||'']);
+                if(!captured.has(ident)) {
+                    captured.add(ident);captureSeries.add(i);
+                    const d=ser.data?.[p.dataIndex], rect=p.labelRect;
+                    const size=Math.max(floor,ser.label?.fontSize||0);
+                    const color=ser.label?.color||'#333', swatch=pie?d?.itemStyle?.color||'':'';
+                    // Com linhas radiais, use a cor da fatia na linha; o
+                    // quadrado colorido fica reservado à legenda lateral.
+                    const guide=pie&&Array.isArray(p.labelLinePoints)&&p.labelLinePoints.length>=2&&
+                        p.labelLinePoints.slice(0,2).every(q=>Array.isArray(q)&&q.length===2&&q.every(Number.isFinite));
+                    const entry=add(wxChartLabelKey(chart,option,i,p.dataIndex,p.text,p.dataType),p.text,rect,size,color,guide?'':swatch,p.align==='right'?'right':p.align==='left'?'left':'center');
+                    if(entry&&guide&&/^#[0-9a-f]{3,8}$/i.test(swatch))
+                        entry.guide={points:p.labelLinePoints.slice(0,2).map(q=>q.slice()),color:swatch};
+                    // Use a geometria real de cada barra, inclusive as de
+                    // zero e as negativas, cuja borda superior é o eixo zero.
+                    if(entry&&verticalColumns&&ser.type==='bar'&&p.rect&&
+                        [p.rect.x,p.rect.y,p.rect.width].every(Number.isFinite)){
+                        entry.columnAnchor={x:p.rect.x+p.rect.width/2,y:p.rect.y};
+                    }
+                }
+            }
+            return {...(typeof layout==='function'?layout(p):layout||{}),hideOverlap:false};
+        };
+    }
+    // Render 1: o motor calcula as posições. Render 2: somente os desenhos,
+    // eliminando os rótulos que efetivamente se tornaram caixas do Wordex.
+    return {
+        finish() {
+            collecting=false;
+            for(const i of captureSeries) {
+                const ser=option.series[i];
+                ser.label={...ser.label,show:false};
+                ser.labelLine={...ser.labelLine,show:false};
+                if(ser.upperLabel)ser.upperLabel={...ser.upperLabel,show:false};
+            }
+        },
+        captureCategories(instance) {
+            if(!categoryMarkers.size)return;
+            const groups=new Map();
+            // O ECharts/ZRender embutido fornece a geometria final dos spans.
+            // O Text pai contém o nome pleno, mesmo se o desenho truncou o texto.
+            for(const el of instance.getZr().storage.getDisplayList(true)) {
+                const meta=categoryMarkers.get(String(el.style?.fill||'').toLowerCase());
+                if(el.type!=='tspan'||!meta)continue;
+                const parent=el.parent||el, text=String(parent.style?.text??el.style?.text??'');
+                if(!text.trim())continue;
+                const rect=el.getBoundingRect().clone(), tx=el.getComputedTransform();
+                if(tx)rect.applyTransform(tx);
+                if(![rect.x,rect.y,rect.width,rect.height].every(Number.isFinite))continue;
+                let entry=groups.get(parent);
+                if(!entry) {
+                    const style=parent.style||{}, font=String(el.style?.font||style.font||'');
+                    const size=Math.max(floor,Number(font.match(/([0-9.]+)px/)?.[1])||0);
+                    entry={meta,text,rect,size,align:['left','right','center'].includes(style.align)?style.align:'center',spans:[]};
+                    groups.set(parent,entry);
+                } else entry.rect.union(rect);
+                entry.spans.push(el);
+            }
+            for(const entry of groups.values()) {
+                const {meta,text,rect,size,align,spans}=entry;
+                add(JSON.stringify([meta.kind,chart.chartType,meta.key,text]),text,rect,size,meta.color,'',align);
+                // Remove somente os spans convertidos. Os eixos e a geometria
+                // do gráfico não mudam porque o layout já foi calculado.
+                for(const el of spans)el.ignore=true;
+            }
+        }
+    };
+}
+function chartSVG(chart, floor = chartMinTextPx, boxes = null) {
     const option=chartEChartsOption(chart, floor);
     if(option.notice)return chartNotice(option.notice, floor);
     chartApplyFontFloor(option, floor);
@@ -9007,10 +9551,17 @@ function chartSVG(chart, floor = chartMinTextPx) {
     }
     let instance;
     try {
+        const finish=boxes?wxChartBoxEntries(chart,option,floor,boxes):null;
         instance=chartLibrary().init(null,null,{renderer:'svg',ssr:true,width:480,height:300});
         instance.setOption(option);
+        if(finish) {
+            finish.finish();
+            instance.setOption(option,{notMerge:true});
+            finish.captureCategories(instance);
+        }
         return instance.renderToSVGString();
     } catch(error) {
+        if(boxes)boxes.length=0;
         console.error('WORDEX: falha ao desenhar gráfico ECharts',error);
         // O gráfico antigo permanece disponível como salvaguarda para os sete tipos originais.
         if(['bar','hbar','line','pie','doughnut','stacked','hstacked'].includes(chart.chartType))return chartLegacySVG(chart, floor);
@@ -9253,12 +9804,100 @@ function chartMaterialize(c, items) { c = { ...c, series: chartSelected(c) }; if
 } return { ...c, chartLayout: 'category-per-series', categories: series.map(a => a.label), series: series.map((a, i) => ({ ...a, values: series.map((_, j) => i === j ? chartMeasure(items[0]?.[a.field]) : null), labels: series.map((_, j) => i === j ? chartValue(items[0]?.[a.field]) : '') })) }; }
 // Cache transitório: preserva os dados materializados de cada ocorrência do gráfico.
 const chartRenderCache = new WeakMap();
+function wxChartSetBoxText(box,text) {
+    // Enquanto o valor de origem não mudar, preserve inclusive as edições
+    // manuais, formatação e quebras de linha; um novo valor volta a ser gerado.
+    if(box.dataset.wxChartText===text)return;
+    const p=box.querySelector('.paragraph');
+    if(!p){const n=document.createElement('div');n.className='paragraph';n.textContent=text;box.replaceChildren(n);return;}
+    const walker=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);
+    const nodes=[];let n;while(n=walker.nextNode())nodes.push(n);
+    if(nodes.length){nodes[0].data=text;nodes.slice(1).forEach(x=>x.remove());}
+    else p.textContent=text;
+    for(const child of [...box.children])if(child!==p)child.remove();
+    for(const br of p.querySelectorAll('br'))br.remove();
+}
+function wxChartSyncBoxes(img, specs) {
+    const paragraph=img.closest('.object-paragraph');
+    if(!paragraph)return;
+    let host=paragraph.querySelector(':scope > .object-host');
+    if(!host&&specs.length){
+        const primary=img.closest('.image-frame')||img;
+        host=document.createElement('span');host.className='object-host';primary.before(host);host.append(primary);
+    }
+    if(!host)return;
+    const old=new Map([...host.querySelectorAll(':scope > .textbox[data-wx-chart-box]')].map(b=>[b.dataset.wxChartBox,b]));
+    const w=img.clientWidth||parseFloat(img.style.width)||480,h=img.clientHeight||parseFloat(img.style.height)||300;
+    const physical=Math.min(w/480,h/300,1)*(Number(img.closest('.image-frame')?.dataset.scale)||1);
+    for(const d of specs){
+        let box=old.get(d.key);
+        if(box)old.delete(d.key);
+        else{
+            box=document.createElement('div');box.className='textbox';
+            box.dataset.wxChartBox=d.key;
+            box.dataset.wxStretch='1';
+            box.contentEditable=page.contains(img)?'true':'false';box.tabIndex=0;
+            const r=d.rect,size=Math.max(chartMinTextPx,d.size*physical);
+            Object.assign(box.style,{left:r.x/480*100+'%',top:r.y/300*100+'%',width:r.width/480*100+'%',background:'transparent',border:'0',fontFamily:'Arial, sans-serif',fontSize:size+'px',color:d.color});
+            const p=document.createElement('div');p.className='paragraph';
+            Object.assign(p.style,{fontFamily:'Arial, sans-serif',fontSize:size+'px',color:d.color,textAlign:d.align,fontWeight:d.title?'bold':'normal',lineHeight:'1.13'});
+            box.append(p);host.append(box);
+        }
+        // As posições automáticas acompanham novos valores. Uma caixa que
+        // o usuário moveu ou redimensionou mantém sua posição/formatação.
+        if(box.dataset.wxStretch===undefined){
+            box.dataset.wxStretch='1';
+            if(!box.hasAttribute('data-wx-chart-positioned')||!box.style.width.endsWith('px'))box.style.width='100%';
+            box.style.removeProperty('height');
+        }
+        if(!box.hasAttribute('data-wx-chart-positioned')){
+            const r=d.rect, factor=d.align==='right'?1:d.align==='center' ? .5 : 0;
+            box.dataset.wxChartAnchor=String((r.x+r.width*factor)/480);
+            box.dataset.wxChartAlign=d.align;
+            Object.assign(box.style,{left:r.x/480*100+'%',top:r.y/300*100+'%',width:wxTextboxStretchEnabled(box)?'100%':r.width/480*100+'%'});
+            if(d.columnAnchor){
+                box.dataset.wxChartAnchor=String(d.columnAnchor.x/480);
+                box.dataset.wxChartColumnY=String(d.columnAnchor.y/300);
+                box.style.transform='rotate(-90deg)';
+            }else if(box.dataset.wxChartColumnY!==undefined){
+                delete box.dataset.wxChartColumnY;
+                box.style.removeProperty('transform');
+            }
+        }
+        if(d.title)box.dataset.wxChartTitle='1';
+        if(/^#[0-9a-f]{3,8}$/i.test(d.swatch)){
+            box.dataset.wxChartColor=d.swatch;box.style.setProperty('--wx-chart-color',d.swatch);
+        }else{
+            delete box.dataset.wxChartColor;box.style.removeProperty('--wx-chart-color');
+        }
+        if(d.guide)box.dataset.wxChartGuide=JSON.stringify(d.guide);
+        else delete box.dataset.wxChartGuide;
+        wxChartSetBoxText(box,d.text);
+        box.dataset.wxChartText=d.text;
+        box.title=d.title?'Título do gráfico (editável)':'Legenda editável (não altera os dados do gráfico)';
+    }
+    for(const box of old.values())box.remove();
+    // Recalcula as ligações após mudanças de dados, inclusive no paginado.
+    if(host.isConnected)wxConstrainObjectHost(host,page.contains(img)?wxViewScale():1);
+}
 function chartDraw(img, data, empty, title) {
-    const floor=chartFontFloor(img);
-    const svg=empty?chartNotice('Gráfico sem dados',floor):chartSVG(data,floor);
+    const floor=chartFontFloor(img), boxes=[];
+    const svg=empty?chartNotice('Gráfico sem dados',floor):chartSVG(data,floor,boxes);
     img.src='data:image/svg+xml;base64,'+btoa(Array.from(new TextEncoder().encode(svg),b=>String.fromCharCode(b)).join(''));
     img.alt=title||'Gráfico';
+    wxChartSyncBoxes(img,boxes);
     chartRenderCache.set(img,{data,empty,title,floor});
+}
+function wxChartTitleChanged(box) {
+    const img=box.parentElement?.querySelector('img[data-chart]'),c=img&&chartRead(img);
+    if(!c)return;
+    const title=box.innerText??box.textContent;
+    if(c.title!==title){
+        c.title=title;img.dataset.chart=JSON.stringify(c);img.alt=title||'Gráfico';
+        box.dataset.wxChartText=title;
+        const cached=chartRenderCache.get(img);
+        if(cached){cached.title=title;cached.data.title=title;}
+    }
 }
 function chartPaint(img,c,items) {
     chartDraw(img,chartMaterialize(c,items),!!c.source&&!items.length,c.title);
@@ -9286,13 +9925,16 @@ function chartEditorRefresh(img) {
     else records=wxLabelConfig()?.path?.length?mergeRecordsAt(wxLabelConfig().path):[].concat(mergeData);
     const record=records.filter(Boolean).find(r=>mergeOwn(r,c.source)!==undefined);
     const items=record?chartItems([record],c.source):[];
-    if(items.length)chartPaint(img,c,items);
+    chartPaint(img,c,items);
 }
 function chartRefreshEditor() {
     for(const img of page.querySelectorAll('img[data-chart]'))chartEditorRefresh(img);
 }
 function chartRead(img) { try {
-    return JSON.parse(img.dataset.chart);
+    const c=JSON.parse(img.dataset.chart);
+    // Compatibilidade com gráficos gravados antes da v460.
+    if(c&&typeof c==='object')delete c.legendTextboxes;
+    return c;
 }
 catch {
     return null;
@@ -9430,7 +10072,7 @@ function mergeFieldDescriptor(key, scopes) {
 }
 function mergeResolve(key, scopes) { const f = mergeFieldDescriptor(key, scopes); return f ? String(f.value ?? '') : undefined; }
 function mergeText(root, scopes) {
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode(n) { return n.parentElement?.closest('script,style,.section-name') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode(n) { return n.parentElement?.closest('script,style,.section-name,.textbox[data-wx-chart-box]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
     const nodes = [];
     let n;
     while (n = walker.nextNode())
@@ -9634,17 +10276,17 @@ function wordexPreviewHost() {
 // Produtos finais: gravação interna automática; cópia externa somente por clique.
 async function wordexCopyOutput(blob,category,base){
     const pdf=category==='documents', suffix=pdf?'.document.pdf':'.resultpage.html';
-    // No editor com pasta de trabalho autorizada, o PDF permanece em work/documents.
+    // No editor, ambos os formatos são gravados na respectiva pasta de trabalho.
     // A página de resultados independente conserva a opção de cópia externa.
-    if(pdf&&typeof wxWorkList==='function'&&typeof IsEmbedded!=='undefined'&&!IsEmbedded){
+    if((pdf||category==='resultpages')&&typeof wxWorkList==='function'&&typeof IsEmbedded!=='undefined'&&!IsEmbedded){
         try{
-            const entries=await wxWorkList('documents');
-            const chosen=await wxAskSaveName(wxBaseFileName(base),entries.map(entry=>wxBaseFileName(entry.name)),'Salvar documento');
+            const entries=await wxWorkList(category);
+            const chosen=await wxAskSaveName(wxBaseFileName(base),entries.map(entry=>wxBaseFileName(entry.name)),pdf?'Salvar documento':'Salvar ResultPage');
             if(chosen===null)return false;
-            const existing=await wxWorkRead('documents',chosen);
+            const existing=await wxWorkRead(category,chosen);
             if(existing&&!await wxConfirm('Deseja sobrescrever o arquivo?'))return false;
-            return await wxSaveBlob('documents',blob,chosen,false);
-        }catch(e){if(e.name==='AbortError')return false;wxAlert('Não foi possível salvar o documento: '+e.message);return false;}
+            return await wxSaveBlob(category,blob,chosen,false);
+        }catch(e){if(e.name==='AbortError')return false;wxAlert((pdf?'Não foi possível salvar o documento: ':'Não foi possível salvar o ResultPage: ')+e.message);return false;}
     }
     const types=[{description:pdf?'Documento Wordex':'Páginas Wordex',accept:{[pdf?'application/x-wordex-document':'application/x-wordex-resultpage']:[suffix]}}];
     // Somente Salvar como: conservar o texto anterior ao primeiro ponto.
@@ -10042,9 +10684,8 @@ function wordexPagedHtml() {
     doc.head.append(style);
     const toolbar = doc.createElement('div');
     toolbar.id = 'wordexPagedToolbar';
-    toolbar.innerHTML = '<button id="wordexPrint" type="button"></button><button id="wordexSaveCopy" type="button"></button><button id="wordexConvertPdf" type="button"></button><span id="wordexPdfStatus" role="status"></span><span id="wordexPdfElapsed" style="font-variant-numeric:tabular-nums;white-space:nowrap" aria-live="off"></span>';
+    toolbar.innerHTML = '<button id="wordexPrint" type="button"></button><button id="wordexConvertPdf" type="button"></button><span id="wordexPdfStatus" role="status"></span><span id="wordexPdfElapsed" style="font-variant-numeric:tabular-nums;white-space:nowrap" aria-live="off"></span>';
     wordexPreviewIcon(toolbar.querySelector('#wordexPrint'),'print','Imprimir...');
-    wordexPreviewIcon(toolbar.querySelector('#wordexSaveCopy'),'save','Salvar como...');
     const generatePdf=wordexPreviewIcon(toolbar.querySelector('#wordexConvertPdf'),'pdf','Gerar documento PDF');
     generatePdf.append(doc.createTextNode('Gerar documento PDF'));
     Object.assign(generatePdf.style,{width:'auto',padding:'4px 10px',gap:'6px',whiteSpace:'nowrap'});
@@ -10061,7 +10702,7 @@ function wordexPagedHtml() {
     const pdfLibs=document.getElementById('wordexPdfLibs');
     if(pdfLibs)doc.body.append(doc.importNode(pdfLibs,true));
     const script = doc.createElement('script');
-    script.textContent = 'const wxMessageIcons='+JSON.stringify(wxMessageIcons)+';const wxFileTypes='+JSON.stringify(wxFileTypes)+';'+[wxDialogShow,wxMessage,wxMessageNext,wxAlert,wxConfirm,wxPrompt,wxBaseFileName,wxPickerOptions,wxPickerSuffixes,wxDialogName,wxCheckOutputName,wxPickOutput,wordexPreviewHost,wordexCopyOutput,wordexBindSaveCopy,wordexPreviewIcon,wordexAddSaveCopy,wordexSavePreviewBlob,wordexPreviewLayer,wordexPdfViewer,wordexShowPdf,wordexBuildLocalPdf,wordexBuildPdf].map(fn=>fn.toString()).join(';')+';let wxLastBaseName=wxBaseFileName(document.documentElement.dataset.wxLastFileName);Object.defineProperty(window,"wxLastFileName",{enumerable:true,get:()=>wxLastBaseName,set:value=>{wxLastBaseName=wxBaseFileName(value);}});(' + wordexPdfRuntime.toString() + ')();const printPages=' + wordexPrintRuntime.toString() + ';document.getElementById(\'wordexPrint\').onclick=printPages;wordexBindSaveCopy(document.getElementById(\'wordexSaveCopy\'),()=>{const copy=document.documentElement.cloneNode(true);copy.querySelector(\'#wordexSaveCopy\').removeAttribute(\'disabled\');copy.querySelector(\'#wordexConvertPdf\').removeAttribute(\'disabled\');copy.querySelector(\'#wordexPdfStatus\').textContent=\'\';copy.querySelector(\'#wordexPdfElapsed\').textContent=\'\';return new Blob([\'<!DOCTYPE html>\\n\'+copy.outerHTML],{type:\'text/html;charset=utf-8\'});},\'resultpages\',window.wxLastFileName);';
+    script.textContent = 'const wxMessageIcons='+JSON.stringify(wxMessageIcons)+';const wxFileTypes='+JSON.stringify(wxFileTypes)+';'+[wxDialogShow,wxMessage,wxMessageNext,wxAlert,wxConfirm,wxPrompt,wxBaseFileName,wxPickerOptions,wxPickerSuffixes,wxDialogName,wxCheckOutputName,wxPickOutput,wordexPreviewHost,wordexCopyOutput,wordexBindSaveCopy,wordexPreviewIcon,wordexAddSaveCopy,wordexSavePreviewBlob,wordexPreviewLayer,wordexPdfViewer,wordexShowPdf,wordexBuildLocalPdf,wordexBuildPdf].map(fn=>fn.toString()).join(';')+';let wxLastBaseName=wxBaseFileName(document.documentElement.dataset.wxLastFileName);Object.defineProperty(window,"wxLastFileName",{enumerable:true,get:()=>wxLastBaseName,set:value=>{wxLastBaseName=wxBaseFileName(value);}});(' + wordexPdfRuntime.toString() + ')();const printPages=' + wordexPrintRuntime.toString() + ';document.getElementById(\'wordexPrint\').onclick=printPages;';
     doc.body.append(script);
     return '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
 }
@@ -10433,6 +11074,7 @@ async function wxPreviewReport(pdfOnly=false) {
                     if(pdfOnly)throw Error('A geração do Report foi interrompida.');
                     return;
                 }
+                wxConstrainTextboxes(source);
                 const refBefore = output.querySelectorAll('.pagex-page').length;
                 pagexPaginate(source, output, warnings);
                 wxRefPageNumbers([...output.querySelectorAll('.pagex-page')].slice(refBefore), refBefore);
@@ -10441,7 +11083,7 @@ async function wxPreviewReport(pdfOnly=false) {
         if(pdfOnly&&(run!==pagexRun||!mergeResults.open))throw Error('A geração do Report foi interrompida.');
         const sheets = [...output.querySelectorAll('.pagex-page')];
         sheets.forEach((sheet, i) => { if (sheet.dataset.borderPage)
-            borderOverlay(sheet, borderDescriptor(sheet.dataset.borderPage, 9), true, i + 1); pagexReplaceMacros(sheet, { '@PageNumber': String(i + 1), '@PageCount': String(sheets.length) }); });
+            borderOverlay(sheet, borderDescriptor(sheet.dataset.borderPage, 9), true, i + 1); pagexReplaceMacros(sheet, { '@PageNumber': String(i + 1), '@PageCount': String(sheets.length) }); wxConstrainTextboxes(sheet); });
         mg('Print').disabled = mg('GeneratePdf').disabled = !sheets.length || !!output.querySelector('.wx-label-overflow');
         status.textContent = sheets.length + ' página(s).' + (warnings.size ? ' Atenção: ' + [...warnings].join(' ') : '');
         status.classList.toggle('pagex-warning', !!warnings.size);
@@ -11713,13 +12355,78 @@ page.addEventListener('mouseup', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && wxPaint)
     wxPaintClear(); }, true);
-wxId('wxSymbol').onchange = e => { const value = e.target.value; e.target.value = ''; if (!value)
-    return; restoreDocumentSelection(); if (!activeParagraph?.classList.contains('object-paragraph')) {
+// O seletor nativo muda o foco; conserve o caret no host de edição real.
+const wxSymbolSelect = wxId('wxSymbol');
+let wxSymbolTarget = null;
+function wxSymbolEditableTarget(range) {
+    if (!range || !activeSection.contains(range.startContainer) || !activeSection.contains(range.endContainer))
+        return null;
+    let r = range.cloneRange();
+    // O Chromium também pode representar o caret diretamente no host da caixa.
+    if (r.collapsed && r.startContainer.nodeType === 1 && r.startContainer.matches('.textbox')) {
+        const box = r.startContainer, after = box.childNodes[r.startOffset], before = box.childNodes[r.startOffset - 1];
+        const next = after?.matches?.('.paragraph:not(.object-paragraph)') ? after : null;
+        const prev = before?.matches?.('.paragraph:not(.object-paragraph)') ? before : null;
+        const p = next || prev;
+        if (p) { r.selectNodeContents(p); r.collapse(!!next); }
+    }
+    const first = paragraphAt(r.startContainer), last = paragraphAt(r.endContainer);
+    const editable = p => p?.isConnected && p.isContentEditable &&
+        !p.classList.contains('object-paragraph') && !p.closest('tr.wx-row-invisible,td.wx-column-invisible');
+    if (!editable(first) || !editable(last) || paragraphContainer(first) !== paragraphContainer(last))
+        return null;
+    if (first !== last && r.cloneContents().querySelector('.object-paragraph,[contenteditable="false"]'))
+        return null;
+    return { p: first, last, range: r };
+}
+function wxCaptureSymbolTarget() {
+    rememberDocumentSelection();
+    const selection = window.getSelection();
+    const r = documentHasFocus() && selection.rangeCount ? selection.getRangeAt(0) : documentRange;
+    wxSymbolTarget = wxSymbolEditableTarget(r);
+}
+wxSymbolSelect.addEventListener('pointerdown', wxCaptureSymbolTarget, true);
+wxSymbolSelect.addEventListener('focus', wxCaptureSymbolTarget);
+wxSymbolSelect.addEventListener('change', e => {
+    const value = e.target.value;
+    e.target.value = '';
+    const target = wxSymbolEditableTarget(wxSymbolTarget?.range || documentRange);
+    wxSymbolTarget = null;
+    if (!value || !target || (wxTableSelection?.cell?.isConnected && activeSection.contains(wxTableSelection.table)))
+        return;
+    const {p, range} = target;
+    focusEditingContainer(p);
+    selectParagraph(p);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    clearToolbarSelection();
+    rememberDocumentSelection();
     historyRemember();
-    document.execCommand('insertText', false, value);
+    // Inserção nativa primeiro; alguns hosts editáveis aninhados recusam o comando.
+    const before = p.innerHTML, identical = !range.collapsed && range.toString() === value;
+    let inserted = false;
+    try { inserted = document.execCommand('insertText', false, value); } catch {}
+    if (p.innerHTML === before && (!inserted || !identical) && p === target.last) {
+        // Uma substituição idêntica pode não alterar o HTML; não duplique o símbolo.
+        const backup = wxSymbolEditableTarget(range);
+        if (backup?.p === p && backup.last === p && p.innerHTML === before) {
+            const r = backup.range;
+            const empty = r.collapsed && p.childNodes.length === 1 && p.firstChild.nodeName === 'BR';
+            if (empty) { p.replaceChildren(); r.selectNodeContents(p); r.collapse(true); }
+            r.deleteContents();
+            const text = document.createTextNode(value);
+            r.insertNode(text);
+            r.setStartAfter(text);
+            r.collapse(true);
+            sel.removeAllRanges();
+            sel.addRange(r);
+        }
+    }
     rememberDocumentSelection();
     historyCommit();
-} };
+    updateImageSelection();
+});
 wxId('wxLink').onclick = async () => { if (activeParagraph?.classList.contains('object-paragraph'))
     return; const value = await wxPrompt('Endereço do hiperlink (https:// ou mailto:)', 'https://'); if (!value || !/^(https?:\/\/|mailto:)/i.test(value))
     return; restoreDocumentSelection(); if (documentRange?.collapsed) {
@@ -11743,7 +12450,29 @@ wxId('wxFull').onclick = async () => { try {
 catch (e) {
     wxAlert('Tela cheia indisponível neste navegador.');
 } };
-// Duplo clique: encaminha o objeto ao diálogo já existente.
+// Uma seleção de texto (ou um duplo clique sobre um caractere) sempre tem
+// precedência sobre o diálogo de configuração do objeto.
+function wxDoubleClickOnText(e, scope) {
+    if(!scope)return false;
+    const selection=window.getSelection();
+    if(selection&&!selection.isCollapsed&&selection.toString().length&&
+        scope.contains(selection.anchorNode)&&scope.contains(selection.focusNode))return true;
+    if(!Number.isFinite(e.clientX)||!Number.isFinite(e.clientY))return false;
+    const caret=document.caretPositionFromPoint?.(e.clientX,e.clientY)||
+        document.caretRangeFromPoint?.(e.clientX,e.clientY);
+    const node=caret?.offsetNode||caret?.startContainer, offset=caret?.offset??caret?.startOffset;
+    if(node?.nodeType!==3||!scope.contains(node)||!Number.isInteger(offset))return false;
+    // O caret cai na fronteira mais próxima entre letras. Confira ambos os
+    // caracteres vizinhos, mas não confunda a área vazia da caixa com texto.
+    for(const index of [offset-1,offset]){
+        if(index<0||index>=node.length||!node.data[index].trim())continue;
+        const r=document.createRange();r.setStart(node,index);r.setEnd(node,index+1);
+        for(const rect of r.getClientRects())
+            if(e.clientX>=rect.left&&e.clientX<=rect.right&&e.clientY>=rect.top&&e.clientY<=rect.bottom)return true;
+    }
+    return false;
+}
+// Duplo clique: despachante único, abre somente o diálogo do tipo de objeto.
 page.addEventListener('dblclick', e => {
     if (e.button !== 0 || e.ctrlKey || e.shiftKey || e.altKey || e.metaKey)
         return;
@@ -11757,12 +12486,10 @@ page.addEventListener('dblclick', e => {
     const table = target.closest('table.wordex-table');
     if (!box && !img && !table)
         return;
-    // Uma seleção textual nativa tem precedência sobre a configuração da tabela.
+    // Seleção textual nativa tem precedência em caixas, células e qualquer
+    // texto editável do objeto. Não abre diálogos nem desfaz a seleção.
     const cell = target.closest('.wordex-cell');
-    const selection = window.getSelection();
-    if (table && cell && selection && !selection.isCollapsed &&
-        cell.contains(selection.anchorNode) && cell.contains(selection.focusNode) && selection.toString().length)
-        return;
+    if(wxDoubleClickOnText(e,box||cell))return;
     e.preventDefault();
     e.stopPropagation();
     if (section !== activeSection)
@@ -11787,7 +12514,9 @@ page.addEventListener('dblclick', e => {
         if (!p)
             return;
         selectImageParagraph(p, true);
-        if (image.dataset.chart)
+        if (image.dataset.wxShape)
+            wxOpenShape(image);
+        else if (image.dataset.chart)
             chartOpen(image);
         else
             openImageSource(image);
@@ -11986,6 +12715,7 @@ async function wxRenderLabels(output, warnings, run) { const c = wxLabelConfig()
     sheet.append(item);
     chartRefreshRendered(item);
     await pagexWaitResources(item);
+    wxConstrainTextboxes(item);
     const body = item.querySelector('.page-body'), box = body.getBoundingClientRect();
     const overflow = body.scrollHeight > body.clientHeight + 1 || body.scrollWidth > body.clientWidth + 1 || [...body.querySelectorAll('.paragraph,table,img,.textbox,.image-frame,svg,canvas')].some(e => { const r = e.getBoundingClientRect(); return r.bottom > box.bottom + 1 || r.right > box.right + 1 || r.left < box.left - 1 || r.top < box.top - 1; });
     if (overflow) {
@@ -12200,7 +12930,25 @@ const wxShapeGet = id => document.getElementById(id);
 // ============================================================================
 // 27 — Formas geométricas
 // ============================================================================
-function wxShapeSvg(kind, fill, stroke, weight) { const square = ['circle', 'diamond', 'star'].includes(kind), line = kind === 'line'; return `<svg xmlns="http://www.w3.org/2000/svg" width="${square ? 120 : 180}" height="${line ? 20 : 120}" viewBox="0 0 100 100" preserveAspectRatio="none"><g fill="${fill}" stroke="${stroke}" stroke-width="${weight}" stroke-linejoin="round" stroke-linecap="round">${wxShapeDefs[kind][1]}</g></svg>`; }
+// Limites geométricos reais de cada desenho (sem o contorno).
+// O viewBox inclui somente esses limites e a metade da espessura de cada lado.
+const wxShapeBounds = {
+    rectangle:[5,5,95,95], rounded:[5,5,95,95], ellipse:[5,5,95,95],
+    circle:[5,5,95,95], triangle:[5,5,95,95], diamond:[5,5,95,95],
+    line:[5,50,95,50], diagonal:[5,5,95,95], arrow:[5,12,95,88],
+    double:[5,15,95,85], star:[4,5,96,94]
+};
+function wxShapeSvg(kind, fill, stroke, weight) {
+    const square = ['circle', 'diamond', 'star'].includes(kind), line = kind === 'line';
+    const thickness = Number.isFinite(Number(weight)) ? Math.max(0, Math.min(12, Number(weight))) : 1.5;
+    const [x1,y1,x2,y2] = wxShapeBounds[kind];
+    const pad = thickness / 2;
+    const vw = x2-x1+thickness, vh = Math.max(.001,y2-y1+thickness);
+    const width = square ? 120 : 180;
+    // Uma linha horizontal deve ter altura de traço, não virar uma faixa de 20px.
+    const height = line ? Math.max(1, width*vh/vw) : 120;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${x1-pad} ${y1-pad} ${vw} ${vh}" preserveAspectRatio="none"><g fill="${fill}" stroke="${stroke}" stroke-width="${thickness}" stroke-linejoin="round" stroke-linecap="round">${wxShapeDefs[kind][1]}</g></svg>`;
+}
 for (const [key, [label, geometry]] of Object.entries(wxShapeDefs)) {
     const b = document.createElement('button');
     b.type = 'button';
@@ -12242,11 +12990,6 @@ else{
     },()=>wxConfigSessions.get(wxShapeDialog)===session&&wxShapeDialog.open);
 } };
 wxShapeDialog.addEventListener('close',()=>{for(const b of wxShapeDialog.querySelectorAll('button[type="submit"]'))b.disabled=false;restoreDocumentSelection();});
-page.addEventListener('dblclick', e => { const img = e.target.closest('img[data-wx-shape]'); if (img && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    wxOpenShape(img);
-} }, true);
 wxShapeGet('wxPageBreak').onclick = () => insertPageBreak();
 wxShapeGet('wxBlankPage').onclick = () => { if (activeSection.id !== 'body')
     return; insertPageBreak(); if (activeParagraph?.classList.contains('page-break'))
@@ -13292,8 +14035,8 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
                     const w = Math.min(c.widthCm === undefined ? 480 : c.widthCm*96/2.54, imageLimit(p));
                     img.style.width = w+'px'; img.style.height = w*300/480+'px';
                     p.style.textAlign = c.align || 'center';
-                    img.dataset.chart = JSON.stringify(cfg); chartPaint(img,cfg,items);
-                    p.replaceChildren(img); selectImageParagraph(p,false); historyCommit();
+                    img.dataset.chart = JSON.stringify(cfg);
+                    p.replaceChildren(img); chartPaint(img,cfg,items); selectImageParagraph(p,false); historyCommit();
                 } else if (c.op === 'dynamicTable') {
                     const {count,cols,config} = aiDynamicConfig(c);
                     const p = aiAppendParagraph(section,c); insertTable(p,count,cols,config);
@@ -13596,6 +14339,7 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
             const labels=j.fields.filter(f=>/^(nome|name|descri|description|denomina|razao.?social|title|t[ií]tulo)/iu.test(f.field)||/^(nome|name|descri|description|denomina|razao.?social|title|t[ií]tulo)/iu.test(f.as));
             relations.push({j,labels});
             const lookup=new Map(target.rows.filter(r=>r[j.remote]!=null).map(r=>[r[j.remote],r]));
+            if(j.RequireMatch===true)rows=rows.filter(r=>lookup.has(r[j.local]));
             rows=rows.map(r=>({...r,...Object.fromEntries(j.fields.map(f=>[f.as,lookup.get(r[j.local])?.[f.field]??null]))}));
         }
         function maxOccurrences(key,parents){
@@ -13695,8 +14439,10 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
         if(!plan||plan.op!=='excelPlan')throw Error('Plano Excel inválido.');const source=book.sheets[plan.sheet];if(!source)throw Error('Aba inexistente.');
         let rows=source.rows, fields=[...source.headers];const rowMeta=new WeakMap(),numberFormats=new Map(Object.entries(source.numberFormats??{}));source.rows.forEach((r,i)=>rowMeta.set(r,source.cellMeta?.[i]??{}));const sourceFormats=new Map(Object.entries(source.formats??{}));const moneyFields=new Set(source.currencyFields||[]);
         const joins=plan.joins??[];if(!Array.isArray(joins)||joins.length>10)throw Error('Junções inválidas.');
-        for(const j of joins){const target=book.sheets[j.sheet];if(!target||!fields.includes(j.local)||!target.headers.includes(j.remote)||!Array.isArray(j.fields))throw Error('Junção inválida.');const lookup=new Map(),targetMeta=new WeakMap();target.rows.forEach((r,i)=>targetMeta.set(r,target.cellMeta?.[i]??{}));for(const r of target.rows){const k=r[j.remote];if(k===null)continue;if(lookup.has(k))throw Error('Chave não exclusiva na aba '+j.sheet+': '+j.remote);lookup.set(k,r);}
+        for(const j of joins){const target=book.sheets[j.sheet];if(!target||!fields.includes(j.local)||!target.headers.includes(j.remote)||!Array.isArray(j.fields))throw Error('Junção inválida.');const lookup=new Map(),targetMeta=new WeakMap();target.rows.forEach((r,i)=>targetMeta.set(r,target.cellMeta?.[i]??{}));for(const r of target.rows){const k=r[j.remote];if(k==null)continue;if(lookup.has(k))throw Error('Chave não exclusiva na aba '+j.sheet+': '+j.remote);lookup.set(k,r);}
             for(const f of j.fields){if(!target.headers.includes(f.field)||typeof f.as!=='string'||!f.as||fields.includes(f.as))throw Error('Campo de junção inválido.');fields.push(f.as);if(Object.hasOwn(target.formats??{},f.field))sourceFormats.set(f.as,target.formats[f.field]);if(target.currencyFields?.includes(f.field))moneyFields.add(f.as);if(Object.hasOwn(target.numberFormats??{},f.field))numberFormats.set(f.as,target.numberFormats[f.field]);}
+            if(j.RequireMatch!==undefined&&typeof j.RequireMatch!=='boolean')throw Error('RequireMatch inválido.');
+            if(j.RequireMatch===true)rows=rows.filter(r=>lookup.has(r[j.local]));
             rows=rows.map(r=>{const t=lookup.get(r[j.local]),next={...r,...Object.fromEntries(j.fields.map(f=>[f.as,t?.[f.field]??null]))};rowMeta.set(next,{...rowMeta.get(r),...Object.fromEntries(j.fields.flatMap(f=>{const m=t&&targetMeta.get(t)?.[f.field];return m?[[f.as,m]]:[];}))});return next;});}
         return {rows,fields,rowMeta,numberFormats,sourceFormats,moneyFields};
     }
@@ -13765,7 +14511,7 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
         const exactNames=preserveReport||reproduce;
         const previous=base!==null&&!IsEmbedded?await wxWorkRead('plans',base):null;
         if(previous){try{const old=JSON.parse(await previous.text());if(old?.op==='excelPlan'){delete old.formats;prompt+='\nPlano anterior apenas como referência secundária para preservar os agrupamentos e campos ainda adequados; gere obrigatoriamente um NOVO plano com base no esquema atual e no pedido. O pedido atual e as regras de planejamento têm prioridade sobre o plano anterior, inclusive se ele tiver groups vazio, subtotais ou gráficos ausentes. Plano anterior: '+JSON.stringify(old);}}catch(e){console.warn('Plano anterior desconsiderado:',e);}}
-        const contract={operation:{op:'excelPlan',report:'boolean: false quando o pedido solicita somente preparar/transformar JSON sem montar relatório; true nos demais casos',sheet:'nome exato da aba de origem (detalhes)',rootFields:['nomes de colunas constantes'],preserveNames:'boolean opcional: true para nomes personalizados; false para convenções automáticas',totalName:'nome da coleção de totais da raiz (com preserveNames:true)',joins:[{sheet:'aba de referência',local:'campo na origem',remote:'chave única na referência',fields:[{field:'campo da referência',as:'novo nome sem conflito'}]}],Where:[{LeftParenthesis:0,LeftColumn:'coluna ou alias existente',Comparator:'===|!==|>|>=|<|<=',Value:'valor literal tipado (ou RightColumn com outra coluna, nunca ambos)',RightParenthesis:0,Connector:'&& ou || quando houver próxima condição; vazio na última'}],groups:[{name:'nome da coleção de grupo',fields:['campos de agrupamento'],totalName:'nome da coleção de subtotais (com preserveNames:true)',totals:[{name:'nome do total',field:'campo',op:'sum|count|avg|min|max'}]}],detail:{name:'nome da coleção de detalhes',fields:['campos existentes']},totals:[{name:'nome do total geral',field:'campo',op:'sum|count|avg|min|max'}],charts:[{name:'nome da coleção de gráfico',path:['caminho de coleções, inclusive Detail; [] para raiz'],chartType:'tipo opcional de gráfico; omita para coleção compartilhada',fields:['campos de categoria'],metrics:[{name:'nome da métrica',field:'campo numérico',op:'sum|count|avg|min|max'}]}]}};
+        const contract={operation:{op:'excelPlan',report:'boolean: false quando o pedido solicita somente preparar/transformar JSON sem montar relatório; true nos demais casos',sheet:'nome exato da aba de origem (detalhes)',rootFields:['nomes de colunas constantes'],preserveNames:'boolean opcional: true para nomes personalizados; false para convenções automáticas',totalName:'nome da coleção de totais da raiz (com preserveNames:true)',joins:[{sheet:'aba de referência',local:'campo na origem',remote:'chave única na referência',RequireMatch:'boolean: true exige correspondência da PK; false preserva FK sem correspondência',fields:[{field:'campo da referência',as:'novo nome sem conflito'}]}],Where:[{LeftParenthesis:0,LeftColumn:'coluna ou alias existente',Comparator:'===|!==|>|>=|<|<=',Value:'valor literal tipado (ou RightColumn com outra coluna, nunca ambos)',RightParenthesis:0,Connector:'&& ou || quando houver próxima condição; vazio na última'}],groups:[{name:'nome da coleção de grupo',fields:['campos de agrupamento'],totalName:'nome da coleção de subtotais (com preserveNames:true)',totals:[{name:'nome do total',field:'campo',op:'sum|count|avg|min|max'}]}],detail:{name:'nome da coleção de detalhes',fields:['campos existentes']},totals:[{name:'nome do total geral',field:'campo',op:'sum|count|avg|min|max'}],charts:[{name:'nome da coleção de gráfico',path:['caminho de coleções, inclusive Detail; [] para raiz'],chartType:'tipo opcional de gráfico; omita para coleção compartilhada',fields:['campos de categoria'],metrics:[{name:'nome da métrica',field:'campo numérico',op:'sum|count|avg|min|max'}]}]}};
         if(exactNames){
             const op=contract.operation;
             op.report=!preserveReport;op.preserveNames=true;
@@ -13774,7 +14520,7 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
             op.groups[0].totalName='nome exato da coleção de subtotais do grupo';
             op.charts=[{name:'nome exato de source (coleção de gráfico)',path:['nomes exatos das coleções ancestrais, inclusive Detail; [] para Root'],fields:['nome exato da coluna real de categoria, ou alias já criado em joins'],metrics:[{name:'nome exato de series.field do Template',field:'coluna real de origem ou alias de junção',op:'sum|count|avg|min|max'}]}];
         }
-        const context='Campos com format image são imagens vinculadas, já resolvidas localmente. Inclua seus nomes nos campos do contexto correto, não em métricas. PLANEJAMENTO DOS DADOS TABULARES DO JSON DO WORDEX. Sua responsabilidade nesta chamada é SOMENTE preparar os dados para o relatório. Quando houver pedido de relatório, ele será atendido em duas chamadas independentes. Cabeçalhos e rodapés de página, títulos, fontes, cores, alinhamento, paginação e aparência dos gráficos serão tratados na etapa 2, que receberá o pedido original e o JSON produzido. Não rejeite o pedido por conter esses requisitos: eles estão fora do escopo desta etapa e não precisam ser executados nem mencionados agora. Use Where somente quando o usuário solicitar filtragem de registros, ou para preservar um filtro explícito do plano anterior que ainda se aplique. Caso contrário omita Where ou use []. Operandos são valores originais tipados da planilha após as junções; string não deve ser convertida em número. Use Value (literal JSON tipado) ou RightColumn (outra coluna ou alias), nunca ambos; não use o mesmo campo dos dois lados. Os parênteses são contagens inteiras entre 0 e 15, balanceadas e na ordem correta; o conector liga à próxima condição. Filtre antes de grupos, totais e gráficos. Não informe formats nem máscaras. A apresentação dos campos vem exclusivamente de Text do Excel; RawValue é emitido somente quando o valor bruto difere da apresentação. Os agregados usam a apresentação da coluna de origem, e count permanece inteiro. Para gráficos, planeje apenas os agrupamentos e métricas necessários. Retorne exatamente uma operação excelPlan conforme o contrato abaixo, dentro de operations, sempre que os dados permitirem. Se o pedido solicitar somente a transformação dos dados/JSON sem relatório, informe report:false; caso contrário report:true. Não gere operações de edição nem valores de dados. Use apenas nomes de abas e campos reais do esquema; não invente chaves. joins, groups, totals e charts somente podem ser listas vazias quando não se aplicarem ao pedido e aos dados. Para relatórios administrativos sem uma estrutura explicitamente definida, identifique dimensões de negócio (por exemplo cliente, categoria, departamento, região) e medidas; quando houver dimensões apropriadas, gere uma hierarquia em groups em ordem do nível externo ao interno, com um objeto por nível, e não uma listagem plana. Regra obrigatória dos relatórios: toda chave estrangeira da tabela de origem (ou obtida em junção anterior) deve originar um grupo próprio SOMENTE quando o mesmo valor da FK ocorre mais de uma vez dentro do mesmo contexto dos grupos ancestrais. Se cada valor ocorre no máximo uma vez dentro de cada contexto pai, NÃO crie grupo para essa FK, nem subtotal próprio: mantenha sua descrição no Detail. Exemplo: Cliente > Categoria > Vendas: o mesmo produto pode aparecer para clientes diferentes, mas se aparece uma única vez dentro de cada Cliente + Categoria, Produto permanece no Detail. Se algum produto ocorrer mais de uma vez dentro de um mesmo Cliente + Categoria, Produto constitui um grupo interno. nonNullCount, distinctCount e uniqueNonNull são estatísticas globais, não comprovam repetição dentro dos grupos. O Wordex mede a cardinalidade contextual sobre todos os registros após as junções e informa correções necessárias. A chave remota ser única não torna a FK local única. Identifique as relações inequívocas entre abas mesmo quando o pedido não as menciona. Em cada grupo de FK inclua a chave local real e os aliases descritivos estáveis correspondentes (nome, descrição etc.); nunca agrupe somente pelo nome, pois códigos distintos podem ter a mesma descrição. Não repita a FK ou esses campos descritivos no detail.fields. Deixe preços unitários, datas, quantidades e valores no detalhe quando pertinentes. Campos de classificação como categoria podem constituir grupos ancestrais adicionais; por exemplo, Cliente > Categoria > Produto > Vendas somente se Cliente se repetir no Root e Produto se repetir dentro de Cliente + Categoria; senão Produto permanece no Detail. Respeite a ordem explicitamente solicitada das dimensões, inserindo os grupos de FK obrigatórios em posição coerente. Não reordene grupos para artificialmente criar repetição de uma FK que era única no seu contexto. A proibição de grupo para FK de cardinalidade contextual 0 ou 1 prevalece também sobre planos anteriores. Esta regra prevalece sobre a preferência automática por listagem plana. Não se aplica a pedidos exclusivamente de preparação de dados com report:false. Um identificador único de transação não é uma dimensão de agrupamento útil. Não agrupe por preço, quantidade ou valor individual. Inclua as agregações adequadas em cada grupo e no Root; some valores aditivos como quantidade e faturamento, não códigos, datas, percentuais ou preços unitários. Planeje gráficos consolidados de dimensões relevantes por medidas válidas quando apropriado. Se houver pedido explícito de agrupamentos, subtotais ou gráficos, não os omita nem mude sua ordem; se faltarem campos, informe o impedimento conforme o contrato. Respeite pedidos de listagem sem grupos somente se não houver FK repetível; respeite pedidos sem gráficos. Agrupamentos preservam todos os registros. Quando o pedido solicitar subtotais e total geral, inclua as métricas numéricas solicitadas em totals de CADA grupo e em totals da raiz. Inclua também os respectivos campos na lista detail.fields para que o rodapé possa posicionar os valores. Use nomes de grupos curtos e naturais (ex.: Regiões, Categorias), não nomes de subtotais. As métricas de grupos serão nomeadas automaticamente como campo+Sum/Count/Avg/Min/Max; as da raiz terão General antes da operação (ex.: ValorTotalGeneralSum); as séries dos gráficos serão nomeadas como campo+Graph+operação (ex.: ValorTotalGraphSum), sem séries repetidas. COUNT conta valores não nulos. Somente se os campos ou relacionamentos necessários ao planejamento dos dados estiverem ausentes ou não puderem ser representados pelo contrato excelPlan, devolva operations: [] e explique qual requisito de dados impede o plano. Requisitos de apresentação nunca são motivo de rejeição nesta etapa. O navegador executará localmente o plano sobre os dados do JSON e carregará o JSON resultante.\n'+JSON.stringify({schema:excelSchema(book),contract});
+        const context='Campos com format image são imagens vinculadas, já resolvidas localmente. Inclua seus nomes nos campos do contexto correto, não em métricas. PLANEJAMENTO DOS DADOS TABULARES DO JSON DO WORDEX. Sua responsabilidade nesta chamada é SOMENTE preparar os dados para o relatório. Quando houver pedido de relatório, ele será atendido em duas chamadas independentes. Cabeçalhos e rodapés de página, títulos, fontes, cores, alinhamento, paginação e aparência dos gráficos serão tratados na etapa 2, que receberá o pedido original e o JSON produzido. Não rejeite o pedido por conter esses requisitos: eles estão fora do escopo desta etapa e não precisam ser executados nem mencionados agora. Em joins, informe RequireMatch:true por padrão; use false quando o usuário quiser preservar registros sem PK correspondente. Preserve a opção explícita do plano anterior. Use Where somente quando o usuário solicitar filtragem de registros, ou para preservar um filtro explícito do plano anterior que ainda se aplique. Caso contrário omita Where ou use []. Operandos são valores originais tipados da planilha após as junções; string não deve ser convertida em número. Use Value (literal JSON tipado) ou RightColumn (outra coluna ou alias), nunca ambos; não use o mesmo campo dos dois lados. Os parênteses são contagens inteiras entre 0 e 15, balanceadas e na ordem correta; o conector liga à próxima condição. Filtre antes de grupos, totais e gráficos. Não informe formats nem máscaras. A apresentação dos campos vem exclusivamente de Text do Excel; RawValue é emitido somente quando o valor bruto difere da apresentação. Os agregados usam a apresentação da coluna de origem, e count permanece inteiro. Para gráficos, planeje apenas os agrupamentos e métricas necessários. Retorne exatamente uma operação excelPlan conforme o contrato abaixo, dentro de operations, sempre que os dados permitirem. Se o pedido solicitar somente a transformação dos dados/JSON sem relatório, informe report:false; caso contrário report:true. Não gere operações de edição nem valores de dados. Use apenas nomes de abas e campos reais do esquema; não invente chaves. joins, groups, totals e charts somente podem ser listas vazias quando não se aplicarem ao pedido e aos dados. Para relatórios administrativos sem uma estrutura explicitamente definida, identifique dimensões de negócio (por exemplo cliente, categoria, departamento, região) e medidas; quando houver dimensões apropriadas, gere uma hierarquia em groups em ordem do nível externo ao interno, com um objeto por nível, e não uma listagem plana. Regra obrigatória dos relatórios: toda chave estrangeira da tabela de origem (ou obtida em junção anterior) deve originar um grupo próprio SOMENTE quando o mesmo valor da FK ocorre mais de uma vez dentro do mesmo contexto dos grupos ancestrais. Se cada valor ocorre no máximo uma vez dentro de cada contexto pai, NÃO crie grupo para essa FK, nem subtotal próprio: mantenha sua descrição no Detail. Exemplo: Cliente > Categoria > Vendas: o mesmo produto pode aparecer para clientes diferentes, mas se aparece uma única vez dentro de cada Cliente + Categoria, Produto permanece no Detail. Se algum produto ocorrer mais de uma vez dentro de um mesmo Cliente + Categoria, Produto constitui um grupo interno. nonNullCount, distinctCount e uniqueNonNull são estatísticas globais, não comprovam repetição dentro dos grupos. O Wordex mede a cardinalidade contextual sobre todos os registros após as junções e informa correções necessárias. A chave remota ser única não torna a FK local única. Identifique as relações inequívocas entre abas mesmo quando o pedido não as menciona. Em cada grupo de FK inclua a chave local real e os aliases descritivos estáveis correspondentes (nome, descrição etc.); nunca agrupe somente pelo nome, pois códigos distintos podem ter a mesma descrição. Não repita a FK ou esses campos descritivos no detail.fields. Deixe preços unitários, datas, quantidades e valores no detalhe quando pertinentes. Campos de classificação como categoria podem constituir grupos ancestrais adicionais; por exemplo, Cliente > Categoria > Produto > Vendas somente se Cliente se repetir no Root e Produto se repetir dentro de Cliente + Categoria; senão Produto permanece no Detail. Respeite a ordem explicitamente solicitada das dimensões, inserindo os grupos de FK obrigatórios em posição coerente. Não reordene grupos para artificialmente criar repetição de uma FK que era única no seu contexto. A proibição de grupo para FK de cardinalidade contextual 0 ou 1 prevalece também sobre planos anteriores. Esta regra prevalece sobre a preferência automática por listagem plana. Não se aplica a pedidos exclusivamente de preparação de dados com report:false. Um identificador único de transação não é uma dimensão de agrupamento útil. Não agrupe por preço, quantidade ou valor individual. Inclua as agregações adequadas em cada grupo e no Root; some valores aditivos como quantidade e faturamento, não códigos, datas, percentuais ou preços unitários. Planeje gráficos consolidados de dimensões relevantes por medidas válidas quando apropriado. Se houver pedido explícito de agrupamentos, subtotais ou gráficos, não os omita nem mude sua ordem; se faltarem campos, informe o impedimento conforme o contrato. Respeite pedidos de listagem sem grupos somente se não houver FK repetível; respeite pedidos sem gráficos. Agrupamentos preservam todos os registros. Quando o pedido solicitar subtotais e total geral, inclua as métricas numéricas solicitadas em totals de CADA grupo e em totals da raiz. Inclua também os respectivos campos na lista detail.fields para que o rodapé possa posicionar os valores. Use nomes de grupos curtos e naturais (ex.: Regiões, Categorias), não nomes de subtotais. As métricas de grupos serão nomeadas automaticamente como campo+Sum/Count/Avg/Min/Max; as da raiz terão General antes da operação (ex.: ValorTotalGeneralSum); as séries dos gráficos serão nomeadas como campo+Graph+operação (ex.: ValorTotalGraphSum), sem séries repetidas. COUNT conta valores não nulos. Somente se os campos ou relacionamentos necessários ao planejamento dos dados estiverem ausentes ou não puderem ser representados pelo contrato excelPlan, devolva operations: [] e explique qual requisito de dados impede o plano. Requisitos de apresentação nunca são motivo de rejeição nesta etapa. O navegador executará localmente o plano sobre os dados do JSON e carregará o JSON resultante.\n'+JSON.stringify({schema:excelSchema(book),contract});
         const request=(exactNames?((preserveReport?'MODO REPORT EXISTENTE: retorne report:false. ':'MODO REPRODUÇÃO: retorne report:true. Use a especificação do comando como referência do layout a ser criado. ')+ 'Preserve exatamente os nomes e caminhos de coleções, campos, totais e gráficos já definidos no layout. Pode incluir rootFields: [nomes exatos de campos constantes em todos os registros] na operação excelPlan para preencher macros fora das coleções. Neste modo, os nomes das coleções e métricas existentes prevalecem sobre TODAS as convenções automáticas anteriores. Em groups, use totalName para indicar o nome exato da coleção de subtotais; na operação, use totalName para a coleção de totais da raiz. Em cada métrica de totals ou charts, name é o nome EXATO da propriedade exigida pelo relatório, field é a coluna real de origem, op é a agregação. Em charts, informe path: [] para a raiz ou o caminho completo de grupos até o contexto em que o gráfico é calculado, por exemplo ["Regioes"] para um gráfico diferente por região. Gráficos com a mesma source no mesmo contexto devem compartilhar uma única coleção com todas as séries exigidas; não informe chartType quando uma coleção abastecer vários gráficos. Use os nomes exatos de category e series.field nos resultados; se category for alias, assegure a coluna ou alias no plano. IMPORTANTE: a propriedade charts[].name é source do Template, não o título do gráfico. charts[].fields é obrigatoriamente um array de strings contendo a coluna de categoria existente na planilha ou um alias de joins, e não category, categories, objetos ou nomes de coleções. charts[].metrics é um array de objetos {name,field,op}; não use series como chave. O path contém somente nomes de coleções, nunca valores das categorias. Para duas pizzas que compartilham a mesma coleção, gere UMA entrada charts com as duas métricas e sem chartType. Use o contrato atualizado da operação, não a estrutura visual do gráfico. Para campos simples de grupo, use os nomes do layout. Consulte requisitosDados.chartCollections para consolidar fontes de gráficos e requisitosDados do layout para os caminhos disponíveis e os nomes das coleções de totais. Não altere os caminhos explicitamente definidos no pedido.\n'):'')+'Planeje exclusivamente os dados necessários para o relatório descrito a seguir. Retorne uma operação excelPlan sem formats nem máscaras; ignore apenas instruções de layout visual, que serão atendidas na etapa 2. Não rejeite o plano por essas instruções. Pedido original do relatório: '+prompt;
         let correction='';
         for(let attempt=0;attempt<2;attempt++){
@@ -13840,6 +14586,7 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
         function confirmedPlan(){
             const p=structuredClone(draft);
             p.joins=p.joins.filter(j=>!direct(j));
+            for(const j of p.joins)j.RequireMatch=j.RequireMatch===true;
             if(Array.isArray(p.Where)&&!p.Where.length)delete p.Where;
             // Uma coleção de gráficos pode abastecer vários objetos; preserve todas as métricas.
             p.workbookStructure=excelStructure(book);
@@ -13940,7 +14687,7 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
         function render(){
             const scroll=body.scrollTop;body.replaceChildren();
             row(body,'Aba principal:',select(Object.keys(book.sheets),draft.sheet,v=>{Object.assign(draft,excelManualDefault(book,v));suspendedGroups.clear();selectedJoin=null;selectedGroup=null;render();}));
-            const js=section(body,'Relacionamentos');js.classList.add('wx-plan-relations');const jt=table(js,['','FK','Aba','PK','Agrupar','']);
+            const js=section(body,'Relacionamentos');js.classList.add('wx-plan-relations');const jt=table(js,['','FK','Aba','PK','Exigir correspondência','Agrupar','']);jt.parentElement.tHead.rows[0].cells[4].title='Marcado (INNER JOIN): descarta registros sem correspondência na tabela referenciada. Desmarcado (LEFT JOIN): preserva esses registros.';
             let available=[...book.sheets[draft.sheet].headers];
             const groupAnchor=g=>{
                 const first=g.fields[0];
@@ -13983,14 +14730,14 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
             function dropJoin(j){suspendedGroups.delete(j);const g=groupFor(j);if(g)draft.groups.splice(draft.groups.indexOf(g),1);dropFields(j.fields.map(f=>f.as));draft.joins.splice(draft.joins.indexOf(j),1);selectedJoin=draft.joins[0]??null;selectedGroup=null;render();}
             function repeated(j){
                 let rows=book.sheets[draft.sheet].rows;
-                for(const x of draft.joins){const t=book.sheets[x.sheet];if(!t)continue;const lookup=new Map(t.rows.filter(r=>r[x.remote]!=null).map(r=>[r[x.remote],r]));rows=rows.map(r=>({...r,...Object.fromEntries(x.fields.map(f=>[f.as,lookup.get(r[x.local])?.[f.field]??null]))}));}
+                for(const x of draft.joins){const t=book.sheets[x.sheet];if(!t||direct(x))continue;const lookup=new Map(t.rows.filter(r=>r[x.remote]!=null).map(r=>[r[x.remote],r]));if(x.RequireMatch===true)rows=rows.filter(r=>lookup.has(r[x.local]));rows=rows.map(r=>({...r,...Object.fromEntries(x.fields.map(f=>[f.as,lookup.get(r[x.local])?.[f.field]??null]))}));}
                 const parents=draft.groups.flatMap(g=>g.fields), seen=new Set();
                 for(const r of rows){if(r[j.local]==null)continue;const k=JSON.stringify([...parents.map(f=>r[f]),r[j.local]]);if(seen.has(k))return true;seen.add(k);}return false;
             }
             function addJoin(index){
                 if(draft.joins.length>=10)return;
                 const sheet=Object.keys(book.sheets).find(s=>s!==draft.sheet)??draft.sheet;
-                const j={sheet,local:mainFields()[0],remote:sheet===draft.sheet?'':book.sheets[sheet].headers[0],fields:[]};
+                const j={sheet,local:mainFields()[0],remote:sheet===draft.sheet?'':book.sheets[sheet].headers[0],RequireMatch:true,fields:[]};
                 draft.joins.splice(index,0,j);selectedJoin=j;selectedGroup=null;
                 if(repeated(j)&&draft.groups.length<5)setGroup(j,null,true);else render();
             }
@@ -13998,7 +14745,8 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
                 const targets=Object.keys(book.sheets),remote=book.sheets[j.sheet]?.headers??[];
                 const localOptions=direct(j)?mainFields():available;
                 const g=groupFor(j), toggle=check(!!g,'Agrupar '+j.sheet,on=>setGroup(j,null,on));toggle.disabled=!g&&draft.groups.length>=5;
-                const tr=tableRow(jt,radio('Selecionar relacionamento '+(i+1),selectedJoin===j,()=>choose(j)),select(localOptions.filter(f=>f!==''),j.local,v=>{const old=j.local;j.local=v;if(old!==v)suspendedGroups.delete(j);if(g)g.fields=g.fields.map(f=>f===old?v:f);render();}),select(targets,j.sheet,v=>{suspendedGroups.delete(j);if(g)draft.groups.splice(draft.groups.indexOf(g),1);dropFields(j.fields.map(f=>f.as));j.sheet=v;j.remote=v===draft.sheet?'':book.sheets[v].headers[0];j.fields=[];if(direct(j)&&!mainFields().includes(j.local))j.local=mainFields()[0];selectedJoin=j;selectedGroup=null;render();}),select(j.sheet===draft.sheet?['',...remote]:remote,j.remote,v=>{if(!v){dropFields(j.fields.map(f=>f.as));j.fields=[];if(!mainFields().includes(j.local)){const old=j.local;j.local=mainFields()[0];if(g)g.fields=g.fields.map(f=>f===old?j.local:f);}}j.remote=v;render();}),toggle,trash('Excluir relacionamento '+(i+1),()=>dropJoin(j)));
+                const requireMatch=check(!direct(j)&&j.RequireMatch===true,'Exigir correspondência',on=>{j.RequireMatch=on;});requireMatch.disabled=direct(j);requireMatch.title='Marcado (INNER JOIN): descarta registros sem correspondência na tabela referenciada. Desmarcado (LEFT JOIN): preserva esses registros.';
+                const tr=tableRow(jt,radio('Selecionar relacionamento '+(i+1),selectedJoin===j,()=>choose(j)),select(localOptions.filter(f=>f!==''),j.local,v=>{const old=j.local;j.local=v;if(old!==v)suspendedGroups.delete(j);if(g)g.fields=g.fields.map(f=>f===old?v:f);render();}),select(targets,j.sheet,v=>{suspendedGroups.delete(j);if(g)draft.groups.splice(draft.groups.indexOf(g),1);dropFields(j.fields.map(f=>f.as));j.sheet=v;j.remote=v===draft.sheet?'':book.sheets[v].headers[0];j.fields=[];if(!direct(j)&&j.RequireMatch===undefined)j.RequireMatch=true;if(direct(j)&&!mainFields().includes(j.local))j.local=mainFields()[0];selectedJoin=j;selectedGroup=null;render();}),select(j.sheet===draft.sheet?['',...remote]:remote,j.remote,v=>{if(!v){dropFields(j.fields.map(f=>f.as));j.fields=[];if(!mainFields().includes(j.local)){const old=j.local;j.local=mainFields()[0];if(g)g.fields=g.fields.map(f=>f===old?j.local:f);}}j.remote=v;if(v&&j.RequireMatch===undefined)j.RequireMatch=true;render();}),requireMatch,toggle,trash('Excluir relacionamento '+(i+1),()=>dropJoin(j)));
                 tr.querySelector('select').required=true;tr.classList.add('wx-plan-master');if(selectedJoin===j)tr.classList.add('wx-plan-selected');else tr.querySelectorAll('select,input:not([type=radio]),button').forEach(control=>control.disabled=true);tr.onclick=e=>{if(!e.target.closest('button,input,select,textarea,label')&&selectedJoin!==j)choose(j);};
                 available.push(...j.fields.map(f=>f.as));
             });
