@@ -121,17 +121,30 @@ internal sealed class AiService(string root)
         }
         Validate(p);
         var key = string.IsNullOrEmpty(p.KeyEnv) ? "" : Environment.GetEnvironmentVariable(p.KeyEnv)?.Trim() ?? "";
+        Uri? portal = null;
         if (!string.IsNullOrEmpty(p.ApiKeyUrl)) {
-            var u = new Uri(p.ApiKeyUrl);
-            if (u.Scheme != "https" || u.UserInfo != "") throw new InvalidDataException("URL de obtenção da chave inválida.");
-            Console.WriteLine($"\nPortal do provedor (chaves, uso e saldo): {u}");
+            portal = new Uri(p.ApiKeyUrl);
+            if (portal.Scheme != "https" || portal.UserInfo != "") throw new InvalidDataException("URL de obtenção da chave inválida.");
+        }
+        void ShowPortal() {
+            if (portal is not null) Console.WriteLine($"Portal do provedor (chaves, uso e saldo): {portal}");
+        }
+        void FinishWithoutAi() {
+            Console.WriteLine();
+            ShowPortal();
+            Console.WriteLine("Modo sem IA. Servidor de PDF ativo.");
+        }
+        // Disponível também antes de informar a chave.
+        if (portal is not null) {
+            Console.WriteLine();
+            ShowPortal();
         }
         string[] models = [];
         while (true) {
             if (p.RequiresApiKey && key == "") {
                 Console.WriteLine("Chave da API (oculta; Enter em branco = somente PDF):");
                 key = ReadSecret().Trim();
-                if (key == "") { Console.WriteLine("Modo sem IA. Servidor de PDF ativo."); return; }
+                if (key == "") { FinishWithoutAi(); return; }
             }
             Console.WriteLine("Consultando modelos do provedor (limite de 12 segundos)...");
             try {
@@ -149,11 +162,13 @@ internal sealed class AiService(string root)
         while (true) {
             Console.Write($"\nModelo (número ou ID{(!string.IsNullOrEmpty(p.Model) ? ", Enter = " + p.Model : "")}): ");
             var answer = Console.ReadLine()?.Trim();
-            if (answer is null) return;
+            if (answer is null) { FinishWithoutAi(); return; }
             var model = int.TryParse(answer, out int n) ? (n > 0 && n <= models.Length ? models[n - 1] : "") : (answer == "" ? p.Model : answer);
             if (string.IsNullOrWhiteSpace(model)) { Console.WriteLine("Informe um modelo válido."); continue; }
             configuration = new(p, key, model);
-            Console.WriteLine($"\nIA configurada: {p.Name} | Modelo: {model}\nCtrl+C para encerrar.");
+            Console.WriteLine();
+            ShowPortal();
+            Console.WriteLine($"IA configurada: {p.Name} | Modelo: {model}\nCtrl+C para encerrar.");
             return;
         }
     }

@@ -1,1 +1,0 @@
-D:\Wordex-Novissimo\WORDEX_Servidor_CSharp\server-csharp\bin\publish\Wordex.Server.exe

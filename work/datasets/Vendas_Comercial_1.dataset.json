@@ -7,8 +7,7 @@
           "CodigoCliente": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "1",
-            "RawValue": 1
+            "Value": 1
           },
           "NomeCliente": {
             "Alignment": "left",
@@ -21,19 +20,18 @@
                 "IdVenda": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "1",
-                  "RawValue": 1
+                  "Value": 1
                 },
                 "DataVenda": {
-                  "Alignment": "left",
+                  "Kind": "date",
+                  "Alignment": "right",
                   "Value": "05/03/2024",
-                  "RawValue": "2024-03-05"
+                  "RawValue": 45356
                 },
                 "CodigoProduto": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "101",
-                  "RawValue": 101
+                  "Value": 101
                 },
                 "NomeProduto": {
                   "Alignment": "left",
@@ -46,19 +44,18 @@
                 "PrecoUnitario": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "R$ 3.500,00",
+                  "Value": "R$ 3,500.00",
                   "RawValue": 3500
                 },
                 "Quantidade": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "2",
-                  "RawValue": 2
+                  "Value": 2
                 },
                 "ValorTotal": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "R$ 7.000,00",
+                  "Value": "R$ 7,000.00",
                   "RawValue": 7000
                 }
               },
@@ -66,19 +63,18 @@
                 "IdVenda": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "2",
-                  "RawValue": 2
+                  "Value": 2
                 },
                 "DataVenda": {
-                  "Alignment": "left",
+                  "Kind": "date",
+                  "Alignment": "right",
                   "Value": "08/03/2024",
-                  "RawValue": "2024-03-08"
+                  "RawValue": 45359
                 },
                 "CodigoProduto": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "102",
-                  "RawValue": 102
+                  "Value": 102
                 },
                 "NomeProduto": {
                   "Alignment": "left",
@@ -91,19 +87,18 @@
                 "PrecoUnitario": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "R$ 80,00",
+                  "Value": "R$ 80.00",
                   "RawValue": 80
                 },
                 "Quantidade": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "5",
-                  "RawValue": 5
+                  "Value": 5
                 },
                 "ValorTotal": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "R$ 400,00",
+                  "Value": "R$ 400.00",
                   "RawValue": 400
                 }
               },
@@ -111,19 +106,18 @@
                 "IdVenda": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "3",
-                  "RawValue": 3
+                  "Value": 3
                 },
                 "DataVenda": {
-                  "Alignment": "left",
+                  "Kind": "date",
+                  "Alignment": "right",
                   "Value": "12/03/2024",
-                  "RawValue": "2024-03-12"
+                  "RawValue": 45363
                 },
                 "CodigoProduto": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "103",
-                  "RawValue": 103
+                  "Value": 103
                 },
                 "NomeProduto": {
                   "Alignment": "left",
@@ -136,19 +130,18 @@
                 "PrecoUnitario": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "R$ 950,00",
+                  "Value": "R$ 950.00",
                   "RawValue": 950
                 },
                 "Quantidade": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "2",
-                  "RawValue": 2
+                  "Value": 2
                 },
                 "ValorTotal": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "R$ 1.900,00",
+                  "Value": "R$ 1,900.00",
                   "RawValue": 1900
                 }
               }
@@ -161,8 +154,7 @@
                 "QuantidadeSum": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "9",
-                  "RawValue": 9
+                  "Value": 9
                 },
                 "ValorTotalSum": {
                   "Kind": "number",
@@ -178,8 +170,7 @@
           "CodigoCliente": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "2",
-            "RawValue": 2
+            "Value": 2
           },
           "NomeCliente": {
             "Alignment": "left",
@@ -192,19 +183,18 @@
                 "IdVenda": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "4",
-                  "RawValue": 4
+                  "Value": 4
                 },
                 "DataVenda": {
-                  "Alignment": "left",
+                  "Kind": "date",
+                  "Alignment": "right",
                   "Value": "15/03/2024",
-                  "RawValue": "2024-03-15"
+                  "RawValue": 45366
                 },
                 "CodigoProduto": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "101",
-                  "RawValue": 101
+                  "Value": 101
                 },
                 "NomeProduto": {
                   "Alignment": "left",
@@ -217,19 +207,18 @@
                 "PrecoUnitario": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "R$ 3.500,00",
+                  "Value": "R$ 3,500.00",
                   "RawValue": 3500
                 },
                 "Quantidade": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "1",
-                  "RawValue": 1
+                  "Value": 1
                 },
                 "ValorTotal": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "R$ 3.500,00",
+                  "Value": "R$ 3,500.00",
                   "RawValue": 3500
                 }
               },
@@ -237,19 +226,18 @@
                 "IdVenda": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "5",
-                  "RawValue": 5
+                  "Value": 5
                 },
                 "DataVenda": {
-                  "Alignment": "left",
+                  "Kind": "date",
+                  "Alignment": "right",
                   "Value": "18/03/2024",
-                  "RawValue": "2024-03-18"
+                  "RawValue": 45369
                 },
                 "CodigoProduto": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "104",
-                  "RawValue": 104
+                  "Value": 104
                 },
                 "NomeProduto": {
                   "Alignment": "left",
@@ -262,19 +250,18 @@
                 "PrecoUnitario": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "R$ 1.200,00",
+                  "Value": "R$ 1,200.00",
                   "RawValue": 1200
                 },
                 "Quantidade": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "2",
-                  "RawValue": 2
+                  "Value": 2
                 },
                 "ValorTotal": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "R$ 2.400,00",
+                  "Value": "R$ 2,400.00",
                   "RawValue": 2400
                 }
               },
@@ -282,19 +269,18 @@
                 "IdVenda": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "6",
-                  "RawValue": 6
+                  "Value": 6
                 },
                 "DataVenda": {
-                  "Alignment": "left",
+                  "Kind": "date",
+                  "Alignment": "right",
                   "Value": "20/03/2024",
-                  "RawValue": "2024-03-20"
+                  "RawValue": 45371
                 },
                 "CodigoProduto": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "105",
-                  "RawValue": 105
+                  "Value": 105
                 },
                 "NomeProduto": {
                   "Alignment": "left",
@@ -307,19 +293,18 @@
                 "PrecoUnitario": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "R$ 1.800,00",
+                  "Value": "R$ 1,800.00",
                   "RawValue": 1800
                 },
                 "Quantidade": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "1",
-                  "RawValue": 1
+                  "Value": 1
                 },
                 "ValorTotal": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "R$ 1.800,00",
+                  "Value": "R$ 1,800.00",
                   "RawValue": 1800
                 }
               }
@@ -332,8 +317,7 @@
                 "QuantidadeSum": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "4",
-                  "RawValue": 4
+                  "Value": 4
                 },
                 "ValorTotalSum": {
                   "Kind": "number",
@@ -349,8 +333,7 @@
           "CodigoCliente": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "3",
-            "RawValue": 3
+            "Value": 3
           },
           "NomeCliente": {
             "Alignment": "left",
@@ -363,19 +346,18 @@
                 "IdVenda": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "7",
-                  "RawValue": 7
+                  "Value": 7
                 },
                 "DataVenda": {
-                  "Alignment": "left",
+                  "Kind": "date",
+                  "Alignment": "right",
                   "Value": "22/03/2024",
-                  "RawValue": "2024-03-22"
+                  "RawValue": 45373
                 },
                 "CodigoProduto": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "103",
-                  "RawValue": 103
+                  "Value": 103
                 },
                 "NomeProduto": {
                   "Alignment": "left",
@@ -388,19 +370,18 @@
                 "PrecoUnitario": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "R$ 950,00",
+                  "Value": "R$ 950.00",
                   "RawValue": 950
                 },
                 "Quantidade": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "4",
-                  "RawValue": 4
+                  "Value": 4
                 },
                 "ValorTotal": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "R$ 3.800,00",
+                  "Value": "R$ 3,800.00",
                   "RawValue": 3800
                 }
               },
@@ -408,19 +389,18 @@
                 "IdVenda": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "8",
-                  "RawValue": 8
+                  "Value": 8
                 },
                 "DataVenda": {
-                  "Alignment": "left",
+                  "Kind": "date",
+                  "Alignment": "right",
                   "Value": "25/03/2024",
-                  "RawValue": "2024-03-25"
+                  "RawValue": 45376
                 },
                 "CodigoProduto": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "105",
-                  "RawValue": 105
+                  "Value": 105
                 },
                 "NomeProduto": {
                   "Alignment": "left",
@@ -433,19 +413,18 @@
                 "PrecoUnitario": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "R$ 1.800,00",
+                  "Value": "R$ 1,800.00",
                   "RawValue": 1800
                 },
                 "Quantidade": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "2",
-                  "RawValue": 2
+                  "Value": 2
                 },
                 "ValorTotal": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "R$ 3.600,00",
+                  "Value": "R$ 3,600.00",
                   "RawValue": 3600
                 }
               }
@@ -458,8 +437,7 @@
                 "QuantidadeSum": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "6",
-                  "RawValue": 6
+                  "Value": 6
                 },
                 "ValorTotalSum": {
                   "Kind": "number",
@@ -480,8 +458,7 @@
           "QuantidadeGeneralSum": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "19",
-            "RawValue": 19
+            "Value": 19
           },
           "ValorTotalGeneralSum": {
             "Kind": "number",
@@ -498,7 +475,8 @@
         {
           "NomeCliente": {
             "Alignment": "left",
-            "Value": "Empresa Alpha Ltda"
+            "Value": "Empresa Alpha Ltda",
+            "Kind": "string"
           },
           "ValorTotalGraphSum": {
             "Kind": "number",
@@ -510,7 +488,8 @@
         {
           "NomeCliente": {
             "Alignment": "left",
-            "Value": "Beta Comércio S.A."
+            "Value": "Beta Comércio S.A.",
+            "Kind": "string"
           },
           "ValorTotalGraphSum": {
             "Kind": "number",
@@ -522,7 +501,8 @@
         {
           "NomeCliente": {
             "Alignment": "left",
-            "Value": "Gama Serviços Eireli"
+            "Value": "Gama Serviços Eireli",
+            "Kind": "string"
           },
           "ValorTotalGraphSum": {
             "Kind": "number",
@@ -539,7 +519,8 @@
         {
           "Categoria": {
             "Alignment": "left",
-            "Value": "Informática"
+            "Value": "Informática",
+            "Kind": "string"
           },
           "ValorTotalGraphSum": {
             "Kind": "number",
@@ -551,7 +532,8 @@
         {
           "Categoria": {
             "Alignment": "left",
-            "Value": "Mobiliário"
+            "Value": "Mobiliário",
+            "Kind": "string"
           },
           "ValorTotalGraphSum": {
             "Kind": "number",
@@ -563,7 +545,8 @@
         {
           "Categoria": {
             "Alignment": "left",
-            "Value": "Equipamentos"
+            "Value": "Equipamentos",
+            "Kind": "string"
           },
           "ValorTotalGraphSum": {
             "Kind": "number",

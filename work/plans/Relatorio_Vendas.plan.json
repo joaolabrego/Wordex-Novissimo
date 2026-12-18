@@ -46,14 +46,17 @@
         {
           "name": "QuantidadeSum",
           "field": "Quantidade",
-          "op": "sum"
+          "op": "sum",
+          "general": true
         },
         {
           "name": "Valor TotalSum",
           "field": "Valor Total",
-          "op": "sum"
+          "op": "sum",
+          "general": true
         }
-      ]
+      ],
+      "totalName": "Subtotal"
     }
   ],
   "detail": {
@@ -93,7 +96,8 @@
           "field": "Valor Total",
           "op": "sum"
         }
-      ]
+      ],
+      "chartType": "hbar"
     },
     {
       "name": "FaturamentoPorCategoria",
@@ -107,8 +111,30 @@
           "field": "Valor Total",
           "op": "sum"
         }
-      ]
+      ],
+      "chartType": "hbar"
     }
   ],
-  "workbookStructure": "[[\"Clientes\",[\"Cidade\",\"ID Cliente\",\"Nome do Cliente\"]],[\"Produtos\",[\"Categoria\",\"ID Produto\",\"Nome do Produto\",\"Preço Unitário\"]],[\"Vendas\",[\"Data\",\"ID Cliente\",\"ID Produto\",\"ID Venda\",\"Preço Unitário\",\"Quantidade\",\"Valor Total\"]]]"
+  "workbookStructure": "[[\"Clientes\",[\"Cidade\",\"ID Cliente\",\"Nome do Cliente\"]],[\"Produtos\",[\"Categoria\",\"ID Produto\",\"Nome do Produto\",\"Preço Unitário\"]],[\"Vendas\",[\"Data\",\"ID Cliente\",\"ID Produto\",\"ID Venda\",\"Preço Unitário\",\"Quantidade\",\"Valor Total\"]]]",
+  "rootFields": [],
+  "totalName": "TotalGeral",
+  "preserveNames": true,
+  "Where": [
+    {
+      "LeftParenthesis": 0,
+      "LeftColumn": "ID Produto",
+      "Comparator": "===",
+      "RightParenthesis": 0,
+      "Connector": "||",
+      "Value": 102
+    },
+    {
+      "LeftParenthesis": 0,
+      "LeftColumn": "ID Produto",
+      "Comparator": "===",
+      "RightParenthesis": 0,
+      "Connector": "",
+      "Value": 201
+    }
+  ]
 }

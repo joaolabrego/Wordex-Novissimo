@@ -38,8 +38,21 @@
           "field": "Valor",
           "op": "sum"
         }
-      ]
+      ],
+      "chartType": "hbar"
     }
   ],
-  "workbookStructure": "[[\"Registros\",[\"Codigo\",\"Data\",\"Descricao\",\"Hora\",\"Imagem\",\"Nulo\",\"TotalValores\",\"Valor\",\"Vazio\"]]]"
+  "workbookStructure": "[[\"Registros\",[\"Codigo\",\"Data\",\"Descricao\",\"Hora\",\"Imagem\",\"Nulo\",\"TotalValores\",\"Valor\",\"Vazio\"]]]",
+  "totalName": "TotalGeral",
+  "preserveNames": true,
+  "Where": [
+    {
+      "LeftParenthesis": 0,
+      "LeftColumn": "Codigo",
+      "Comparator": "===",
+      "RightParenthesis": 0,
+      "Connector": "",
+      "Value": 101
+    }
+  ]
 }
