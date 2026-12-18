@@ -169,8 +169,8 @@ function wxAlert(message){return wxMessage('alert',message);}
 function wxConfirm(message){return wxMessage('confirm',message);}
 function wxPrompt(message,initial=''){return wxMessage('prompt',message,initial);}
 
-const WORDEX_VERSION = 418;
-const WORDEX_RELEASE_DATE = '2026-12-17';
+const WORDEX_VERSION = 423;
+const WORDEX_RELEASE_DATE = '2026-12-18';
 Object.defineProperty(window, 'WORDEX_VERSION', {value: WORDEX_VERSION, enumerable: true});
 const IsEmbedded = window.self !== window.top;
 // O cabeçalho interno é dispensado em qualquer modo de aplicativo instalado.
@@ -1157,9 +1157,16 @@ dialog::backdrop {
     cursor: not-allowed;
     user-select: none;
 }
-#page table.wordex-table tr.wx-row-invisible > td > * { pointer-events: none; }
+#page table.wordex-table tr.wx-row-invisible > td {
+    user-select: text;
+    cursor: text;
+}
 .wordex-cell:focus {
     outline:none;
+}
+#page table.wordex-table tr.wx-row-invisible > td.wordex-cell:focus {
+    outline: 1px solid #2563ad;
+    outline-offset: -1px;
 }
 
 /* Recorte comum das seleções; coordenadas continuam relativas à viewport. */
@@ -3427,7 +3434,7 @@ body:not(.assistant-collapsed) #wxAssistantOpen { display: none; }
         class="border-dialog-close"
         type="button"
         aria-label="Fechar"
-        onclick="document.getElementById('borderDialog').close()">×</button></div><div class="border-tabs"><button type="button" data-border-tab="align" hidden>Alinhamento</button><button type="button" data-border-tab="dimensions" hidden>Dimensões</button><button type="button" data-border-tab="border">Bordas</button><button type="button" data-border-tab="fill">Sombreamento</button></div><div class="dialog-body"><fieldset id="borderAlignPanel" hidden><legend>Alinhamento vertical</legend><label>Alinhamento <select id="wxCellAlign"><option value="">—</option><option value="top">Superior</option><option value="middle">Centro</option><option value="bottom">Inferior</option></select></label></fieldset><fieldset id="borderDimensionsPanel" hidden><legend>Dimensões</legend><div class="dialog-grid"><label for="wxCellWidth">Largura (cm)</label><input id="wxCellWidth" type="number" min="0.2" step="any"><label for="wxCellHeight">Altura (cm)</label><input id="wxCellHeight" type="number" min="0.2" step="any"></div></fieldset><div id="borderEditor" class="border-editor"><fieldset><legend>Definição</legend><div class="border-presets"><button type="button" data-border-preset="none">Nenhuma</button><button type="button" data-border-preset="box">Caixa</button><button type="button" data-border-preset="shadow">Sombra</button><button type="button" data-border-preset="3d">3D</button><button type="button" data-border-preset="all">Todas</button><button type="button" data-border-preset="custom">Outra</button></div></fieldset><fieldset><legend>Estilo</legend><div class="border-controls"><select id="borderLineStyle" size="6"><option value="solid">Contínua ━━━</option><option value="dashed">Tracejada ┄┄┄</option><option value="dotted">Pontilhada ·····</option><option value="double">Dupla ═══</option><option value="groove">Sulco</option><option value="ridge">Relevo</option><option value="inset">Baixo relevo</option><option value="outset">Alto relevo</option></select><label>Cor <input id="borderLineColor" type="color" value="#000000"></label><label>Largura (pt)<input id="borderLineWidth" type="number" min="0.25" max="72" step="0.25" value="1" required></label><div id="borderArtControls" hidden><label>Arte <select id="borderArt"><option value="">(nenhuma)</option><option value="apple">Maçãs</option><option value="star">Estrelas</option><option value="heart">Corações</option><option value="diamond">Losangos</option><option value="flower">Flores</option><option value="custom">Imagem personalizada...</option></select></label><input id="borderArtFile" type="file" accept="image/*" hidden><div id="borderArtStatus" aria-live="polite"></div></div></div></fieldset><fieldset><legend>Visualização</legend><div class="border-preview"><div id="borderSample" class="border-preview-sample"><div></div><div></div><div></div><div></div></div></div><div class="border-sides"><button type="button" data-border-side="top" title="Superior">↑</button><button type="button" data-border-side="bottom" title="Inferior">↓</button><button type="button" data-border-side="left" title="Esquerda">←</button><button type="button" data-border-side="right" title="Direita">→</button><button type="button" data-border-side="horizontal" title="Interna horizontal">═</button><button type="button" data-border-side="vertical" title="Interna vertical">║</button></div></fieldset></div><fieldset id="borderFillPanel" hidden><legend>Preenchimento</legend><div class="border-fill-rows"><label><input id="borderNoFill" type="checkbox" checked> Sem preenchimento</label> <input id="borderFillColor" title="Cor do preenchimento" aria-label="Cor do preenchimento" type="color" value="#ffffff"><label>Padrão <select id="borderPattern"><option value=""></option><option value="diagonal">Diagonal</option><option value="cross">Quadriculado</option><option value="dots">Pontos</option><option value="horizontal">Horizontal</option><option value="vertical">Vertical</option></select></label><input id="borderPatternColor" type="color" value="#808080" title="Cor do padrão" aria-label="Cor do padrão" disabled></div><div id="borderZebraPanel" hidden><label><input id="borderZebra" type="checkbox"> Zebrado</label><label id="borderZebraColorPanel" hidden>Cor alternativa <input id="borderZebraColor" type="color" value="#f2f2f2"></label></div></fieldset><div class="border-bottom-controls"><label>Aplicar a: <select id="borderScope"></select></label><button type="button" id="borderOptions">Opções...</button></div></div><div class="dialog-actions"><button type="submit">OK</button><button type="button" id="borderCancel">Cancelar</button></div></form></dialog>
+        onclick="document.getElementById('borderDialog').close()">×</button></div><div class="border-tabs"><button type="button" data-border-tab="align" hidden>Alinhamento</button><button type="button" data-border-tab="dimensions" hidden>Dimensões</button><button type="button" data-border-tab="border">Bordas</button><button type="button" data-border-tab="fill">Sombreamento</button></div><div class="dialog-body"><fieldset id="borderAlignPanel" hidden><legend>Alinhamento vertical</legend><label>Alinhamento <select id="wxCellAlign"><option value="">—</option><option value="top">Superior</option><option value="middle">Centro</option><option value="bottom">Inferior</option></select></label></fieldset><fieldset id="borderDimensionsPanel" hidden><legend>Dimensões</legend><div class="dialog-grid"><label for="wxCellWidth">Largura (cm)</label><input id="wxCellWidth" type="number" min="0.2" step="any"><label for="wxCellHeight">Altura (cm)</label><input id="wxCellHeight" type="number" min="0.2" step="any"></div></fieldset><div id="borderEditor" class="border-editor"><fieldset><legend>Definição</legend><div class="border-presets"><button type="button" data-border-preset="none">Nenhuma</button><button type="button" data-border-preset="box">Caixa</button><button type="button" data-border-preset="shadow">Sombra</button><button type="button" data-border-preset="3d">3D</button><button type="button" data-border-preset="all">Todas</button><button type="button" data-border-preset="custom">Outra</button></div></fieldset><fieldset><legend>Estilo</legend><div class="border-controls"><select id="borderLineStyle" size="6"><option value="solid">Contínua ━━━</option><option value="dashed">Tracejada ┄┄┄</option><option value="dotted">Pontilhada ·····</option><option value="double">Dupla ═══</option><option value="groove">Sulco</option><option value="ridge">Relevo</option><option value="inset">Baixo relevo</option><option value="outset">Alto relevo</option></select><label>Cor <input id="borderLineColor" type="color" value="#000000"></label><label>Largura (pt)<input id="borderLineWidth" type="number" min="0.25" max="72" step="0.25" value="1" required></label><div id="borderArtControls" hidden><label>Arte <select id="borderArt"><option value="">(nenhuma)</option><option value="apple">Maçãs</option><option value="star">Estrelas</option><option value="heart">Corações</option><option value="diamond">Losangos</option><option value="flower">Flores</option><option value="custom">Imagem personalizada...</option></select></label><input id="borderArtFile" type="file" accept="image/*" hidden><div id="borderArtStatus" aria-live="polite"></div></div></div></fieldset><fieldset><legend>Visualização</legend><div class="border-preview"><div id="borderSample" class="border-preview-sample"><div></div><div></div><div></div><div></div></div></div><div class="border-sides"><button type="button" data-border-side="top" title="Superior">↑</button><button type="button" data-border-side="bottom" title="Inferior">↓</button><button type="button" data-border-side="left" title="Esquerda">←</button><button type="button" data-border-side="right" title="Direita">→</button><button type="button" data-border-side="horizontal" title="Interna horizontal">═</button><button type="button" data-border-side="vertical" title="Interna vertical">║</button></div></fieldset></div><fieldset id="borderFillPanel" hidden><legend>Preenchimento</legend><div class="border-fill-rows"><label><input id="borderNoFill" type="checkbox" checked> Sem preenchimento</label> <input id="borderFillColor" title="Cor do preenchimento" aria-label="Cor do preenchimento" type="color" value="#ffffff"><label>Padrão <select id="borderPattern"><option value=""></option><option value="diagonal">Diagonal</option><option value="cross">Quadriculado</option><option value="dots">Pontos</option><option value="horizontal">Horizontal</option><option value="vertical">Vertical</option></select></label><input id="borderPatternColor" type="color" value="#808080" title="Cor do padrão" aria-label="Cor do padrão" disabled></div><div id="borderZebraPanel" hidden><label><input id="borderZebra" type="checkbox"> Zebrado</label><label id="borderZebraColorPanel" hidden>Cor alternativa <input id="borderZebraColor" type="color" value="#f2f2f2"></label></div></fieldset><div class="border-bottom-controls"><label>Aplicar a: <select id="borderScope"></select></label><button type="button" id="borderOptions">Opções...</button></div><label id="borderRestorePanel" hidden><input type="checkbox" id="borderRestoreStructure"> <span id="borderRestoreLabel"></span></label></div><div class="dialog-actions"><button type="submit">OK</button><button type="button" id="borderCancel">Cancelar</button></div></form></dialog>
 <dialog id="borderOptionsDialog"><form id="borderOptionsForm"><div class="dialog-title">Opções de bordas e sombreamento<button
         class="border-dialog-close"
         type="button"
@@ -3937,8 +3944,55 @@ function activateSection(section) {
 function focusFirstParagraph(section) {
     focusParagraph(section.querySelector('.paragraph'));
 }
+// A linha hachurada é navegável e selecionável, mas seu conteúdo não é editável.
+function wxSelectionInHatchedRow(target) {
+    const sel = window.getSelection();
+    return [target,document.activeElement,sel?.anchorNode,sel?.focusNode].some(node=>{
+        const element = node?.nodeType === 1 ? node : node?.parentElement;
+        return !!element?.closest('tr.wx-row-invisible');
+    });
+}
+// Células hachuradas são hosts de caret, não destinos de edição.
+// A captura no window impede inclusive comandos JS registrados no document.
+function wxHatchedKeyAllowed(e) {
+    if(e.isComposing || e.altKey) return false;
+    if (!e.ctrlKey && !e.metaKey) {
+        if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End','PageUp','PageDown','Tab','Escape'].includes(e.key)) return true;
+        if (!e.shiftKey && (e.key==='Insert' || e.key==='F12')) return true;
+        if (!e.shiftKey && wxTableSelection?.cell?.isConnected && ['Delete','Backspace'].includes(e.key)) return true;
+    }
+    if (e.ctrlKey && !e.metaKey && !e.shiftKey && ['Insert','Delete'].includes(e.key)) return true;
+    // Histórico e operações gerais de arquivo não editam o conteúdo da célula.
+    if ((e.ctrlKey || e.metaKey) && ['z','y','c','a','b','o'].includes(e.key.toLowerCase())) return true;
+    return false;
+}
+window.addEventListener('keydown',e=>{
+    if (!activeSection.contains(e.target) || document.querySelector('dialog[open]') || !wxSelectionInHatchedRow(e.target)) return;
+    if (!wxHatchedKeyAllowed(e)) { e.preventDefault(); e.stopImmediatePropagation(); }
+},true);
+for (const type of ['beforeinput','paste','cut','drop','dragstart']) window.addEventListener(type,e=>{
+    if (activeSection.contains(e.target) && wxSelectionInHatchedRow(e.target)) {
+        e.preventDefault(); e.stopImmediatePropagation();
+    }
+},true);
+// Controles de edição não podem contornar o bloqueio nativo de teclado.
+// Abas, Arquivo, Exibir, Ajuda e visualização dos resultados continuam disponíveis.
+function wxHatchedControl(e) {
+    if (document.querySelector('dialog[open]')) return;
+    const element=e.target?.nodeType===1?e.target:e.target?.parentElement;
+    const panel=element?.closest('.ribbon-content');
+    const editControl=element?.closest('#mergeField,#wxRuler') ||
+        (panel && !['filePanel','viewPanel','helpPanel'].includes(panel.id) && !element.closest('#wxCopy'));
+    if (!editControl) return;
+    const hatched=wxSelectionInHatchedRow() || (!documentHasFocus() && documentParagraph?.closest('tr.wx-row-invisible'));
+    if (!hatched) return;
+    if (e.type==='keydown' && e.key==='Tab') return;
+    e.preventDefault(); e.stopImmediatePropagation();
+}
+for (const type of ['pointerdown','mousedown','click','keydown','beforeinput','input','change'])
+    window.addEventListener(type,wxHatchedControl,true);
 function focusParagraph(paragraph, preventScroll = true) {
-    if (paragraph?.closest('tr.wx-row-invisible,td.wx-column-invisible')) {
+    if (!paragraph?.closest('tr.wx-row-invisible') && paragraph?.closest('td.wx-column-invisible')) {
         selectObjectParagraph(paragraph.closest('table.wordex-table').closest('.object-paragraph'));
         return;
     }
@@ -4126,9 +4180,15 @@ function deleteParagraphBoundary(backward) {
 }
 for (const section of sections) {
     section.addEventListener('focusin', event => {
+        if (section !== activeSection) return;
+        if (event.target.matches('td.wordex-cell') && event.target.closest('tr.wx-row-invisible')) {
+            const paragraph = paragraphAt(window.getSelection().focusNode);
+            const p = paragraph && event.target.contains(paragraph) ? paragraph : event.target.querySelector('.paragraph');
+            if (p) selectParagraph(p);
+            return;
+        }
         const paragraph = event.target.closest('.paragraph');
-        if (section === activeSection && paragraph)
-            selectParagraph(paragraph);
+        if (paragraph) selectParagraph(paragraph);
     });
     // Um clique em uma Section inativa não deve deslocar o caret da edição.
     // O dblclick continua sendo entregue normalmente pelo navegador.
@@ -4169,11 +4229,27 @@ for (const section of sections) {
     });
     // Enter avança na estrutura; Shift+Enter mantém a quebra de linha nativa.
     section.addEventListener('keydown', event => {
-        if (event.isComposing)
+        if (event.isComposing || section !== activeSection)
             return;
+        // Sem seleção estrutural, Ins alterna o modo de edição.
+        // Com seleção, a captura do documento executa a restauração.
+        if (event.key === 'Insert' && !event.ctrlKey && !event.shiftKey && !event.altKey && !event.metaKey) {
+            event.preventDefault();
+            if (!event.repeat)
+                toggleEditMode();
+            return;
+        }
         const paragraph = paragraphAt(window.getSelection().focusNode) || activeParagraph;
-        if (section !== activeSection || !paragraph)
+        if (!paragraph)
             return;
+        if (wxSelectionInHatchedRow(event.target)) {
+            // Os atalhos estruturais são tratados na captura do documento.
+            // Aqui só se bloqueiam as operações de edição do conteúdo.
+            if (['Delete','Backspace','Enter'].includes(event.key) ||
+                (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey))
+                event.preventDefault();
+            return;
+        }
         if (selectedObjectParagraph()) {
             if (['Delete', 'Backspace'].includes(event.key)) {
                 event.preventDefault();
@@ -4198,12 +4274,6 @@ for (const section of sections) {
             event.preventDefault();
             rememberDocumentSelection();
             changeListLevel(event.shiftKey ? -1 : 1);
-            return;
-        }
-        if (event.key === 'Insert' && !event.ctrlKey && !event.shiftKey && !event.altKey && !event.metaKey) {
-            event.preventDefault();
-            if (!event.repeat)
-                toggleEditMode();
             return;
         }
         if (event.key === 'Enter' && event.ctrlKey && !event.altKey && !event.metaKey) {
@@ -4904,11 +4974,30 @@ function wxSetColumnVisibility(table, config, index, visible) {
     config.ColumnIsVisible = {...config.ColumnIsVisible,[index]:visible};
     table.dataset.mergeConfig = JSON.stringify(config);
 }
+// Visibilidade efetiva: a linha destipada pertence à tipada imediatamente
+// anterior. Não altere IsVisible das subordinadas ao ocultar/restaurar sua dona.
+function wxRowIsVisible(config, index, rows=null, plannedVisibility=null) {
+    if (!config) return true;
+    const ownVisible = i => plannedVisibility?.has(rows?.[i])
+        ? plannedVisibility.get(rows[i]) !== false : config.IsVisible?.[i] !== false;
+    if (!ownVisible(index)) return false;
+    const free = config.freeRows || [];
+    if (!free.includes(index)) return true;
+    const owner = wxRowOwner(config,index);
+    return owner < 0 || ownVisible(owner);
+}
+function wxRowOwner(config,index) {
+    const free=config?.freeRows||[];
+    if(!free.includes(index)) return index;
+    let owner=index-1;
+    while(owner>=0 && free.includes(owner))owner--;
+    return owner;
+}
 function wxSyncRowVisibility() {
     for (const table of page.querySelectorAll('table.wordex-table')) {
         const config = mergeConfigOf(table);
         for (const row of table.rows) {
-            const hidden = config?.IsVisible?.[row.rowIndex] === false;
+            const hidden = !wxRowIsVisible(config,row.rowIndex);
             const wasHidden = row.classList.contains('wx-row-invisible');
             if (hidden !== wasHidden) row.classList.toggle('wx-row-invisible', hidden);
             for (const cell of row.cells) {
@@ -4916,10 +5005,12 @@ function wxSyncRowVisibility() {
                 const wasColumnHidden = cell.classList.contains('wx-column-invisible');
                 cell.classList.toggle('wx-column-invisible',columnHidden);
                 if (config || wasHidden || wasColumnHidden) {
-                    const editable = String(!hidden && !columnHidden);
+                    const editable = String(hidden || !columnHidden);
                     if (wxStructuralLocks.has(cell)) { wxStructuralLocks.set(cell, editable); if (cell.contentEditable !== 'false') cell.contentEditable = 'false'; }
                     else if (cell.contentEditable !== editable) cell.contentEditable = editable;
-                    if (cell.tabIndex !== (hidden || columnHidden ? -1 : 0)) cell.tabIndex = hidden || columnHidden ? -1 : 0;
+                    // A hachura mantém o caret nativo; a captura de eventos impede a edição.
+                    const tabIndex = !hidden && columnHidden ? -1 : 0;
+                    if (cell.tabIndex !== tabIndex) cell.tabIndex = tabIndex;
                 }
             }
         }
@@ -5999,7 +6090,9 @@ document.addEventListener('copy', event => {
         copyObjectParagraph(event);
 }, true);
 document.addEventListener('cut', event => {
-    if (!clipboardInDocument() || !selectedImageParagraph() || !event.clipboardData)
+    if (!clipboardInDocument()) return;
+    if (wxSelectionInHatchedRow(event.target)) { event.preventDefault(); event.stopImmediatePropagation(); return; }
+    if (!selectedImageParagraph() || !event.clipboardData)
         return;
     copyObjectParagraph(event);
     if (event.defaultPrevented)
@@ -6022,6 +6115,9 @@ async function writeObjectClipboard(p) {
 document.addEventListener('keydown', event => {
     if (!clipboardInDocument() || event.isComposing || event.altKey || event.shiftKey || !(event.ctrlKey || event.metaKey) || !['c', 'x'].includes(event.key.toLowerCase()))
         return;
+    if (event.key.toLowerCase() === 'x' && wxSelectionInHatchedRow(event.target)) {
+        event.preventDefault(); event.stopImmediatePropagation(); return;
+    }
     const p = selectedImageParagraph();
     if (!p || !navigator.clipboard?.write || typeof ClipboardItem === 'undefined')
         return;
@@ -6291,6 +6387,7 @@ document.addEventListener('paste', event => {
         return;
     const editorTarget = sections.some(section => section.contains(event.target));
     if (!editorTarget && !clipboardInDocument()) return;
+    if (wxSelectionInHatchedRow(event.target)) { event.preventDefault(); event.stopImmediatePropagation(); return; }
     if (wxPasteTemplateText(event.clipboardData.getData('text/plain'))) {
         event.preventDefault();
         event.stopImmediatePropagation();
@@ -6809,9 +6906,22 @@ function borderScope() { return borderUI.Scope.value.startsWith('section') ? 'se
 function borderPageMode() { return ({ 'section-first': 'first', 'section-except-first': 'except-first' })[borderUI.Scope.value] || 'all'; }
 // Número físico da página, iniciado em 1. O motor de Mala Direta também usará este predicado.
 function borderAppliesToPage(d, pageNumber) { return d.pageMode === 'first' ? pageNumber === 1 : d.pageMode === 'except-first' ? pageNumber > 1 : true; }
+function borderRestoreAction(scope,table,cell) {
+    if(!table?.isConnected || !cell?.isConnected || cell.closest('table.wordex-table')!==table) return null;
+    if([...table.rows].some(r=>[...r.cells].some(c=>c.rowSpan!==1))) return null;
+    const config=mergeConfigOf(table);
+    if(scope==='column' && config?.ColumnIsVisible?.[wxColumnIndex(cell)]===false) return 'column';
+    if(scope==='cell' && cell.colSpan>1 && wxRowIsVisible(config,cell.parentElement.rowIndex) &&
+        !cell.classList.contains('wx-column-invisible')) return 'cell';
+    return null;
+}
 function borderLoad() {
     const scope = borderScope();
     borderLoadedScope = scope;
+    const restore=borderContext==='table'?borderRestoreAction(scope,borderCurrentTable,borderCurrentCell):null;
+    document.getElementById('borderRestorePanel').hidden=!restore;
+    document.getElementById('borderRestoreStructure').checked=false;
+    document.getElementById('borderRestoreLabel').textContent=restore==='column'?'Restaurar coluna':'Desmesclar célula';
     let el = borderTargets[0];
     if (scope === 'cell')
         el = borderCurrentCell;
@@ -7058,7 +7168,20 @@ else
     borderCurrentTable.style.borderCollapse = rounded ? 'separate' : '';
     borderCurrentTable.style.borderSpacing = rounded ? '0' : '';
 } }
-    if (borderContext === 'table') borderApplyGeometry();
+    if (borderContext === 'table') {
+        borderApplyGeometry();
+        const restore=document.getElementById('borderRestoreStructure').checked &&
+            borderRestoreAction(scope,borderCurrentTable,borderCurrentCell);
+        if(restore) {
+            const w=wxTableSelection;
+            wxUnlockStructural();
+            if(restore==='column')wxSetColumnVisibility(borderCurrentTable,mergeConfigOf(borderCurrentTable),wxColumnIndex(borderCurrentCell),true);
+            else wxUnmergeCell(borderCurrentCell);
+            wxSyncRowVisibility();
+            if(w)wxLockStructural(w);
+            wxSyncTable(); mergeSync();
+        }
+    }
     borderUI.Dialog.close(); restoreDocumentSelection(); if (scope === 'image') {
     const p = selectedImageParagraph(documentRange), img = p?.querySelector('img');
     if (img)
@@ -7615,7 +7738,7 @@ function mergeFitTemplateColumns(table, config=mergeConfigOf(table)) {
         return max+px(css,'marginLeft')+px(css,'marginRight')+px(css,'paddingLeft')+px(css,'paddingRight')+Math.max(0,px(css,'textIndent'));
     }
     for(const row of table.rows){
-        const role=roles[row.rowIndex];if(!role||config.IsVisible?.[row.rowIndex]===false)continue;
+        const role=roles[row.rowIndex];if(!role||!wxRowIsVisible(config,row.rowIndex))continue;
         for(const cell of row.cells){
             if(cell.colSpan!==1)continue;
             const col=wxColumnIndex(cell), css=getComputedStyle(cell);
@@ -8774,7 +8897,7 @@ function mergeRenderTable(table, scopes) {
     }
     // A resolução de cada linha usa a pilha do seu dono, nunca o próximo grupo.
     function emit(i,context,pagingRole,selected=null,forced=undefined) {
-        if(config.IsVisible?.[i]===false)return;
+        if(!wxRowIsVisible(config,i))return;
         const role=roles[i], owner=role.free?role.owner:i;
         const row=templates[i].cloneNode(true);
         row.dataset.pagexRole=pagingRole;
@@ -8811,7 +8934,7 @@ function mergeRenderTable(table, scopes) {
                 extensions(i,context,role.label,selected,item);
             }
         }else{
-            // Um footer sem fonte não é impresso, mas suas extensões continuam válidas.
+            // Footer sem fonte não é impresso; extensões são válidas se a linha não estiver hachurada.
             nextOccurrence(i);
             extensions(i,context,role.label);
         }
@@ -9976,13 +10099,16 @@ function wxCurrentTable() {
     const sel = window.getSelection();
     const object = selectedObjectParagraph() || (!sel.rangeCount && documentHasFocus() ? selectedObjectParagraph(documentRange) : null);
     const primary = primaryObject(object);
-    if (primary?.matches('table.wordex-table')) {
+    if (primary?.matches('table.wordex-table') && !document.activeElement?.closest('tr.wx-row-invisible')) {
         const cell = primary.rows[0]?.cells[0];
         return cell ? { cell, table: primary, mode: 'table' } : null;
     }
     // O parágrafo-objeto (imagem/gráfico) é selecionado por Range.selectNode;
     // nesse caso a célula pai continua selecionada, sem tomar o foco do filho.
-    const node = object || sel.focusNode || (documentHasFocus() ? documentRange?.startContainer || document.activeElement : null);
+    const focused = document.activeElement;
+    const hatchedCell = focused?.matches('td.wordex-cell') && focused.closest('tr.wx-row-invisible') &&
+        activeSection.contains(focused) ? focused : null;
+    const node = hatchedCell || object || sel.focusNode || (documentHasFocus() ? documentRange?.startContainer || focused : null);
     const element = node?.nodeType === 1 ? node : node?.parentElement;
     const cell = element?.closest('td.wordex-cell');
     const table = cell?.closest('table.wordex-table');
@@ -9990,7 +10116,7 @@ function wxCurrentTable() {
 }
 function wxSyncTable() { if (!document.getElementById('borderDialog').open) placeTableOverlay(); }
 page.addEventListener('mousedown', e => {
-    if (!e.target.closest('tr.wx-row-invisible,td.wx-column-invisible')) return;
+    if (e.target.closest('tr.wx-row-invisible') || !e.target.closest('td.wx-column-invisible')) return;
     // Ctrl+clique permite seleção estrutural de colunas invisíveis, sem edição.
     if (e.ctrlKey && e.button === 0 && e.target.closest('td.wordex-cell')) return;
     e.preventDefault(); e.stopImmediatePropagation();
@@ -10018,8 +10144,35 @@ page.addEventListener('mousedown', e => { const cell = e.target.closest('.wordex
 } if (wxTableSelection) {
     wxUnlockStructural(); wxTableSelection = null;
     placeTableOverlay();
+} if (cell?.closest('tr.wx-row-invisible') && e.button===0 && activeSection.contains(cell)) {
+    // Garante que o clique nativo de Chromium ocorra num host editável.
+    cell.contentEditable='true';
 } }, true);
-page.addEventListener('click', e => { if (e.target.closest('tr.wx-row-invisible,td.wx-column-invisible') && !(e.ctrlKey && e.button === 0)) { e.preventDefault(); e.stopImmediatePropagation(); return; } const cell = e.target.closest('.wordex-cell'); if (!e.ctrlKey || !cell || e.button !== 0)
+page.addEventListener('click', e => {
+    const cell = e.target.closest('.wordex-cell');
+    if (cell?.closest('tr.wx-row-invisible') && !(e.ctrlKey && e.button === 0) && e.button === 0 && activeSection.contains(cell)) {
+        e.preventDefault(); e.stopImmediatePropagation();
+        wxUnlockStructural(); wxTableSelection = null;
+        const sel = window.getSelection();
+        // Preserve uma seleção de texto feita na célula; no clique comum
+        // fixe o ponto de navegação nela, sem selecionar a tabela inteira.
+        if (sel?.rangeCount && cell.contains(sel.anchorNode) && cell.contains(sel.focusNode)) {
+            // Preserve também o caret colapsado na posição exata clicada.
+            if (document.activeElement !== cell) {
+                const range = sel.getRangeAt(0).cloneRange();
+                cell.focus({preventScroll:true});
+                sel.removeAllRanges(); sel.addRange(range);
+            }
+            selectParagraph(paragraphAt(sel.focusNode) || cell.querySelector('.paragraph'));
+        } else {
+            const p = e.target.closest('.paragraph');
+            focusParagraph(p && cell.contains(p) ? p : cell.querySelector('.paragraph'));
+        }
+        rememberDocumentSelection(); updateImageSelection(); placeTableOverlay(); wxSyncTable();
+        return;
+    }
+    if (e.target.closest('td.wx-column-invisible') && !e.target.closest('tr.wx-row-invisible') && !(e.ctrlKey && e.button === 0)) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    if (!e.ctrlKey || !cell || e.button !== 0)
     return; e.preventDefault(); e.stopPropagation(); const table = cell.closest('table.wordex-table'); if (!table)
     return; const modes = ['table', 'row', 'column', 'cell']; const previous = wxTableCycleStart?.cell === cell ? wxTableCycleStart.previous : wxCurrentTable(); wxTableCycleStart = null; const mode = previous?.table === table ? modes[(modes.indexOf(previous.mode) + 1) % modes.length] : 'table'; if (cell.closest('section') !== activeSection)
     activateSection(cell.closest('section')); wxUnlockStructural(); wxTableSelection = { cell, table, mode }; if (mode === 'table')
@@ -10077,6 +10230,8 @@ function wxInsertTableRow(table, index, config, cells=[], merges=[], styleRow=nu
     const rows=[...table.rows], count=wxColumnCount(table);
     if (!Number.isInteger(index) || index<0 || index>rows.length || (config && index===0))
         throw Error('Posição de inserção inválida.');
+    if (!wxRowIsVisible(config,index-1))
+        throw Error('Não insira linha destipada após linha hachurada; restaure sua visibilidade primeiro.');
     const ref=rows[Math.min(index,rows.length-1)], source=styleRow||ref;
     const row=document.createElement('tr');
     for(let j=0;j<count;j++) {
@@ -10101,10 +10256,15 @@ function wxInsertTableRow(table, index, config, cells=[], merges=[], styleRow=nu
 // O mouse e a seleção estrutural não determinam a posição.
 function wxRowCellAtCaret() {
     const sel = window.getSelection();
-    if (!sel?.rangeCount || !sel.isCollapsed) return null;
-    const node = sel.focusNode;
+    if (sel?.rangeCount && !sel.isCollapsed) return null;
+    const node = sel?.focusNode;
     const element = node?.nodeType === 1 ? node : node?.parentElement;
     const cell = element?.closest('td.wordex-cell');
+    // Em contenteditable=false o navegador pode não manter o Range colapsado;
+    // o foco explícito da célula hachurada continua representando sua posição.
+    const focused = document.activeElement;
+    if (focused?.matches('td.wordex-cell') && focused.closest('tr.wx-row-invisible') &&
+        activeSection.contains(focused) && !focused.contains(node)) return focused;
     return cell?.isConnected && activeSection.contains(cell) ? cell : null;
 }
 document.addEventListener('keydown', e => {
@@ -10120,6 +10280,21 @@ document.addEventListener('keydown', e => {
     const config=mergeConfigOf(table);
     if(!config) return;
     const rows=[...table.rows], source=sourceCell.parentElement;
+    // Ctrl+Ins restaura a linha hachurada em vez de criar uma subordinada.
+    if(!wxRowIsVisible(config,source.rowIndex)) {
+        historyRemember(); wxUnlockStructural(); wxTableSelection=null;
+        const index=source.rowIndex, owner=wxRowOwner(config,index);
+        config.IsVisible={...config.IsVisible,[index]:true};
+        if(owner>=0)config.IsVisible[owner]=true;
+        table.dataset.mergeConfig=JSON.stringify(config);
+        wxSyncRowVisibility();
+        // Se a coluna também estiver oculta, posicione na célula visível mais próxima.
+        const cell=!sourceCell.classList.contains('wx-column-invisible') ? sourceCell :
+            [...source.cells].find(c=>!c.classList.contains('wx-column-invisible'))||sourceCell;
+        focusParagraph(cell.querySelector('.paragraph')); rememberDocumentSelection();
+        historyCommit(); updateImageSelection(); placeTableOverlay(); wxSyncTable(); mergeSync();
+        return;
+    }
     if(rows.some(r=>[...r.cells].some(c=>c.rowSpan!==1))) {
         wxAlert('A alteração parcial de tabelas com células mescladas verticalmente não está disponível.'); return;
     }
@@ -10135,15 +10310,16 @@ document.addEventListener('keydown', e => {
     if(wasStructural) { wxTableSelection={table,cell,mode:'row'}; wxLockStructural(wxTableSelection); }
     historyCommit(); updateImageSelection(); placeTableOverlay(); wxSyncTable(); mergeSync();
 },true);
-// Ctrl+Del opera na linha onde está o caret, independentemente da seleção estrutural.
-// Del, Ins e Backspace sem modificadores conservam os comandos existentes.
+// Ctrl+Del opera exclusivamente na linha do caret, independentemente da seleção estrutural.
+// Del, Ins e Backspace sem modificadores operam na seleção estrutural.
 document.addEventListener('keydown', e => {
-    const caretRowDelete = e.key === 'Delete' && e.ctrlKey && !e.isComposing && !e.altKey && !e.metaKey && !e.shiftKey;
+    const caretRowDelete = e.key === 'Delete' && e.ctrlKey && !e.shiftKey && !e.isComposing && !e.altKey && !e.metaKey;
+    const restore = e.key === 'Insert' && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey && !e.isComposing;
     let w = wxTableSelection;
+    const structuralDelete = !e.shiftKey && !e.ctrlKey && (e.key === 'Delete' || (e.key === 'Backspace' && w?.mode === 'cell')) && !e.altKey && !e.metaKey && !e.isComposing;
     if (!activeSection.contains(e.target) || document.querySelector('dialog[open]')) return;
     if (!caretRowDelete &&
-        ((e.key !== 'Delete' && e.key !== 'Insert' && !(e.key === 'Backspace' && w?.mode === 'cell')) || e.isComposing || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey ||
-        !w?.cell?.isConnected || !activeSection.contains(w.table))) return;
+        ((!restore && !structuralDelete) || !w?.cell?.isConnected || !activeSection.contains(w.table) || (restore && w.mode==='table'))) return;
     e.preventDefault();
     e.stopImmediatePropagation();
     if (e.repeat) return;
@@ -10157,7 +10333,7 @@ document.addEventListener('keydown', e => {
     const rowIndex = row.rowIndex, colIndex = wxColumnIndex(w.cell);
     const count = Math.max(...rows.map(r => [...r.cells].reduce((n,c) => n + c.colSpan,0)));
     const config = mergeConfigOf(t);
-    if (e.key === 'Insert' && (w.mode === 'table' || (!config && w.mode !== 'cell'))) return;
+    if (restore && (w.mode === 'table' || (!config && w.mode !== 'cell'))) return;
     if (w.mode === 'table' || (!config && ((w.mode === 'row' && rows.length === 1) || (w.mode === 'column' && count === 1)))) {
         wxUnlockStructural(); wxTableSelection = null;
         selectObjectParagraph(t.closest('.object-paragraph'));
@@ -10170,14 +10346,14 @@ document.addEventListener('keydown', e => {
         return;
     }
     if (w.mode === 'cell') {
-        if (config?.IsVisible?.[rowIndex] === false || w.cell.classList.contains('wx-column-invisible')) return;
+        if (!wxRowIsVisible(config,rowIndex) || w.cell.classList.contains('wx-column-invisible')) return;
         const cell = w.cell, previous = cell.previousElementSibling, next = cell.nextElementSibling;
         // A âncora é a célula original; cada lado admite apenas uma coluna adjacente.
         const anchor = Math.min(cell.colSpan - 1, Math.max(0, Number(cell.dataset.wxMergeAnchor) || 0));
-        if (e.key === 'Insert' ? cell.colSpan < 2 : e.key === 'Backspace' ? anchor > 0 || !previous || previous.colSpan !== 1 : cell.colSpan - anchor > 1 || !next || next.colSpan !== 1) return;
+        if (restore ? cell.colSpan < 2 : e.key === 'Backspace' ? anchor > 0 || !previous || previous.colSpan !== 1 : cell.colSpan - anchor > 1 || !next || next.colSpan !== 1) return;
         historyRemember(); wxUnlockStructural();
         let first = cell;
-        if (e.key === 'Insert') wxUnmergeCell(cell);
+        if (restore) wxUnmergeCell(cell);
         else if (e.key === 'Backspace') {
             first = wxMergeDeletingCell(cell,previous);
             first.dataset.wxMergeAnchor = String(anchor+1);
@@ -10191,9 +10367,19 @@ document.addEventListener('keydown', e => {
         return;
     }
     if (config && (w.mode === 'column' || w.mode === 'row')) {
-        const visible = e.key === 'Insert', isColumn = w.mode === 'column';
+        const visible = restore, isColumn = w.mode === 'column';
         const free = !isColumn && mergeRoles(config.path,config.detail,rows.length,config)[rowIndex]?.free;
-        if (free && visible) return;
+        if (!isColumn && visible) {
+            if (wxRowIsVisible(config,rowIndex)) return;
+            historyRemember(); wxUnlockStructural();
+            const owner=wxRowOwner(config,rowIndex);
+            config.IsVisible={...config.IsVisible,[rowIndex]:true};
+            if(owner>=0)config.IsVisible[owner]=true;
+            t.dataset.mergeConfig=JSON.stringify(config);
+            wxSyncRowVisibility(); wxLockStructural(w);
+            historyCommit(); updateImageSelection(); placeTableOverlay(); wxSyncTable(); mergeSync();
+            return;
+        }
         if (!free && ((isColumn ? config.ColumnIsVisible?.[colIndex] : config.IsVisible?.[rowIndex]) !== false) === visible) return;
         if (isColumn && !visible && !Array.from({length:count},(_,i)=>i).some(i=>i!==colIndex && config.ColumnIsVisible?.[i]!==false)) { wxAlert('Mantenha pelo menos uma coluna visível.'); return; }
         historyRemember(); wxUnlockStructural();
@@ -10206,14 +10392,15 @@ document.addEventListener('keydown', e => {
             config.pagination=Object.fromEntries(Object.entries(config.pagination||{}).flatMap(([k,v])=>{const [kind,num]=k.split(':');const j=map(+num);return j===null?[]:[[kind+':'+j,v]];}));
             row.remove(); t.dataset.mergeConfig=JSON.stringify(config); wxTableSelection=null;
             wxSyncRowVisibility();
-            // Continua a edição na célula da linha que ocupou a posição removida,
-            // respeitando os spans e sem posicionar o caret em uma área invisível.
+            // Ctrl+Del retorna à linha anterior, inclusive quando está hachurada.
             const remaining = [...t.rows];
-            const candidates = [...remaining.slice(rowIndex), ...remaining.slice(0,rowIndex).reverse()];
+            const previousRows = remaining.slice(0,rowIndex).reverse();
+            const followingRows = remaining.slice(rowIndex);
+            const candidates = caretRowDelete ? [...previousRows,...followingRows] : [...followingRows,...previousRows];
             let nextCell = null;
             for (const candidate of candidates) {
-                if (config.IsVisible?.[candidate.rowIndex] === false) continue;
-                const cells = [...candidate.cells].filter(c=>!c.classList.contains('wx-column-invisible'));
+                const hatched = !wxRowIsVisible(config,candidate.rowIndex);
+                const cells = [...candidate.cells].filter(c=>hatched || !c.classList.contains('wx-column-invisible'));
                 nextCell = cells.find(c=>{const i=wxColumnIndex(c);return i<=colIndex&&colIndex<i+c.colSpan;})
                     || cells.find(c=>wxColumnIndex(c)>colIndex) || cells[cells.length-1];
                 if (nextCell) break;
@@ -10226,7 +10413,7 @@ document.addEventListener('keydown', e => {
             else {config.IsVisible={...config.IsVisible,[rowIndex]:visible};t.dataset.mergeConfig=JSON.stringify(config);}
             wxSyncRowVisibility();
             if (caretRowDelete) {
-                // Mantém a linha ocultada selecionada para restauração imediata por Ins.
+                // Mantém a linha ocultada selecionada para restauração imediata por Ctrl+Ins.
                 wxTableSelection = w;
                 focusParagraph(w.cell.querySelector('.paragraph'));
                 rememberDocumentSelection();
@@ -10252,7 +10439,7 @@ document.addEventListener('keydown', e => {
         }
         if (t.style.width.endsWith('px')) t.style.width = Math.max(18, parseFloat(t.style.width) - widths[colIndex]) + 'px';
     }
-    const nextRow = t.rows[Math.min(rowIndex,t.rows.length-1)];
+    const nextRow = t.rows[caretRowDelete ? Math.max(0,rowIndex-1) : Math.min(rowIndex,t.rows.length-1)];
     const nextCell = [...nextRow.cells].find(c => { const i = wxColumnIndex(c); return i <= colIndex && colIndex < i+c.colSpan; }) || nextRow.cells[nextRow.cells.length-1];
     if (nextCell) focusParagraph(nextCell.querySelector('.paragraph'));
     else selectObjectParagraph(t.closest('.object-paragraph'));
@@ -10282,20 +10469,21 @@ document.addEventListener('selectionchange', () => { if (wxTableSelection && (!w
             const row = w.cell.parentElement, index = row.rowIndex;
             const free = config && w.mode==='row' && mergeRoles(config.path,config.detail,w.table.rows.length,config)[index]?.free;
             const lines = [{table:'Tabela',row:'Linha',column:'Coluna',cell:'Célula'}[w.mode], 'Ctrl + click - Selecionar ' + {table:'linha',row:'coluna',column:'célula',cell:'tabela'}[w.mode]];
-            if (config && !merged) lines.push('Ctrl+Ins — Inserir linha destipada abaixo da linha do cursor de texto');
+            if (config && !wxRowIsVisible(config,index)) lines.push('Ctrl+Ins — Restaurar linha hachurada');
+            else if (config && !merged) lines.push('Ctrl+Ins — Inserir linha destipada abaixo da linha do cursor de texto');
             if (!merged) lines.push('Ctrl+Del — '+(config?'Excluir/ocultar':'Excluir')+' linha do cursor de texto');
             if (w.mode==='table') lines.push('Del — Excluir tabela');
             else if (merged) lines.push('Alterações parciais indisponíveis: mesclagem vertical');
             else if (w.mode==='row') {
                 if (config) {
+                    if (!wxRowIsVisible(config,index)) lines.push('Ins — Restaurar linha');
                     if (free) lines.push('Del — Excluir linha destipada');
-                    else if (config.IsVisible?.[index]===false) lines.push('Ins — Restaurar linha');
-                    else lines.push('Del — Ocultar linha');
+                    else if (wxRowIsVisible(config,index)) lines.push('Del — Ocultar linha');
                 } else lines.push('Del — Excluir linha'+(w.table.rows.length===1?' (última linha: exclui tabela)':''));
             } else if (w.mode==='column') {
                 if (config) lines.push(config.ColumnIsVisible?.[wxColumnIndex(w.cell)]===false?'Ins — Restaurar coluna':'Del — Ocultar coluna (manter uma visível)');
                 else lines.push('Del — Excluir coluna'+(wxColumnCount(w.table)===1?' (última coluna: exclui tabela)':''));
-            } else if (config?.IsVisible?.[index]!==false && !w.cell.classList.contains('wx-column-invisible')) {
+            } else if (wxRowIsVisible(config,index) && !w.cell.classList.contains('wx-column-invisible')) {
                 const c=w.cell, anchor=Math.min(c.colSpan-1,Math.max(0,Number(c.dataset.wxMergeAnchor)||0));
                 if (anchor===0 && c.previousElementSibling?.colSpan===1) lines.push('Backspace — Excluir célula e mesclar à esquerda');
                 if (c.colSpan-anchor<=1 && c.nextElementSibling?.colSpan===1) lines.push('Del — Excluir célula e mesclar à direita');
@@ -10306,8 +10494,10 @@ document.addEventListener('selectionchange', () => { if (wxTableSelection && (!w
         }
         const p=selectedObjectParagraph(), obj=primaryObject(p);
         const parent = wxCurrentTable();
-        if (parent?.contextual && parent.table.contains(target) && !obj?.contains(target))
-            return {node:parent.table,mode:'contextual',text:'Tabela — edição de conteúdo\nCtrl + click - Selecionar linha'+(mergeConfigOf(parent.table)?'\nCtrl+Ins — Inserir linha destipada abaixo da linha do cursor de texto\nCtrl+Del — Excluir/ocultar linha do cursor de texto':'\nCtrl+Del — Excluir linha do cursor de texto')};
+        if (parent?.contextual && parent.table.contains(target) && !obj?.contains(target)) {
+            const config=mergeConfigOf(parent.table);
+            return {node:parent.table,mode:'contextual',text:'Tabela — edição de conteúdo\nCtrl + click - Selecionar linha'+(config?(!wxRowIsVisible(config,parent.cell.parentElement.rowIndex)?'\nCtrl+Ins — Restaurar linha hachurada':'\nCtrl+Ins — Inserir linha destipada abaixo da linha do cursor de texto')+'\nCtrl+Del — Excluir/ocultar linha do cursor de texto':'\nCtrl+Del — Excluir linha do cursor de texto')};
+        }
         if (!obj?.contains(target)) return null;
         if (obj.matches('table')) return {node:obj,mode:'object',text:'Tabela\nCtrl + click - Selecionar linha\nCtrl+Del — Excluir/ocultar linha do cursor de texto\nDel / Backspace — Excluir tabela\nEnter — Avançar para o próximo parágrafo\nDuplo clique — Configurar tabela'};
         if (!obj.matches('img,.image-frame')) return null;
@@ -10606,6 +10796,7 @@ function wxCopyOrCut(cutting = false) {
     if (!wxEditorClipboardAvailable())
         return;
     restoreDocumentSelection();
+    if (cutting && wxSelectionInHatchedRow()) return;
     const p = selectedImageParagraph();
     if (p && navigator.clipboard?.write && typeof ClipboardItem !== 'undefined') {
         writeObjectClipboard(p).then(() => {
@@ -10676,6 +10867,7 @@ async function wxPasteCommand() {
     if (!wxEditorClipboardAvailable())
         return;
     restoreDocumentSelection();
+    if (wxSelectionInHatchedRow()) return;
     try {
         if (document.execCommand('paste'))
             return;
@@ -10749,7 +10941,7 @@ wxId('wxPainter').onclick = () => {
     restoreDocumentSelection();
 };
 page.addEventListener('mouseup', e => {
-    if (!wxPaint || e.button !== 0 || e.ctrlKey || e.metaKey)
+    if (!wxPaint || e.button !== 0 || e.ctrlKey || e.metaKey || wxSelectionInHatchedRow(e.target))
         return;
     const p = e.target.closest('.paragraph');
     if (!p || p.classList.contains('object-paragraph'))
@@ -10821,6 +11013,7 @@ page.addEventListener('dblclick', e => {
     if (e.button !== 0 || e.ctrlKey || e.shiftKey || e.altKey || e.metaKey)
         return;
     const target = e.target;
+    if (target.closest('tr.wx-row-invisible')) return;
     const section = sections.find(s => s.contains(target));
     if (!section || document.querySelector('dialog[open]'))
         return;
@@ -11639,10 +11832,10 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
     const aiOperations = {
         mergeCells: 'Mescla células horizontais consecutivas: section, id da tabela, row (índice da linha base zero), col (primeira coluna lógica base zero), colSpan (quantidade de colunas lógicas). Preserve o conteúdo das células absorvidas. Consulte cellLayout. Não atravesse limites de células já mescladas.',
         unmergeCells: 'Desmescla uma célula horizontal: section, id da tabela, row, col (início lógico da célula mesclada). Mantém conteúdo na primeira célula e cria células vazias.',
-        insertRow: 'Insere linha: section, id da tabela, index (base zero, rows para final), cells opcional (texto por coluna lógica). Opcional merges: lista de objetos {col,colSpan} com intervalos não sobrepostos. Exemplo para 6 colunas: cells:["Texto","","","","",""], merges:[{col:0,colSpan:6}]. Use merges na própria inserção, não uma operação separada para a nova linha. Em dinâmica, insere uma linha sem tipo que herda a linha tipada precedente (Root antes da primeira); após Detail, a linha é repetida para cada registro com o mesmo contexto do Detail. Consulte rowsInfo.',
+        insertRow: 'Insere linha: section, id da tabela, index (base zero, rows para final), cells opcional (texto por coluna lógica). Opcional merges: lista de objetos {col,colSpan} com intervalos não sobrepostos. Exemplo para 6 colunas: cells:["Texto","","","","",""], merges:[{col:0,colSpan:6}]. Use merges na própria inserção, não uma operação separada para a nova linha. Em dinâmica, insere uma linha sem tipo que herda a linha tipada precedente (Root antes da primeira); após Detail, a linha é repetida para cada registro com o mesmo contexto do Detail. Não insira após linha invisível; restaure sua visibilidade primeiro. Consulte rowsInfo.',
         deleteRow: 'Exclui linha de tabela estática ou linha sem tipo de tabela dinâmica: section, id da tabela, index base zero. Em dinâmica, somente rowsInfo com role vazio podem ser excluídas, mesmo invisíveis. Linhas tipadas devem usar setRowVisibility. Em exclusões consecutivas do mesmo tipo e da mesma tabela, informe índices distintos relativos ao início do bloco; o executor ordena em ordem decrescente. Não exclua todas as linhas ou colunas.',
         setColumnVisibility: 'Altera visibilidade de coluna dinâmica: section, id da tabela, index lógico base zero, IsVisible boolean. Consulte columnVisibility. Mantém células, campos e mesclagens do template.',
-        setRowVisibility: 'Altera a visibilidade de qualquer linha de tabela dinâmica (inclusive Detail): section, id da tabela, index numérico base zero (copie rowsInfo[].index), IsVisible boolean true/false (não texto). A linha continua no template e os totais permanecem intactos.',
+        setRowVisibility: 'Altera a visibilidade de qualquer linha de tabela dinâmica (inclusive Detail): section, id da tabela, index numérico base zero (copie rowsInfo[].index), IsVisible boolean true/false (não texto). A linha continua no template e os totais permanecem intactos. Linhas destipadas herdam a ocultação da linha tipada à qual pertencem; restaurar uma destipada não supera a ocultação de sua proprietária.',
         insertColumn: 'Insere coluna lógica: section, id da tabela, index base zero (cols para final), cells opcional (texto por linha) em estática; em dinâmica: field opcional (campo válido de Detail, inclusive já utilizado em outra coluna); omita field ou use string vazia para coluna sem vínculo com JSON, com Detail vazio. title opcional é texto literal do cabeçalho, não nome de campo. Exemplo de coluna em branco: {"op":"insertColumn","section":"body","id":"e4","index":3,"title":"Observação"} (ID e índice ilustrativos).',
         deleteColumn: 'Em dinâmica, oculta a coluna sem excluir células ou campos; em estática, exclui fisicamente. Coluna lógica: section, id da tabela, index base zero. Preserva as demais células. Em exclusões consecutivas do mesmo tipo e da mesma tabela, informe índices distintos relativos ao início do bloco; o executor ordena em ordem decrescente. Não exclua todas as linhas ou colunas.', 
         update: 'Altera elemento existente pelo id de sections (inclusive parágrafo dentro de célula). section, id; campos opcionais: text (substitui conteúdo textual inteiro, incluindo macros literais {{Nome}}), align, bold, fontSize, color; para imagem/gráfico: widthCm; para gráfico: chartType, title. Preserve os campos não informados. Ao redimensionar o logotipo do cabeçalho convencional, a largura da primeira coluna é ajustada automaticamente e a diferença vai para a coluna do título. Para alterar título dentro de tabela use id do parágrafo, não da tabela.',
@@ -11668,7 +11861,7 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
         const cell = p.closest('td');
         const result = {id:aiId(p),kind,parentId:parent ? aiId(parent):null, text:object ? '' : p.textContent,style:p.style.cssText};
         if(cell) {result.row=cell.parentElement.rowIndex;result.col=wxColumnIndex(cell);result.colSpan=cell.colSpan;}
-        if(table) {result.cellLayout=[...table.rows].map(r=>[...r.cells].map(c=>({col:wxColumnIndex(c),colSpan:c.colSpan,rowSpan:c.rowSpan})));result.widths=[...table.querySelectorAll(':scope > colgroup > col')].map(c=>c.style.width);result.cellStyles=[...table.rows].map(r=>[...r.cells].map(c=>({col:wxColumnIndex(c),style:c.style.cssText})));result.rows=table.rows.length;result.cols=Math.max(...[...table.rows].map(r=>[...r.cells].reduce((n,c)=>n+c.colSpan,0)));const cfg=mergeConfigOf(table);if(cfg){result.rowRoles=mergeRoles(cfg.path,cfg.detail,result.rows,cfg).map(r=>r.label);result.rowVisibility=Array.from({length:result.rows},(_,i)=>cfg.IsVisible?.[i]!==false);result.columnVisibility=Array.from({length:result.cols},(_,i)=>cfg.ColumnIsVisible?.[i]!==false);result.path=cfg.path;result.pagination=cfg.pagination;result.totals=cfg.totals;result.fields=cfg.selectedFields?.[JSON.stringify(cfg.path)]??mergeColumnFields(cfg.path);result.availableFields=mergeColumnFields(cfg.path);result.rowFields=mergeRoles(cfg.path,cfg.detail,result.rows,cfg).map(role=>mergeFields(mergeScopeRecords(cfg,role,result.rows)));result.rowsInfo=mergeRoles(cfg.path,cfg.detail,result.rows,cfg).map((role,index)=>({index,role:role.label,path:role.path,...(role.free?{extendsRow:role.owner}:{}),IsVisible:result.rowVisibility[index],fields:result.rowFields[index]}));}}
+        if(table) {result.cellLayout=[...table.rows].map(r=>[...r.cells].map(c=>({col:wxColumnIndex(c),colSpan:c.colSpan,rowSpan:c.rowSpan})));result.widths=[...table.querySelectorAll(':scope > colgroup > col')].map(c=>c.style.width);result.cellStyles=[...table.rows].map(r=>[...r.cells].map(c=>({col:wxColumnIndex(c),style:c.style.cssText})));result.rows=table.rows.length;result.cols=Math.max(...[...table.rows].map(r=>[...r.cells].reduce((n,c)=>n+c.colSpan,0)));const cfg=mergeConfigOf(table);if(cfg){result.rowRoles=mergeRoles(cfg.path,cfg.detail,result.rows,cfg).map(r=>r.label);result.rowVisibility=Array.from({length:result.rows},(_,i)=>wxRowIsVisible(cfg,i));result.columnVisibility=Array.from({length:result.cols},(_,i)=>cfg.ColumnIsVisible?.[i]!==false);result.path=cfg.path;result.pagination=cfg.pagination;result.totals=cfg.totals;result.fields=cfg.selectedFields?.[JSON.stringify(cfg.path)]??mergeColumnFields(cfg.path);result.availableFields=mergeColumnFields(cfg.path);result.rowFields=mergeRoles(cfg.path,cfg.detail,result.rows,cfg).map(role=>mergeFields(mergeScopeRecords(cfg,role,result.rows)));result.rowsInfo=mergeRoles(cfg.path,cfg.detail,result.rows,cfg).map((role,index)=>({index,role:role.label,path:role.path,...(role.free?{extendsRow:role.owner}:{}),IsVisible:result.rowVisibility[index],fields:result.rowFields[index]}));}}
         if(img) {if(img.dataset.imageField)result.imageField=img.dataset.imageField;result.widthCm=Math.round(img.getBoundingClientRect().width*2.54/96*100)/100;result.alt=img.alt;}
         if(kind==='chart') {const c=chartRead(img);if(c) result.chart={title:c.title,chartType:c.chartType,source:c.source,category:c.category,series:c.series.map(a=>({field:a.field,label:a.label,color:a.color}))};}
         return result;
@@ -11677,7 +11870,11 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
         const p=aiElements(aiSection(c.section)).find(p=>aiIds.get(p)===c.id);
         if(!p) throw Error('Elemento inexistente ou desatualizado: '+c.id);
         const row=p.closest('tr');
-        if(row && (plannedVisibility?.has(row) ? !plannedVisibility.get(row) : row.classList.contains('wx-row-invisible'))) throw Error('Linha invisível: reexiba a linha antes de editá-la.');
+        if(row) {
+            const table=row.closest('table.wordex-table'), cfg=table&&mergeConfigOf(table);
+            const visible=cfg?wxRowIsVisible(cfg,row.rowIndex,table.rows,plannedVisibility):!row.classList.contains('wx-row-invisible');
+            if(!visible)throw Error('Linha invisível: reexiba a linha e sua tipada proprietária antes de editá-la.');
+        }
         return p;
     }
     // v198: shared example and deterministic choices, not inferred report content.
@@ -12004,7 +12201,7 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
         return {cfg,items};
     }
     const aiTableOps=['insertRow','deleteRow','insertColumn','deleteColumn'];
-    function aiTablePlan(c){
+    function aiTablePlan(c,plannedVisibility){
         const p=aiTarget(c),t=p.querySelector(':scope > table, :scope > .object-host > table');
         if(!t)throw Error('ID deve identificar uma tabela.');
         const rows=[...t.rows],cols=Math.max(...rows.map(r=>[...r.cells].reduce((n,x)=>n+x.colSpan,0))),cfg=mergeConfigOf(t),row=c.op.endsWith('Row'),add=c.op.startsWith('insert'),i=c.index,limit=row?rows.length:cols;
@@ -12022,7 +12219,7 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
         }
         let fields;
         if(cfg){const n=cfg.path.length-1,roles=mergeRoles(cfg.path,cfg.detail,rows.length,cfg);
-            if(row){if(add&&i===0)throw Error('Insira linhas sem tipo após uma linha tipada.');if(!add&&!roles[i]?.free)throw Error('Não exclua linhas tipadas de tabelas dinâmicas; use setRowVisibility. Linhas sem tipo podem ser excluídas.');}
+            if(row){if(add&&i===0)throw Error('Insira linhas sem tipo após uma linha tipada.');if(add&&!wxRowIsVisible(cfg,i-1,rows,plannedVisibility))throw Error('Não insira linha destipada após linha hachurada; restaure sua visibilidade primeiro.');if(!add&&!roles[i]?.free)throw Error('Não exclua linhas tipadas de tabelas dinâmicas; use setRowVisibility. Linhas sem tipo podem ser excluídas.');}
             else{fields=[...(cfg.selectedFields?.[JSON.stringify(cfg.path)]??mergeColumnFields(cfg.path))];if(fields.length!==cols)throw Error('Quantidade de colunas incompatível.');if(add&&c.field!==undefined&&c.field!==''&&!mergeColumnFields(cfg.path).includes(c.field))throw Error('Campo de detalhe indisponível.');if(add&&c.title!==undefined&&(typeof c.title!=='string'||c.title.length>20000))throw Error('Título inválido.');}
         }
         return {t,rows,cols,cfg,row,add,i,fields};
@@ -12061,7 +12258,7 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
         if(Object.keys(c).some(k=>!['op','section','id','row','col',...(merge?['colSpan']:[])].includes(k)))throw Error('Parâmetro desconhecido.');
         if(!Number.isInteger(c.row)||c.row<0||c.row>=t.rows.length||!Number.isInteger(c.col)||c.col<0)throw Error('Índice inválido.');
         const r=t.rows[c.row],cfg=mergeConfigOf(t);
-        if(cfg&&(plannedVisibility?.has(r)?!plannedVisibility.get(r):cfg.IsVisible?.[c.row]===false))throw Error('Linha invisível: reexiba antes de editar.');
+        if(!wxRowIsVisible(cfg,c.row,t.rows,plannedVisibility))throw Error('Linha invisível: reexiba antes de editar.');
         if([...t.rows].some(r=>[...r.cells].some(x=>x.rowSpan!==1)))throw Error('Mesclagem vertical não suportada.');
         const first=[...r.cells].find(x=>wxColumnIndex(x)===c.col);
         if(!first)throw Error('Coluna deve coincidir com o início de uma célula.');
@@ -12101,7 +12298,7 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
         if(c.op==='setColumnVisibility'){aiColumnVisibility(c);return;}
         if(c.op==='setRowVisibility'){const row=aiRowVisibility(c);plannedVisibility?.set(row,c.IsVisible);return;}
         if(['mergeCells','unmergeCells'].includes(c.op)){aiCellMerge(c,false,plannedVisibility);return;}
-        if(aiTableOps.includes(c.op)){aiTablePlan(c);return;}
+        if(aiTableOps.includes(c.op)){aiTablePlan(c,plannedVisibility);return;}
         if(c.op==='update' || c.op==='delete') {
             if(typeof c.id!=='string') throw Error('ID obrigatório.');
             const p=aiTarget(c, plannedVisibility), d=aiDescribeElement(p);
