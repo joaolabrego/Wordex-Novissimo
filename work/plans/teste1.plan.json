@@ -1,0 +1,31 @@
+{
+  "op": "excelPlan",
+  "report": true,
+  "sheet": "Registros",
+  "totalName": "Totais",
+  "joins": [],
+  "groups": [],
+  "detail": {
+    "name": "Registros",
+    "fields": [
+      "Codigo",
+      "Descricao",
+      "Valor",
+      "Data",
+      "Hora",
+      "Imagem",
+      "Vazio",
+      "Nulo"
+    ]
+  },
+  "totals": [
+    {
+      "name": "TotalValores",
+      "field": "Valor",
+      "op": "sum"
+    }
+  ],
+  "charts": [],
+  "preserveNames": true,
+  "workbookStructure": "[[\"Registros\",[\"Codigo\",\"Data\",\"Descricao\",\"Hora\",\"Imagem\",\"Nulo\",\"Valor\",\"Vazio\"]]]"
+}

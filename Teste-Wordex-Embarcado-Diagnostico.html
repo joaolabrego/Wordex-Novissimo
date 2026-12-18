@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordex — Teste embarcado</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px "Segoe UI", Arial, sans-serif; color: #192638; background: #edf0f4; }
+  header { padding: 16px 22px; background: #1755a0; color: white; }
+  h1 { font-size: 19px; font-weight: 600; margin: 0; }
+  main { padding: 16px; display: grid; gap: 12px; }
+  .controls { background: white; padding: 16px; border: 1px solid #d4dbe5; border-radius: 7px; display: grid; gap: 10px; }
+  label { display: block; font-weight: 600; margin-bottom: 5px; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+  .path { flex: 1 1 340px; min-width: 0; }
+  .file { flex: 0 1 auto; }
+  input, button { font: inherit; }
+  input[type=text] { width: 100%; padding: 9px; border: 1px solid #b7c2d0; border-radius: 4px; }
+  input[type=file] { max-width: 100%; }
+  button { min-height: 37px; border: 1px solid #b7c2d0; padding: 8px 15px; background: #fff; color: #192638; border-radius: 4px; cursor: pointer; }
+  button.primary { color: white; background: #1755a0; border-color: #1755a0; }
+  button:disabled { opacity: .5; cursor: default; }
+  #status { margin: 0; min-height: 22px; color: #405269; overflow-wrap: anywhere; }
+  #status[data-kind=error] { color: #a72323; }
+  #status[data-kind=success] { color: #17673b; font-weight: 600; }
+  .hint { font-size: 12px; color: #66758a; margin: 0; }
+  .panes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; min-height: 500px; height: calc(100vh - 270px); }
+  .pane { display: flex; flex-direction: column; min-width: 0; border: 1px solid #c7d0dd; border-radius: 6px; background: white; overflow: hidden; }
+  .pane h2 { padding: 10px 12px; margin: 0; font-size: 13px; color: #33465e; border-bottom: 1px solid #d4dbe5; background: #f8f9fc; font-weight: 600; }
+  iframe { border: 0; width: 100%; flex: 1; min-height: 440px; background: white; display: block; }
+  @media (max-width: 850px) { .panes { grid-template-columns: 1fr; height: auto; } .pane iframe { height: 650px; flex: auto; } }
+</style>
+</head>
+<body>
+<header><h1>Wordex — Teste embarcado via postMessage (diagnóstico)</h1></header>
+<main>
+  <section class="controls" aria-label="Arquivos do teste">
+    <div class="row">
+      <div class="file">
+        <label for="reportFile">Selecionar Report (.report.html)</label>
+        <input type="file" id="reportFile" accept=".html,.report.html">
+      </div>
+      <div class="path">
+        <label for="reportPath">Caminho do Report</label>
+        <input type="text" id="reportPath" placeholder="work/reports/MeuRelatorio.report.html">
+      </div>
+      <button type="button" id="loadReport">Carregar Report</button>
+    </div>
+    <p class="hint">Selecione o arquivo real para o teste instrumentado. O caminho indica a pasta dos recursos do Report. “Carregar Report” abre diretamente pelo caminho, sem instrumentação. Use apenas Reports de confiança.</p>
+    <div class="row">
+      <div class="file">
+        <label for="datasetFile">Dataset JSON</label>
+        <input type="file" id="datasetFile" accept=".json,.dataset.json,application/json">
+      </div>
+      <button type="button" id="generate" class="primary" disabled>Gerar PDF</button>
+    </div>
+    <p id="status" role="status" aria-live="polite">Selecione ou informe o Report e carregue o Dataset.</p>
+    <details open><summary>Diagnóstico da comunicação</summary><pre id="trace" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:160px;overflow:auto;margin:8px 0 0;font:12px Consolas,monospace;color:#405269"></pre></details>
+  </section>
+  <div class="panes">
+    <section class="pane">
+      <h2>Report (Wordex embarcado)</h2>
+      <iframe id="reportFrame" title="Report Wordex" src="about:blank"></iframe>
+    </section>
+    <section class="pane">
+      <h2>PDF retornado</h2>
+      <iframe id="pdfFrame" title="PDF retornado pelo Wordex" src="about:blank"></iframe>
+    </section>
+  </div>
+</main>
+<script>
+'use strict';
+// Compatível com o contrato Wordex v406:
+// Cliente -> filho: {type:'wordex:generatePdf',requestId,dataset}
+// Filho -> cliente: {type:'wordex:pdf',requestId,ok,pdfBase64,mimeType,engine,pageCount}
+// O Report é carregado por src. Somente o Dataset é enviado como conteúdo da mensagem.
+const $ = id => document.getElementById(id);
+const pdfFrame = $('pdfFrame');
+let reportFrame = $('reportFrame'), reportUrl = null, ready = false;
+let pending = null, pdfUrl = null, loading = false;
+let instrumented = false, testToken = null, expectedOrigin = null;
+const TIMEOUT_MS = 10 * 60 * 1000;
+
+function status(message, kind = '') {
+  $('status').textContent = message;
+  $('status').dataset.kind = kind;
+}
+function trace(message) {
+  const node = $('trace');
+  node.textContent += new Date().toLocaleTimeString('pt-BR') + '  ' + message + '\n';
+  node.scrollTop = node.scrollHeight;
+}
+function sync() {
+  const busy = loading || !!pending;
+  $('reportFile').disabled = busy;
+  $('reportPath').disabled = busy;
+  $('loadReport').disabled = busy;
+  $('datasetFile').disabled = !!pending;
+  $('generate').disabled = busy || !ready || !$('datasetFile').files.length;
+}
+function clearPdf() {
+  pdfFrame.src = 'about:blank';
+  if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+  pdfUrl = null;
+}
+// Um blob HTML perderia os caminhos relativos do Report (inclusive ../../js/wordex-config.js).
+// Por isso navegamos ao arquivo real, preservando a possibilidade de obter PDF nativo do servidor local.
+function reportAddress(value) {
+  let path = value.trim().replace(/^"(.*)"$/, '$1');
+  if (!path) throw Error('Informe o caminho de um arquivo .report.html.');
+  let url;
+  if (/^[a-z]:[\\/]/i.test(path)) {
+    const parts = path.replace(/\\/g, '/').split('/');
+    url = new URL('file:///' + parts[0] + '/' + parts.slice(1).map(encodeURIComponent).join('/'));
+  } else if (/^[a-z][a-z0-9+.-]*:/i.test(path)) {
+    url = new URL(path);
+  } else {
+    const parts = path.replace(/\\/g, '/').split('/');
+    url = new URL(parts.map(part => {
+      try { return encodeURIComponent(decodeURIComponent(part)); }
+      catch { return encodeURIComponent(part); }
+    }).join('/'), location.href);
+  }
+  if (!/\.report\.html$/i.test(decodeURIComponent(url.pathname))) throw Error('Selecione um arquivo .report.html (não o wordex.html vazio).');
+  const local = url.protocol === 'file:' || (['http:', 'https:'].includes(url.protocol) &&
+    (['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname) || url.origin === location.origin));
+  if (!local || url.username || url.password) throw Error('Use um Report local ou da mesma origem desta página.');
+  return url;
+}
+// A seleção do arquivo carrega seu HTML real no iframe srcdoc. A instrumentação é
+// inserida apenas na cópia em memória, nunca no arquivo original. Um <base> mantém
+// a resolução dos recursos relativos da pasta work/reports.
+function diagnosticHtml(html, url, token) {
+  if (!/wordex:generatePdf/.test(html) || !/wordex:pdf/.test(html))
+    throw Error('Este Report não contém o contrato postMessage. Regenere-o no Wordex v406 ou posterior.');
+  const base = new URL('.', url).href.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+  const open = '<scr' + 'ipt>', close = '</scr' + 'ipt>';
+  const bootstrap = `
+    (() => {
+      const token = ${JSON.stringify(token)};
+      window.__wordexTestTrace = (step, detail, requestId) => {
+        try { window.parent.postMessage({type:'wordex:test:trace',token,step,detail,requestId}, '*'); } catch {}
+      };
+      const send = window.__wordexTestTrace;
+      window.addEventListener('error', e => {
+        if (e.message) send('erro JS', String(e.message) + ' (linha ' + e.lineno + ')');
+      });
+      window.addEventListener('unhandledrejection', e => send('erro assíncrono', String(e.reason?.message || e.reason)));
+      window.addEventListener('message', e => {
+        if (e.source === window.parent && e.data?.type === 'wordex:generatePdf')
+          send('recebido', 'O iframe recebeu a solicitação. Origem: ' + e.origin, e.data.requestId);
+      }, true);
+      send('início', 'O HTML do Report começou a executar.');
+    })();
+  `;
+  const tail = `
+    try {
+      window.__wordexTestTrace('inicialização',
+        'Wordex v' + (window.WORDEX_VERSION ?? '?') +
+        ' | função de geração: ' + typeof wxEmbeddedGeneratePdf +
+        ' | mensagens iniciais do Copiloto: ' +
+        (document.getElementById('wxAssistantMessages')?.childElementCount ?? '?'));
+    } catch(e) { window.__wordexTestTrace('erro de inicialização', String(e.message || e)); }
+  `;
+  let result = html.replace(/<head(?:\s[^>]*)?>/i, match => match + '<base href="' + base + '">' + open + bootstrap + close);
+  if (result === html) throw Error('O Report não tem cabeçalho HTML válido.');
+  result = result.replace(/<\/body>\s*<\/html>\s*$/i, open + tail + close + '</body></html>');
+  return result;
+}
+async function loadReport(file = null) {
+  if (loading || pending) return;
+  try {
+    const url = reportAddress($('reportPath').value);
+    ready = false;
+    loading = true;
+    reportUrl = url;
+    instrumented = !!file;
+    expectedOrigin = instrumented ? (location.protocol === 'file:' ? 'null' : location.origin) :
+      (url.protocol === 'file:' ? 'null' : url.origin);
+    testToken = globalThis.crypto?.randomUUID?.() || Date.now() + '-' + Math.random();
+    $('trace').textContent = '';
+    clearPdf();
+    sync();
+    status('Carregando Report…');
+    trace(instrumented ? 'Leitura do arquivo selecionado (teste instrumentado srcdoc).' : 'Carregando URL diretamente.');
+    const next = document.createElement('iframe');
+    next.id = 'reportFrame';
+    next.title = 'Report Wordex';
+    if (file) {
+      const html = await file.text();
+      next.srcdoc = diagnosticHtml(html, url, testToken);
+    } else next.src = url.href;
+    const timer = setTimeout(() => {
+      if (reportFrame !== next || !loading) return;
+      loading = false; ready = false;
+      status('O Report não carregou. Confira o caminho e tente novamente.', 'error');
+      trace('Tempo de carregamento excedido.');
+      sync();
+    }, 30000);
+    next.addEventListener('load', () => {
+      if (reportFrame !== next || !loading) return;
+      clearTimeout(timer);
+      loading = false;
+      ready = true;
+      trace('Evento load do iframe.');
+      status('Iframe carregado. Selecione o Dataset e clique em Gerar PDF.');
+      sync();
+    }, {once:true});
+    reportFrame.replaceWith(next);
+    reportFrame = next;
+    sync();
+  } catch (error) {
+    loading = false;
+    ready = false;
+    status(error.message, 'error');
+    trace('Falha ao carregar: ' + error.message);
+    sync();
+  }
+}
+$('reportFile').addEventListener('change', () => {
+  const file = $('reportFile').files[0];
+  if (!file) return;
+  if (!/\.report\.html$/i.test(file.name)) {
+    status('Selecione um arquivo .report.html.', 'error');
+    return;
+  }
+  $('reportPath').value = 'work/reports/' + encodeURIComponent(file.name);
+  loadReport(file);
+});
+$('loadReport').addEventListener('click', () => loadReport());
+$('reportPath').addEventListener('keydown', event => {
+  if (event.key === 'Enter') loadReport();
+});
+$('datasetFile').addEventListener('change', sync);
+
+function finish() {
+  if (pending) clearTimeout(pending.timer);
+  pending = null;
+  sync();
+}
+async function generate() {
+  if (!ready || loading || pending) return;
+  const file = $('datasetFile').files[0];
+  if (!file) return;
+  clearPdf();
+  const requestId = globalThis.crypto?.randomUUID?.() || Date.now() + '-' + Math.random().toString(36).slice(2);
+  pending = { requestId, started: performance.now(), timer: null };
+  sync();
+  try {
+    status('Lendo o Dataset…');
+    const datasetText = (await file.text()).replace(/^\uFEFF/, '');
+    const dataset = JSON.parse(datasetText);
+    if (!dataset || typeof dataset !== 'object' ||
+        (Array.isArray(dataset) && dataset.some(item => !item || typeof item !== 'object' || Array.isArray(item))))
+      throw Error('Dataset inválido: informe um objeto JSON ou uma lista de objetos.');
+    pending.timer = setTimeout(() => {
+      // A falta de resposta não prova que o motor foi cancelado.
+      ready = false;
+      finish();
+      trace('Nenhuma resposta correspondente recebida no prazo.');
+      status('Tempo de espera excedido. Recarregue o Report antes de gerar novamente.', 'error');
+    }, TIMEOUT_MS);
+    status('Dataset enviado. Aguardando o PDF do Wordex…');
+    // O file:// tem origem opaca ("null") e exige "*" como targetOrigin.
+    // O retorno é sempre validado por janela, origem e requestId.
+    const targetOrigin = expectedOrigin === 'null' ? '*' : expectedOrigin;
+    trace('Envio de wordex:generatePdf, requestId=' + requestId + ', JSON: ' + file.size + ' bytes.');
+    reportFrame.contentWindow.postMessage({ type:'wordex:generatePdf', requestId, dataset:datasetText }, targetOrigin);
+  } catch (error) {
+    finish();
+    status('Não foi possível enviar o Dataset: ' + error.message, 'error');
+  }
+}
+$('generate').addEventListener('click', generate);
+
+// Receba apenas a resposta correspondente à chamada corrente.
+window.addEventListener('message', event => {
+  if (!reportUrl || event.source !== reportFrame.contentWindow) return;
+  const validOrigin = expectedOrigin === 'null' ? ['null','file://'].includes(event.origin) : event.origin === expectedOrigin;
+  if (!validOrigin) { trace('Mensagem descartada: origem inesperada ' + event.origin); return; }
+  const result = event.data;
+  if (!result || typeof result !== 'object') return;
+  if (instrumented && result.type === 'wordex:test:trace' && result.token === testToken) {
+    trace(result.step + ': ' + String(result.detail || ''));
+    if (pending && result.step === 'recebido' && result.requestId === pending.requestId)
+      status('Wordex recebeu o Dataset. Aguardando a geração do PDF…');
+    return;
+  }
+  if (result.type !== 'wordex:pdf') return;
+  trace('Resposta wordex:pdf recebida. Origem: ' + event.origin + ', requestId=' + result.requestId + ', ok=' + result.ok);
+  if (!pending || result.requestId !== pending.requestId) { trace('Resposta descartada: requestId diferente.'); return; }
+  const seconds = ((performance.now() - pending.started) / 1000).toFixed(1);
+  try {
+    if (result.ok !== true) throw Error(result.error || 'O Wordex retornou um erro.');
+    if (result.mimeType !== 'application/pdf' || typeof result.pdfBase64 !== 'string')
+      throw Error('Resposta do Wordex sem um PDF válido.');
+    // Uma URL Blob evita os limites das URLs data: e não grava no disco.
+    const bytes = typeof Uint8Array.fromBase64 === 'function'
+      ? Uint8Array.fromBase64(result.pdfBase64)
+      : Uint8Array.from(atob(result.pdfBase64), char => char.charCodeAt(0));
+    if (bytes.length < 5 || String.fromCharCode(...bytes.subarray(0, 5)) !== '%PDF-')
+      throw Error('O conteúdo recebido não possui assinatura PDF.');
+    const pdf = new Blob([bytes], {type:'application/pdf'});
+    pdfUrl = URL.createObjectURL(pdf);
+    pdfFrame.src = pdfUrl;
+    const engine = result.engine === 'chromium' ? 'Chromium — PDF nativo' : (result.engine || 'motor não informado');
+    status('PDF recebido: ' + (result.pageCount ?? '?') + ' página(s) • ' +
+      (pdf.size / 1024).toFixed(1) + ' KB • ' + engine + ' • ' + seconds + ' s.', 'success');
+  } catch (error) {
+    status('Falha na geração: ' + error.message, 'error');
+    trace('Erro do retorno: ' + error.message);
+  } finally {
+    finish();
+  }
+});
+window.addEventListener('pagehide', event => {
+  if (!event.persisted && pdfUrl) URL.revokeObjectURL(pdfUrl);
+});
+sync();
+</script>
+</body>
+</html>

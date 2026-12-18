@@ -1,0 +1,18 @@
+{
+  "op": "excelPlan",
+  "report": false,
+  "sheet": "Dados",
+  "rootFields": [],
+  "preserveNames": true,
+  "joins": [],
+  "groups": [],
+  "detail": {
+    "name": "Dados",
+    "fields": [
+      "Nome"
+    ]
+  },
+  "totals": [],
+  "charts": [],
+  "workbookStructure": "[[\"Dados\",[\"Nome\"]]]"
+}

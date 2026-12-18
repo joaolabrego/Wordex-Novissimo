@@ -7,161 +7,142 @@
           "CodigoCliente": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "1",
-            "RawValue": 1
+            "Value": 1
           },
           "NomeCliente": {
             "Alignment": "left",
             "Value": "Empresa Alpha Ltda"
           },
-          "Categorias": {
+          "Vendas": {
             "Kind": "details",
             "Items": [
               {
+                "IdVenda": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": 1
+                },
+                "DataVenda": {
+                  "Kind": "date",
+                  "Alignment": "right",
+                  "Value": "05/03/2024",
+                  "RawValue": 45356
+                },
+                "CodigoProduto": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": 101
+                },
+                "NomeProduto": {
+                  "Alignment": "left",
+                  "Value": "Notebook Corporativo"
+                },
                 "Categoria": {
                   "Alignment": "left",
                   "Value": "Informática"
                 },
-                "VendasDetalhes": {
-                  "Kind": "details",
-                  "Items": [
-                    {
-                      "DataVenda": {
-                        "Alignment": "left",
-                        "Value": "05/03/2024",
-                        "RawValue": "2024-03-05"
-                      },
-                      "NomeProduto": {
-                        "Alignment": "left",
-                        "Value": "Notebook Corporativo"
-                      },
-                      "Quantidade": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "2",
-                        "RawValue": 2
-                      },
-                      "PrecoUnitario": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "R$ 3.500,00",
-                        "RawValue": 3500
-                      },
-                      "ValorTotal": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "R$ 7.000,00",
-                        "RawValue": 7000
-                      }
-                    },
-                    {
-                      "DataVenda": {
-                        "Alignment": "left",
-                        "Value": "08/03/2024",
-                        "RawValue": "2024-03-08"
-                      },
-                      "NomeProduto": {
-                        "Alignment": "left",
-                        "Value": "Mouse Sem Fio"
-                      },
-                      "Quantidade": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "5",
-                        "RawValue": 5
-                      },
-                      "PrecoUnitario": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "R$ 80,00",
-                        "RawValue": 80
-                      },
-                      "ValorTotal": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "R$ 400,00",
-                        "RawValue": 400
-                      }
-                    }
-                  ]
+                "PrecoUnitario": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 3,500.00",
+                  "RawValue": 3500
                 },
-                "Subtotal": {
-                  "Kind": "subtotals",
-                  "Items": [
-                    {
-                      "QuantidadeSum": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "7",
-                        "RawValue": 7
-                      },
-                      "ValorTotalSum": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "R$ 7.400,00",
-                        "RawValue": 7400
-                      }
-                    }
-                  ]
+                "Quantidade": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": 2
+                },
+                "ValorTotal": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 7,000.00",
+                  "RawValue": 7000
                 }
               },
               {
+                "IdVenda": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": 2
+                },
+                "DataVenda": {
+                  "Kind": "date",
+                  "Alignment": "right",
+                  "Value": "08/03/2024",
+                  "RawValue": 45359
+                },
+                "CodigoProduto": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": 102
+                },
+                "NomeProduto": {
+                  "Alignment": "left",
+                  "Value": "Mouse Sem Fio"
+                },
+                "Categoria": {
+                  "Alignment": "left",
+                  "Value": "Informática"
+                },
+                "PrecoUnitario": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 80.00",
+                  "RawValue": 80
+                },
+                "Quantidade": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": 5
+                },
+                "ValorTotal": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 400.00",
+                  "RawValue": 400
+                }
+              },
+              {
+                "IdVenda": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": 3
+                },
+                "DataVenda": {
+                  "Kind": "date",
+                  "Alignment": "right",
+                  "Value": "12/03/2024",
+                  "RawValue": 45363
+                },
+                "CodigoProduto": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": 103
+                },
+                "NomeProduto": {
+                  "Alignment": "left",
+                  "Value": "Cadeira Ergonômica"
+                },
                 "Categoria": {
                   "Alignment": "left",
                   "Value": "Mobiliário"
                 },
-                "VendasDetalhes": {
-                  "Kind": "details",
-                  "Items": [
-                    {
-                      "DataVenda": {
-                        "Alignment": "left",
-                        "Value": "12/03/2024",
-                        "RawValue": "2024-03-12"
-                      },
-                      "NomeProduto": {
-                        "Alignment": "left",
-                        "Value": "Cadeira Ergonômica"
-                      },
-                      "Quantidade": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "2",
-                        "RawValue": 2
-                      },
-                      "PrecoUnitario": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "R$ 950,00",
-                        "RawValue": 950
-                      },
-                      "ValorTotal": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "R$ 1.900,00",
-                        "RawValue": 1900
-                      }
-                    }
-                  ]
+                "PrecoUnitario": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 950.00",
+                  "RawValue": 950
                 },
-                "Subtotal": {
-                  "Kind": "subtotals",
-                  "Items": [
-                    {
-                      "QuantidadeSum": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "2",
-                        "RawValue": 2
-                      },
-                      "ValorTotalSum": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "R$ 1.900,00",
-                        "RawValue": 1900
-                      }
-                    }
-                  ]
+                "Quantidade": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": 2
+                },
+                "ValorTotal": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 1,900.00",
+                  "RawValue": 1900
                 }
               }
             ]
@@ -173,8 +154,7 @@
                 "QuantidadeSum": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "9",
-                  "RawValue": 9
+                  "Value": 9
                 },
                 "ValorTotalSum": {
                   "Kind": "number",
@@ -190,191 +170,142 @@
           "CodigoCliente": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "2",
-            "RawValue": 2
+            "Value": 2
           },
           "NomeCliente": {
             "Alignment": "left",
             "Value": "Beta Comércio S.A."
           },
-          "Categorias": {
+          "Vendas": {
             "Kind": "details",
             "Items": [
               {
+                "IdVenda": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": 4
+                },
+                "DataVenda": {
+                  "Kind": "date",
+                  "Alignment": "right",
+                  "Value": "15/03/2024",
+                  "RawValue": 45366
+                },
+                "CodigoProduto": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": 101
+                },
+                "NomeProduto": {
+                  "Alignment": "left",
+                  "Value": "Notebook Corporativo"
+                },
                 "Categoria": {
                   "Alignment": "left",
                   "Value": "Informática"
                 },
-                "VendasDetalhes": {
-                  "Kind": "details",
-                  "Items": [
-                    {
-                      "DataVenda": {
-                        "Alignment": "left",
-                        "Value": "15/03/2024",
-                        "RawValue": "2024-03-15"
-                      },
-                      "NomeProduto": {
-                        "Alignment": "left",
-                        "Value": "Notebook Corporativo"
-                      },
-                      "Quantidade": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "1",
-                        "RawValue": 1
-                      },
-                      "PrecoUnitario": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "R$ 3.500,00",
-                        "RawValue": 3500
-                      },
-                      "ValorTotal": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "R$ 3.500,00",
-                        "RawValue": 3500
-                      }
-                    }
-                  ]
+                "PrecoUnitario": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 3,500.00",
+                  "RawValue": 3500
                 },
-                "Subtotal": {
-                  "Kind": "subtotals",
-                  "Items": [
-                    {
-                      "QuantidadeSum": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "1",
-                        "RawValue": 1
-                      },
-                      "ValorTotalSum": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "R$ 3.500,00",
-                        "RawValue": 3500
-                      }
-                    }
-                  ]
+                "Quantidade": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": 1
+                },
+                "ValorTotal": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 3,500.00",
+                  "RawValue": 3500
                 }
               },
               {
+                "IdVenda": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": 5
+                },
+                "DataVenda": {
+                  "Kind": "date",
+                  "Alignment": "right",
+                  "Value": "18/03/2024",
+                  "RawValue": 45369
+                },
+                "CodigoProduto": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": 104
+                },
+                "NomeProduto": {
+                  "Alignment": "left",
+                  "Value": "Mesa de Escritório"
+                },
                 "Categoria": {
                   "Alignment": "left",
                   "Value": "Mobiliário"
                 },
-                "VendasDetalhes": {
-                  "Kind": "details",
-                  "Items": [
-                    {
-                      "DataVenda": {
-                        "Alignment": "left",
-                        "Value": "18/03/2024",
-                        "RawValue": "2024-03-18"
-                      },
-                      "NomeProduto": {
-                        "Alignment": "left",
-                        "Value": "Mesa de Escritório"
-                      },
-                      "Quantidade": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "2",
-                        "RawValue": 2
-                      },
-                      "PrecoUnitario": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "R$ 1.200,00",
-                        "RawValue": 1200
-                      },
-                      "ValorTotal": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "R$ 2.400,00",
-                        "RawValue": 2400
-                      }
-                    }
-                  ]
+                "PrecoUnitario": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 1,200.00",
+                  "RawValue": 1200
                 },
-                "Subtotal": {
-                  "Kind": "subtotals",
-                  "Items": [
-                    {
-                      "QuantidadeSum": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "2",
-                        "RawValue": 2
-                      },
-                      "ValorTotalSum": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "R$ 2.400,00",
-                        "RawValue": 2400
-                      }
-                    }
-                  ]
+                "Quantidade": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": 2
+                },
+                "ValorTotal": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 2,400.00",
+                  "RawValue": 2400
                 }
               },
               {
+                "IdVenda": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": 6
+                },
+                "DataVenda": {
+                  "Kind": "date",
+                  "Alignment": "right",
+                  "Value": "20/03/2024",
+                  "RawValue": 45371
+                },
+                "CodigoProduto": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": 105
+                },
+                "NomeProduto": {
+                  "Alignment": "left",
+                  "Value": "Impressora Laser"
+                },
                 "Categoria": {
                   "Alignment": "left",
                   "Value": "Equipamentos"
                 },
-                "VendasDetalhes": {
-                  "Kind": "details",
-                  "Items": [
-                    {
-                      "DataVenda": {
-                        "Alignment": "left",
-                        "Value": "20/03/2024",
-                        "RawValue": "2024-03-20"
-                      },
-                      "NomeProduto": {
-                        "Alignment": "left",
-                        "Value": "Impressora Laser"
-                      },
-                      "Quantidade": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "1",
-                        "RawValue": 1
-                      },
-                      "PrecoUnitario": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "R$ 1.800,00",
-                        "RawValue": 1800
-                      },
-                      "ValorTotal": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "R$ 1.800,00",
-                        "RawValue": 1800
-                      }
-                    }
-                  ]
+                "PrecoUnitario": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 1,800.00",
+                  "RawValue": 1800
                 },
-                "Subtotal": {
-                  "Kind": "subtotals",
-                  "Items": [
-                    {
-                      "QuantidadeSum": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "1",
-                        "RawValue": 1
-                      },
-                      "ValorTotalSum": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "R$ 1.800,00",
-                        "RawValue": 1800
-                      }
-                    }
-                  ]
+                "Quantidade": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": 1
+                },
+                "ValorTotal": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 1,800.00",
+                  "RawValue": 1800
                 }
               }
             ]
@@ -386,8 +317,7 @@
                 "QuantidadeSum": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "4",
-                  "RawValue": 4
+                  "Value": 4
                 },
                 "ValorTotalSum": {
                   "Kind": "number",
@@ -403,132 +333,99 @@
           "CodigoCliente": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "3",
-            "RawValue": 3
+            "Value": 3
           },
           "NomeCliente": {
             "Alignment": "left",
             "Value": "Gama Serviços Eireli"
           },
-          "Categorias": {
+          "Vendas": {
             "Kind": "details",
             "Items": [
               {
+                "IdVenda": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": 7
+                },
+                "DataVenda": {
+                  "Kind": "date",
+                  "Alignment": "right",
+                  "Value": "22/03/2024",
+                  "RawValue": 45373
+                },
+                "CodigoProduto": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": 103
+                },
+                "NomeProduto": {
+                  "Alignment": "left",
+                  "Value": "Cadeira Ergonômica"
+                },
                 "Categoria": {
                   "Alignment": "left",
                   "Value": "Mobiliário"
                 },
-                "VendasDetalhes": {
-                  "Kind": "details",
-                  "Items": [
-                    {
-                      "DataVenda": {
-                        "Alignment": "left",
-                        "Value": "22/03/2024",
-                        "RawValue": "2024-03-22"
-                      },
-                      "NomeProduto": {
-                        "Alignment": "left",
-                        "Value": "Cadeira Ergonômica"
-                      },
-                      "Quantidade": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "4",
-                        "RawValue": 4
-                      },
-                      "PrecoUnitario": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "R$ 950,00",
-                        "RawValue": 950
-                      },
-                      "ValorTotal": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "R$ 3.800,00",
-                        "RawValue": 3800
-                      }
-                    }
-                  ]
+                "PrecoUnitario": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 950.00",
+                  "RawValue": 950
                 },
-                "Subtotal": {
-                  "Kind": "subtotals",
-                  "Items": [
-                    {
-                      "QuantidadeSum": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "4",
-                        "RawValue": 4
-                      },
-                      "ValorTotalSum": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "R$ 3.800,00",
-                        "RawValue": 3800
-                      }
-                    }
-                  ]
+                "Quantidade": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": 4
+                },
+                "ValorTotal": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 3,800.00",
+                  "RawValue": 3800
                 }
               },
               {
+                "IdVenda": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": 8
+                },
+                "DataVenda": {
+                  "Kind": "date",
+                  "Alignment": "right",
+                  "Value": "25/03/2024",
+                  "RawValue": 45376
+                },
+                "CodigoProduto": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": 105
+                },
+                "NomeProduto": {
+                  "Alignment": "left",
+                  "Value": "Impressora Laser"
+                },
                 "Categoria": {
                   "Alignment": "left",
                   "Value": "Equipamentos"
                 },
-                "VendasDetalhes": {
-                  "Kind": "details",
-                  "Items": [
-                    {
-                      "DataVenda": {
-                        "Alignment": "left",
-                        "Value": "25/03/2024",
-                        "RawValue": "2024-03-25"
-                      },
-                      "NomeProduto": {
-                        "Alignment": "left",
-                        "Value": "Impressora Laser"
-                      },
-                      "Quantidade": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "2",
-                        "RawValue": 2
-                      },
-                      "PrecoUnitario": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "R$ 1.800,00",
-                        "RawValue": 1800
-                      },
-                      "ValorTotal": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "R$ 3.600,00",
-                        "RawValue": 3600
-                      }
-                    }
-                  ]
+                "PrecoUnitario": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 1,800.00",
+                  "RawValue": 1800
                 },
-                "Subtotal": {
-                  "Kind": "subtotals",
-                  "Items": [
-                    {
-                      "QuantidadeSum": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "2",
-                        "RawValue": 2
-                      },
-                      "ValorTotalSum": {
-                        "Kind": "number",
-                        "Alignment": "right",
-                        "Value": "R$ 3.600,00",
-                        "RawValue": 3600
-                      }
-                    }
-                  ]
+                "Quantidade": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": 2
+                },
+                "ValorTotal": {
+                  "Kind": "number",
+                  "Alignment": "right",
+                  "Value": "R$ 3,600.00",
+                  "RawValue": 3600
                 }
               }
             ]
@@ -540,8 +437,7 @@
                 "QuantidadeSum": {
                   "Kind": "number",
                   "Alignment": "right",
-                  "Value": "6",
-                  "RawValue": 6
+                  "Value": 6
                 },
                 "ValorTotalSum": {
                   "Kind": "number",
@@ -562,8 +458,7 @@
           "QuantidadeGeneralSum": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "19",
-            "RawValue": 19
+            "Value": 19
           },
           "ValorTotalGeneralSum": {
             "Kind": "number",
@@ -580,7 +475,8 @@
         {
           "NomeCliente": {
             "Alignment": "left",
-            "Value": "Empresa Alpha Ltda"
+            "Value": "Empresa Alpha Ltda",
+            "Kind": "string"
           },
           "ValorTotalGraphSum": {
             "Kind": "number",
@@ -592,7 +488,8 @@
         {
           "NomeCliente": {
             "Alignment": "left",
-            "Value": "Beta Comércio S.A."
+            "Value": "Beta Comércio S.A.",
+            "Kind": "string"
           },
           "ValorTotalGraphSum": {
             "Kind": "number",
@@ -604,7 +501,8 @@
         {
           "NomeCliente": {
             "Alignment": "left",
-            "Value": "Gama Serviços Eireli"
+            "Value": "Gama Serviços Eireli",
+            "Kind": "string"
           },
           "ValorTotalGraphSum": {
             "Kind": "number",
@@ -621,7 +519,8 @@
         {
           "Categoria": {
             "Alignment": "left",
-            "Value": "Informática"
+            "Value": "Informática",
+            "Kind": "string"
           },
           "ValorTotalGraphSum": {
             "Kind": "number",
@@ -633,7 +532,8 @@
         {
           "Categoria": {
             "Alignment": "left",
-            "Value": "Mobiliário"
+            "Value": "Mobiliário",
+            "Kind": "string"
           },
           "ValorTotalGraphSum": {
             "Kind": "number",
@@ -645,7 +545,8 @@
         {
           "Categoria": {
             "Alignment": "left",
-            "Value": "Equipamentos"
+            "Value": "Equipamentos",
+            "Kind": "string"
           },
           "ValorTotalGraphSum": {
             "Kind": "number",

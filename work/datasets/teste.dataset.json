@@ -1,5 +1,11 @@
 [
   {
+    "TotalValores": {
+      "Kind": "number",
+      "Alignment": "right",
+      "Value": "R$ 525.50",
+      "RawValue": 525.5
+    },
     "Registros": {
       "Kind": "details",
       "Items": [
@@ -7,17 +13,17 @@
           "Codigo": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "101",
-            "RawValue": 101
+            "Value": 101
           },
           "Descricao": {
             "Alignment": "left",
             "Value": "Item Alfa"
           },
           "Data": {
-            "Alignment": "left",
+            "Kind": "date",
+            "Alignment": "right",
             "Value": "15/01/2025",
-            "RawValue": "2025-01-15"
+            "RawValue": 45672
           },
           "Hora": {
             "Alignment": "left",
@@ -31,7 +37,7 @@
           "Valor": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "R$ 150,00",
+            "Value": "R$ 150.00",
             "RawValue": 150
           }
         },
@@ -39,17 +45,17 @@
           "Codigo": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "102",
-            "RawValue": 102
+            "Value": 102
           },
           "Descricao": {
             "Alignment": "left",
             "Value": "Item Beta"
           },
           "Data": {
-            "Alignment": "left",
+            "Kind": "date",
+            "Alignment": "right",
             "Value": "16/01/2025",
-            "RawValue": "2025-01-16"
+            "RawValue": 45673
           },
           "Hora": {
             "Alignment": "left",
@@ -63,7 +69,7 @@
           "Valor": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "R$ 280,50",
+            "Value": "R$ 280.50",
             "RawValue": 280.5
           }
         },
@@ -71,17 +77,17 @@
           "Codigo": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "103",
-            "RawValue": 103
+            "Value": 103
           },
           "Descricao": {
             "Alignment": "left",
             "Value": "Item Gama"
           },
           "Data": {
-            "Alignment": "left",
+            "Kind": "date",
+            "Alignment": "right",
             "Value": "17/01/2025",
-            "RawValue": "2025-01-17"
+            "RawValue": 45674
           },
           "Hora": {
             "Alignment": "left",
@@ -95,7 +101,7 @@
           "Valor": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "R$ 95,00",
+            "Value": "R$ 95.00",
             "RawValue": 95
           }
         }
@@ -114,13 +120,14 @@
         }
       ]
     },
-    "GraficoValores": {
+    "GraficoValorPorDescricao": {
       "Kind": "graph",
       "Items": [
         {
           "Descricao": {
             "Alignment": "left",
-            "Value": "Item Alfa"
+            "Value": "Item Alfa",
+            "Kind": "string"
           },
           "ValorGraphSum": {
             "Kind": "number",
@@ -132,7 +139,8 @@
         {
           "Descricao": {
             "Alignment": "left",
-            "Value": "Item Beta"
+            "Value": "Item Beta",
+            "Kind": "string"
           },
           "ValorGraphSum": {
             "Kind": "number",
@@ -144,7 +152,8 @@
         {
           "Descricao": {
             "Alignment": "left",
-            "Value": "Item Gama"
+            "Value": "Item Gama",
+            "Kind": "string"
           },
           "ValorGraphSum": {
             "Kind": "number",

@@ -2,12 +2,6 @@
   "op": "excelPlan",
   "report": true,
   "sheet": "Vendas",
-  "formats": {
-    "Data": "date",
-    "Quantidade": "integer",
-    "Preço Unitário": "currency",
-    "Valor Total": "currency"
-  },
   "joins": [
     {
       "sheet": "Clientes",
@@ -45,7 +39,8 @@
       "name": "Clientes",
       "fields": [
         "ID Cliente",
-        "Nome do Cliente"
+        "Nome do Cliente",
+        "Cidade"
       ],
       "totals": [
         {
@@ -62,7 +57,7 @@
     }
   ],
   "detail": {
-    "name": "ItensVenda",
+    "name": "Vendas",
     "fields": [
       "ID Venda",
       "Data",
@@ -88,6 +83,7 @@
   "charts": [
     {
       "name": "FaturamentoPorCliente",
+      "path": [],
       "fields": [
         "Nome do Cliente"
       ],
@@ -101,6 +97,7 @@
     },
     {
       "name": "FaturamentoPorCategoria",
+      "path": [],
       "fields": [
         "Categoria"
       ],

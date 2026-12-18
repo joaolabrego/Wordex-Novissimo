@@ -1,10 +1,10 @@
 {
   "id": "/wordex.html",
-  "name": "WORDEX",
-  "short_name": "WORDEX",
+  "name": "Wordex",
+  "short_name": "Wordex",
   "description": "Editor e gerador de documentos WORDEX.",
   "lang": "pt-BR",
-  "start_url": "/wordex.html",
+  "start_url": "/wordex.html#wx-app",
   "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",

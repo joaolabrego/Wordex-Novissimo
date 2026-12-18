@@ -1,0 +1,31 @@
+{
+  "format": "wordex-template",
+  "document": {
+    "theme": "",
+    "styles": "",
+    "labels": "",
+    "content": [
+      "<span class=\"section-name\" contenteditable=\"false\" aria-hidden=\"true\">Cabeçalho</span><div class=\"paragraph\" style=\"text-align: center; font-weight: bold; font-size: 16pt;\">MixMovimento-2</div>",
+      "<span class=\"section-name\" contenteditable=\"false\" aria-hidden=\"true\">Corpo</span><div class=\"paragraph object-paragraph\" contenteditable=\"false\"><table class=\"wordex-table\" data-merge-config=\"{&quot;path&quot;:[&quot;Mix&quot;],&quot;detail&quot;:1,&quot;totals&quot;:{},&quot;pagination&quot;:{},&quot;selectedFields&quot;:{&quot;[\\&quot;Mix\\&quot;]&quot;:[&quot;Periodo&quot;,&quot;Regiao&quot;,&quot;Agencia&quot;,&quot;AgenciaGrafico&quot;,&quot;Data&quot;,&quot;Produto&quot;,&quot;Receita&quot;,&quot;Custo&quot;,&quot;Saldo&quot;,&quot;Interno&quot;,&quot;Observacao&quot;]},&quot;IsVisible&quot;:{&quot;0&quot;:true,&quot;1&quot;:true,&quot;2&quot;:false},&quot;autoTemplate&quot;:true}\"><colgroup><col style=\"width: 9.09091%;\"><col style=\"width: 9.09091%;\"><col style=\"width: 9.09091%;\"><col style=\"width: 9.09091%;\"><col style=\"width: 9.09091%;\"><col style=\"width: 9.09091%;\"><col style=\"width: 9.09091%;\"><col style=\"width: 9.09091%;\"><col style=\"width: 9.09091%;\"><col style=\"width: 9.09091%;\"><col style=\"width: 9.09091%;\"></colgroup><tbody><tr><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\" style=\"text-align: left;\">Periodo</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\" style=\"text-align: left;\">Regiao</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\" style=\"text-align: left;\">Agencia</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\" style=\"text-align: left;\">AgenciaGrafico</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\" style=\"text-align: right;\">Data</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\" style=\"text-align: left;\">Produto</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\" style=\"text-align: right;\">Receita</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\" style=\"text-align: right;\">Custo</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\" style=\"text-align: right;\">Saldo</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\" style=\"text-align: left;\">Interno</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\" style=\"text-align: left;\">Observacao</div></td></tr><tr><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\" style=\"text-align: left;\">{{Periodo}}</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\" style=\"text-align: left;\">{{Regiao}}</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\" style=\"text-align: left;\">{{Agencia}}</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\" style=\"text-align: left;\">{{AgenciaGrafico}}</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\" style=\"text-align: right;\">{{Data}6567657}</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\" style=\"text-align: left;\">{{Produto}}</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\" style=\"text-align: right;\">{{Receita}}</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\" style=\"text-align: right;\">{{Custo}}</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\" style=\"text-align: right;\">{{Saldo}}</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\" style=\"text-align: left;\">{{Interno}}</div></td><td class=\"wordex-cell\" contenteditable=\"true\" tabindex=\"0\"><div class=\"paragraph\" style=\"text-align: left;\">{{Observacao}}</div></td></tr><tr class=\"wx-row-invisible\"><td class=\"wordex-cell\" contenteditable=\"false\" tabindex=\"-1\"><div class=\"paragraph\"><br></div></td><td class=\"wordex-cell\" contenteditable=\"false\" tabindex=\"-1\"><div class=\"paragraph\"><br></div></td><td class=\"wordex-cell\" contenteditable=\"false\" tabindex=\"-1\"><div class=\"paragraph\"><br></div></td><td class=\"wordex-cell\" contenteditable=\"false\" tabindex=\"-1\"><div class=\"paragraph\"><br></div></td><td class=\"wordex-cell\" contenteditable=\"false\" tabindex=\"-1\"><div class=\"paragraph\"><br></div></td><td class=\"wordex-cell\" contenteditable=\"false\" tabindex=\"-1\"><div class=\"paragraph\"><br></div></td><td class=\"wordex-cell\" contenteditable=\"false\" tabindex=\"-1\"><div class=\"paragraph\"><br></div></td><td class=\"wordex-cell\" contenteditable=\"false\" tabindex=\"-1\"><div class=\"paragraph\"><br></div></td><td class=\"wordex-cell\" contenteditable=\"false\" tabindex=\"-1\"><div class=\"paragraph\"><br></div></td><td class=\"wordex-cell\" contenteditable=\"false\" tabindex=\"-1\"><div class=\"paragraph\"><br></div></td><td class=\"wordex-cell\" contenteditable=\"false\" tabindex=\"-1\"><div class=\"paragraph\"><br></div></td></tr></tbody></table></div><div class=\"paragraph\"><br></div>",
+      "<span class=\"section-name\" contenteditable=\"false\" aria-hidden=\"true\">Rodapé</span><div class=\"paragraph\" style=\"text-align: right;\">Página {{@PageNumber}} de {{@PageCount}}</div>"
+    ],
+    "paper": "A4",
+    "orientation": "portrait",
+    "preset": "normal",
+    "margins": [
+      2.54,
+      2.54,
+      2.54,
+      2.54
+    ],
+    "watermark": "",
+    "pageFill": "",
+    "pageBorder": "",
+    "sectionBorders": [
+      "",
+      "",
+      ""
+    ]
+  },
+  "fileName": "MixMovimento-2.template.json"
+}

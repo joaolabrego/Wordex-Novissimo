@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<!-- saved from url=(0057)file:///D:/Wordex-Novissimo/Diagnostico-Colagem-Word.html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><title>Diagnóstico de colagem do Word</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<style>
+body{font:16px system-ui,sans-serif;margin:32px auto;max-width:920px;padding:0 16px;color:#18283c;background:#f7f8fa}
+h1{font-size:24px}textarea{box-sizing:border-box;width:100%;padding:12px;border:1px solid #9eafc1;border-radius:4px;font:13px Consolas,monospace;background:white}
+#capture{height:100px;font:16px system-ui}#output{height:330px;white-space:pre}
+button{padding:10px 18px;background:#155395;color:white;border:0;border-radius:4px;font:inherit;cursor:pointer}button:disabled{opacity:.5;cursor:default}
+#status{font-weight:600}small{display:block;margin-top:12px;color:#48566a}
+</style></head><body>
+<h1>Wordex — diagnóstico de colagem</h1>
+<p>No Word, crie um documento de teste com três parágrafos (Primeiro, Segundo e Terceiro), separados por um único Enter. Copie os três, clique no campo abaixo e pressione Ctrl+V.</p>
+<textarea id="capture" placeholder="Cole aqui os três parágrafos..." aria-label="Colar conteúdo de teste"></textarea>
+<p id="status" role="status">Capturado: 40246 caracteres de HTML; 773 de texto. v409 não reconheceu os parágrafos.</p>
+<button id="save">Salvar diagnóstico JSON</button>
+<small>O conteúdo da área de transferência é mostrado apenas como texto e não é enviado a nenhum servidor. Use apenas texto fictício, sem dados sigilosos.</small>
+<h2>Dados recebidos</h2>
+<textarea id="output" readonly="" aria-label="JSON de diagnóstico"></textarea>
+<script>
+// Colagem de texto do Word: o HTML externo não é um modelo de parágrafos
+// do Wordex. Em particular, as quebras de linha de formatação do HTML do
+// Office não podem virar linhas (white-space: pre-wrap) do documento.
+function wxWordClipboardParagraphs(html) {
+    if (!html || !/(?:\bMsoNormal\b|\bWordSection\d+\b|mso-(?:style|font|ansi|list|bidi|pagination)|urn:schemas-microsoft-com:office:word|Microsoft Word)/i.test(html))
+        return null;
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    // Analisa regras de estilo em uma folha separada, nunca inserida na página.
+    // O Word normalmente declara tamanho, fonte e margens em p.MsoNormal.
+    const rules = [];
+    for (const style of template.content.querySelectorAll('style')) {
+        try {
+            const sheet = new CSSStyleSheet();
+            sheet.replaceSync(style.textContent.replace(/<!--|-->/g, ''));
+            for (const rule of sheet.cssRules) {
+                if (!rule.selectorText || !rule.style) continue;
+                for (const selector of rule.selectorText.split(',').map(s => s.trim())) {
+                    if (!/^(?:[a-z][\w-]*|\*)?(?:\.[\w-]+)*$/i.test(selector) || !selector) continue;
+                    const specificity = (selector.match(/\./g) || []).length * 100 + (/^[a-z]/i.test(selector) ? 1 : 0);
+                    rules.push({selector, specificity, style: rule.style, order: rules.length});
+                }
+            }
+        } catch { /* A formatação inline continua disponível. */ }
+    }
+    rules.sort((a,b) => a.specificity - b.specificity || a.order - b.order);
+    const fragment = /<!--\s*StartFragment\s*-->([\s\S]*?)<!--\s*EndFragment\s*-->/i.exec(html);
+    if (fragment) template.innerHTML = fragment[1];
+    const source = [];
+    // Aceita somente o caso de parágrafos de texto. Tabelas, listas, imagens
+    // e outros objetos mantêm a rota de colagem anterior, sem perda de dados.
+    function collect(parent) {
+        for (const node of parent.childNodes) {
+            if (node.nodeType === 8 || (node.nodeType === 3 && !node.data.trim())) continue;
+            if (node.nodeType !== 1) return false;
+            if (['STYLE','META','LINK','TITLE','BASE'].includes(node.tagName)) continue;
+            if (node.tagName === 'P') source.push(node);
+            else if (['DIV','BODY','HTML'].includes(node.tagName)) {
+                if (!collect(node)) return false;
+            } else return false;
+        }
+        return true;
+    }
+    if (!collect(template.content) || !source.length) return null;
+    const inlineProperties = ['font-family','font-size','font-weight','font-style','color','background-color','text-decoration-line','text-decoration-style','text-decoration-color','text-decoration','vertical-align','letter-spacing'];
+    const paragraphProperties = [...inlineProperties, 'margin-top','margin-right','margin-bottom','margin-left','text-indent','text-align','line-height','direction'];
+    function applyStyles(from, to, properties) {
+        // Copia apenas propriedades textuais, jamais estilos externos,
+        // posicionamento arbitrário, eventos, URLs ou classes do Office.
+        const priorities = new Map();
+        const apply = style => {
+            for (const name of properties) {
+                const value = style.getPropertyValue(name);
+                const important = style.getPropertyPriority(name) === 'important';
+                if (!value || /(?:url\s*\(|expression\s*\(|var\s*\(|\\)/i.test(value) || (priorities.get(name) && !important)) continue;
+                to.style.setProperty(name, value);
+                priorities.set(name, important);
+            }
+        };
+        for (const rule of rules) if (from.matches(rule.selector)) apply(rule.style);
+        apply(from.style);
+    }
+    const allowed = new Set(['SPAN','B','STRONG','I','EM','U','S','STRIKE','SUB','SUP','FONT','BR']);
+    function inline(node, parent) {
+        if (node.nodeType === 8) return true;
+        if (node.nodeType === 3) {
+            // No HTML do Word, CR/LF e tabulação entre palavras são
+            // formatação do código-fonte, não quebras explícitas de linha.
+            parent.append(document.createTextNode(node.data.replace(/[\t\r\n\f ]+/g, ' ')));
+            return true;
+        }
+        if (node.nodeType !== 1) return false;
+        if (node.tagName.toLowerCase() === 'o:p') return !node.textContent.trim();
+        if (!allowed.has(node.tagName) || /mso-list\s*:/i.test(node.getAttribute('style') || '')) return false;
+        const el = document.createElement(node.tagName.toLowerCase());
+        applyStyles(node, el, inlineProperties);
+        if (node.tagName === 'FONT') {
+            for (const name of ['face','size','color'])
+                if (node.hasAttribute(name)) el.setAttribute(name,node.getAttribute(name));
+        }
+        for (const child of node.childNodes) if (!inline(child, el)) return false;
+        parent.append(el);
+        return true;
+    }
+    const result = [];
+    for (const original of source) {
+        if (/\bMsoListParagraph\w*\b|mso-list\s*:/i.test((original.className || '') + ' ' + (original.getAttribute('style') || ''))) return null;
+        const p = document.createElement('div');
+        p.className = 'paragraph';
+        applyStyles(original, p, paragraphProperties);
+        // Quebra de linha real é BR; parágrafo vazio real é um único div.
+        for (const child of original.childNodes) if (!inline(child, p)) return null;
+        // Remove somente espaços ASCII de apresentação duplicados/nas bordas.
+        // NBSP e BR são preservados; espaços significativos do Word usam NBSP.
+        let previousSpace = true;
+        let lastText = null;
+        function trimMarkup(parent) {
+            for (const node of parent.childNodes) {
+                if (node.nodeType === 3) {
+                    let value = node.data;
+                    if (previousSpace) value = value.replace(/^ +/, '');
+                    node.data = value;
+                    if (value) { previousSpace = value.endsWith(' '); lastText = node; }
+                } else if (node.nodeName === 'BR') {
+                    if (lastText) lastText.data = lastText.data.replace(/ +$/, '');
+                    previousSpace = true; lastText = null;
+                } else if (node.nodeType === 1) trimMarkup(node);
+            }
+        }
+        trimMarkup(p);
+        if (lastText) lastText.data = lastText.data.replace(/ +$/, '');
+        if (!p.textContent.trim() && !p.querySelector('br')) p.replaceChildren(document.createElement('br'));
+        result.push(p);
+    }
+    return result;
+}
+
+const capture=document.getElementById('capture'),output=document.getElementById('output'),status=document.getElementById('status'),save=document.getElementById('save');
+let report=null;
+capture.addEventListener('paste',event=>{
+    if(!event.clipboardData)return;
+    event.preventDefault();
+    const html=event.clipboardData.getData('text/html'),plain=event.clipboardData.getData('text/plain');
+    report={format:'wordex-paste-diagnostic-v1',types:Array.from(event.clipboardData.types),html,plain,items:Array.from(event.clipboardData.items||[],item=>({kind:item.kind,type:item.type})),conversionV409:null};
+    try{
+        const p=wxWordClipboardParagraphs(html);
+        report.conversionV409=p?{paragraphCount:p.length,paragraphs:p.map(el=>({html:el.outerHTML,text:el.textContent}))}:{recognized:false};
+    }catch(error){report.conversionV409={error:String(error)};}
+    capture.value=plain;
+    output.value=JSON.stringify(report,null,2);
+    status.textContent='Capturado: '+html.length+' caracteres de HTML; '+plain.length+' de texto. '+(report.conversionV409.paragraphCount!==undefined?'v409 reconheceu '+report.conversionV409.paragraphCount+' parágrafos.':'v409 não reconheceu os parágrafos.');
+    save.disabled=false;
+});
+save.addEventListener('click',()=>{
+    if(!report)return;
+    const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
+    const a=document.createElement('a');a.href=url;a.download='Diagnostico-Colagem-Word.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+</script></body></html>

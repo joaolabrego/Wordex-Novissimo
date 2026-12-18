@@ -2,11 +2,6 @@
   "op": "excelPlan",
   "report": false,
   "sheet": "Mix",
-  "formats": {
-    "Receita": "currency",
-    "Custo": "currency",
-    "Saldo": "currency"
-  },
   "joins": [],
   "groups": [],
   "detail": {
@@ -28,5 +23,8 @@
   },
   "totals": [],
   "charts": [],
-  "workbookStructure": "[[\"Mix\",[\"Agencia\",\"AgenciaGrafico\",\"Codigo\",\"Custo\",\"Data\",\"Interno\",\"Observacao\",\"Periodo\",\"Produto\",\"Receita\",\"Regiao\",\"Saldo\"]]]"
+  "workbookStructure": "[[\"Mix\",[\"Agencia\",\"AgenciaGrafico\",\"Codigo\",\"Custo\",\"Data\",\"Interno\",\"Observacao\",\"Periodo\",\"Produto\",\"Receita\",\"Regiao\",\"Saldo\"]]]",
+  "rootFields": [],
+  "totalName": "TotalGeral",
+  "preserveNames": true
 }

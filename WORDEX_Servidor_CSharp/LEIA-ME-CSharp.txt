@@ -1,0 +1,77 @@
+WORDEX — SERVIDOR C# (.NET 10) PARA O WORDEX v406
+================================================
+
+Novo servidor local, independente do Node.js, inclusive na geração de PDF.
+O editor Wordex, o manifesto, o service worker, os ícones, o contrato
+de postMessage e todos os arquivos existentes permanecem inalterados.
+
+1. Extraia este ZIP na raiz atual do Wordex, onde está wordex.html.
+   Não remova o servidor Node.js: ele permanece como contingência.
+2. Na máquina de desenvolvimento, com o SDK .NET 10 (Visual Studio 2026),
+   execute Publicar-CSharp.bat uma vez. Não há PackageReference nem
+   bibliotecas NuGet de terceiros. A primeira publicação autocontida
+   pode precisar restaurar os pacotes de runtime oficiais do .NET.
+3. Encerre o servidor Node.js (Ctrl+C ou feche sua janela).
+4. Execute Iniciar-IA-CSharp.bat e configure a IA como de costume.
+   Para somente PDF: Iniciar-IA-CSharp.bat --sem-ia
+5. Abra o Wordex pelo MESMO atalho usado até agora.
+6. Com o servidor C# ativo, execute Testar-CSharp.bat para conferir
+   os endpoints e gerar um PDF de duas páginas com orientações diferentes.
+   A opção -AbrirPdf abre o arquivo para verificar o texto e o SVG.
+   O teste não altera o histórico. Respeita a política PowerShell local.
+
+A publicação autocontida Windows x64 fica em server-csharp\bin\publish.
+Para implantação, copie essa pasta e Iniciar-IA-CSharp.bat junto dos
+artefatos Wordex já existentes, preservando o caminho relativo.
+Na máquina cliente NÃO é necessário instalar Node.js, SDK ou runtime .NET.
+É necessário o Microsoft Edge instalado e que a política corporativa
+permita sua automação local por DevTools (somente localhost).
+Em caso de falha, use o servidor Node.js anterior até a homologação.
+
+O projeto server-csharp\Wordex.Server.csproj também abre no Visual Studio.
+Ele procura wordex.html na pasta de execução ou em suas pastas superiores.
+Pode receber --root "C:\caminho\Wordex" e --sem-ia.
+
+CONTRATO HTTP
+- GET / e os recursos PWA já permitidos; sem servidor genérico de arquivos.
+- GET /api/wordex/status
+- POST /api/wordex (IA, mesmos providers.json e prompt de sistema)
+- GET/POST/PATCH/DELETE /api/wordex/history
+- POST /api/wordex/pdf (mesmo JSON paginado, retorno application/pdf)
+- Origin, Host, CORS e token X-Wordex-Access mantidos.
+- js/wordex-config.js permanece como fonte de configuração.
+  A configuração deve usar os campos literais serverUrl, allowedOrigins
+  (lista de strings) e localAccessToken. Não é executado código JavaScript.
+- Nenhuma chave, token, configuração ou histórico foi incluído neste ZIP.
+
+PDF NATIVO — SEM NODE.JS, PLAYWRIGHT OU PUPPETEERSHARP
+O servidor inicia um processo Microsoft Edge headless com perfil
+temporário exclusivo, porta DevTools aleatória local e sandbox ligado.
+Usa ClientWebSocket do .NET, Page.setDocumentContent e Page.printToPDF.
+Sem rasterização. Mantém a mesma CSS de impressão, mídia screen,
+fundos, margens zero, dimensões por página e checagem de quantidade.
+Desabilita scripts do documento, service workers e solicitações externas;
+os dados incorporados de imagens/fontes continuam permitidos.
+Encerra o navegador e tenta remover o perfil temporário a cada conversão.
+O PDF volta ao cliente; não grava relatório ou dataset na pasta Wordex.
+
+FILA
+- FIFO compartilhada por todos os clientes do mesmo processo.
+- WORDEX_PDF_CONCURRENCY: padrão 2; mínimo 1, máximo 8.
+- WORDEX_PDF_QUEUE_MB: padrão 128 MiB de pedidos aguardando.
+- Sem limite fixo de quantidade de pedidos.
+- Limite de 64.000.000 bytes/pedido PDF; 2.000 páginas.
+- Prazo na fila: 120 segundos. Conversão: 60 segundos.
+- Cancelamento de cliente remove pedido pendente ou encerra conversão.
+- WORDEX_PDF_BROWSER: opcional, caminho de outro Chromium/Edge autorizado.
+  Sem a variável, procura msedge.exe nas pastas padrão do Windows.
+
+HOMOLOGAÇÃO
+O código foi revisado em relação ao servidor Node.js original v406.
+O ambiente de geração não possui SDK .NET 10 nem o Edge operacional;
+o executável não foi compilado e a integração ainda não foi executada.
+O BAT de publicação e o teste HTTP/PDF foram incluídos justamente para
+essa homologação. Para a apresentação, publique e teste primeiro:
+o PDF de duas páginas, um relatório real, uma chamada do Copiloto,
+histórico e o modo embarcado via postMessage. Não altere a v406
+funcional antes disso.

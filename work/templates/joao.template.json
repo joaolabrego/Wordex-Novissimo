@@ -1,0 +1,31 @@
+{
+  "format": "wordex-template",
+  "document": {
+    "theme": "",
+    "styles": "",
+    "labels": "",
+    "content": [
+      "<span class=\"section-name\" contenteditable=\"false\" aria-hidden=\"true\">Cabeçalho</span><div class=\"paragraph\"><br></div>",
+      "<span class=\"section-name\" contenteditable=\"false\" aria-hidden=\"true\">Corpo</span><div class=\"paragraph\" style=\"font-family: Aptos, sans-serif; font-size: 12pt; line-height: 115%; margin: 0cm 0cm 8pt;\"><div id=\"wxAssistantMessages\" class=\"wx-assistant-messages\" style=\"font-family: &quot;Segoe UI&quot;, Arial, sans-serif; font-size: medium; white-space: normal;\"><div class=\"wx-assistant-message assistant\">Wordex v411. Você também pode pedir a criação de uma planilha Excel. Digite o que deseja criar ou modificar. Com dados carregados posso usar colunas, tabelas dinâmicas e gráficos existentes. Sem dados carregados posso editar documentos e usar macros normalmente. Exemplo testa o motor local sem consumir a API.</div></div><div class=\"wx-assistant-presets\" style=\"font-family: &quot;Segoe UI&quot;, Arial, sans-serif; font-size: medium; white-space: normal;\"></div></div><div class=\"paragraph\" style=\"font-family: Aptos, sans-serif; font-size: 12pt; line-height: 115%; margin: 0cm 0cm 8pt;\">João da Rocha Labrego João da Rocha Labrego João da Rocha Labrego João da Rocha Labrego João da Rocha Labrego João da Rocha Labrego João da Rocha Labrego João da Rocha Labrego João da Rocha Labrego</div><div class=\"paragraph\" style=\"font-family: Aptos, sans-serif; font-size: 12pt; line-height: 115%; margin: 0cm 0cm 8pt;\">João da Rocha Labrego João da Rocha Labrego João da Rocha Labrego João da Rocha Labrego João da Rocha Labrego João da Rocha Labrego João da Rocha Labrego João da Rocha Labrego João da Rocha Labrego João da Rocha Labrego</div><div class=\"paragraph\"><br></div>",
+      "<span class=\"section-name\" contenteditable=\"false\" aria-hidden=\"true\">Rodapé</span><div class=\"paragraph\"><br></div>"
+    ],
+    "paper": "A4",
+    "orientation": "portrait",
+    "preset": "normal",
+    "margins": [
+      2.54,
+      2.54,
+      2.54,
+      2.54
+    ],
+    "watermark": "",
+    "pageFill": "",
+    "pageBorder": "",
+    "sectionBorders": [
+      "",
+      "",
+      ""
+    ]
+  },
+  "fileName": "joao.template.json"
+}

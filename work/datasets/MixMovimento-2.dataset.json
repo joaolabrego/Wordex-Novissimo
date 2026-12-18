@@ -25,9 +25,10 @@
             "Value": "LNC-101"
           },
           "Data": {
-            "Alignment": "left",
+            "Kind": "date",
+            "Alignment": "right",
             "Value": "15/01/2025",
-            "RawValue": "2025-01-15"
+            "RawValue": 45672
           },
           "Produto": {
             "Alignment": "left",
@@ -36,19 +37,19 @@
           "Receita": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "R$ 15.000,00",
+            "Value": "R$ 15,000.00",
             "RawValue": 15000
           },
           "Custo": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "R$ 5.000,00",
+            "Value": "R$ 5,000.00",
             "RawValue": 5000
           },
           "Saldo": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "R$ 10.000,00",
+            "Value": "R$ 10,000.00",
             "RawValue": 10000
           },
           "Interno": {
@@ -82,9 +83,10 @@
             "Value": "LNC-102"
           },
           "Data": {
-            "Alignment": "left",
+            "Kind": "date",
+            "Alignment": "right",
             "Value": "20/01/2025",
-            "RawValue": "2025-01-20"
+            "RawValue": 45677
           },
           "Produto": {
             "Alignment": "left",
@@ -93,19 +95,19 @@
           "Receita": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "R$ 12.000,00",
+            "Value": "R$ 12,000.00",
             "RawValue": 12000
           },
           "Custo": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "R$ 4.000,00",
+            "Value": "R$ 4,000.00",
             "RawValue": 4000
           },
           "Saldo": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "R$ 8.000,00",
+            "Value": "R$ 8,000.00",
             "RawValue": 8000
           },
           "Interno": {
@@ -139,9 +141,10 @@
             "Value": "LNC-103"
           },
           "Data": {
-            "Alignment": "left",
+            "Kind": "date",
+            "Alignment": "right",
             "Value": "10/02/2025",
-            "RawValue": "2025-02-10"
+            "RawValue": 45698
           },
           "Produto": {
             "Alignment": "left",
@@ -150,19 +153,19 @@
           "Receita": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "R$ 18.000,00",
+            "Value": "R$ 18,000.00",
             "RawValue": 18000
           },
           "Custo": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "R$ 6.000,00",
+            "Value": "R$ 6,000.00",
             "RawValue": 6000
           },
           "Saldo": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "R$ 12.000,00",
+            "Value": "R$ 12,000.00",
             "RawValue": 12000
           },
           "Interno": {
@@ -196,9 +199,10 @@
             "Value": "LNC-104"
           },
           "Data": {
-            "Alignment": "left",
+            "Kind": "date",
+            "Alignment": "right",
             "Value": "18/02/2025",
-            "RawValue": "2025-02-18"
+            "RawValue": 45706
           },
           "Produto": {
             "Alignment": "left",
@@ -207,19 +211,19 @@
           "Receita": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "R$ 14.000,00",
+            "Value": "R$ 14,000.00",
             "RawValue": 14000
           },
           "Custo": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "R$ 4.500,00",
+            "Value": "R$ 4,500.00",
             "RawValue": 4500
           },
           "Saldo": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "R$ 9.500,00",
+            "Value": "R$ 9,500.00",
             "RawValue": 9500
           },
           "Interno": {
@@ -253,9 +257,10 @@
             "Value": "LNC-105"
           },
           "Data": {
-            "Alignment": "left",
+            "Kind": "date",
+            "Alignment": "right",
             "Value": "05/03/2025",
-            "RawValue": "2025-03-05"
+            "RawValue": 45721
           },
           "Produto": {
             "Alignment": "left",
@@ -264,19 +269,19 @@
           "Receita": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "R$ 16.000,00",
+            "Value": "R$ 16,000.00",
             "RawValue": 16000
           },
           "Custo": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "R$ 5.200,00",
+            "Value": "R$ 5,200.00",
             "RawValue": 5200
           },
           "Saldo": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "R$ 10.800,00",
+            "Value": "R$ 10,800.00",
             "RawValue": 10800
           },
           "Interno": {
@@ -310,9 +315,10 @@
             "Value": "LNC-106"
           },
           "Data": {
-            "Alignment": "left",
+            "Kind": "date",
+            "Alignment": "right",
             "Value": "12/03/2025",
-            "RawValue": "2025-03-12"
+            "RawValue": 45728
           },
           "Produto": {
             "Alignment": "left",
@@ -321,19 +327,19 @@
           "Receita": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "R$ 11.000,00",
+            "Value": "R$ 11,000.00",
             "RawValue": 11000
           },
           "Custo": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "R$ 3.800,00",
+            "Value": "R$ 3,800.00",
             "RawValue": 3800
           },
           "Saldo": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "R$ 7.200,00",
+            "Value": "R$ 7,200.00",
             "RawValue": 7200
           },
           "Interno": {
@@ -367,9 +373,10 @@
             "Value": "LNC-107"
           },
           "Data": {
-            "Alignment": "left",
+            "Kind": "date",
+            "Alignment": "right",
             "Value": "20/03/2025",
-            "RawValue": "2025-03-20"
+            "RawValue": 45736
           },
           "Produto": {
             "Alignment": "left",
@@ -378,19 +385,19 @@
           "Receita": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "R$ 20.000,00",
+            "Value": "R$ 20,000.00",
             "RawValue": 20000
           },
           "Custo": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "R$ 7.000,00",
+            "Value": "R$ 7,000.00",
             "RawValue": 7000
           },
           "Saldo": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "R$ 13.000,00",
+            "Value": "R$ 13,000.00",
             "RawValue": 13000
           },
           "Interno": {
@@ -424,9 +431,10 @@
             "Value": "LNC-108"
           },
           "Data": {
-            "Alignment": "left",
+            "Kind": "date",
+            "Alignment": "right",
             "Value": "25/03/2025",
-            "RawValue": "2025-03-25"
+            "RawValue": 45741
           },
           "Produto": {
             "Alignment": "left",
@@ -435,19 +443,19 @@
           "Receita": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "R$ 13.500,00",
+            "Value": "R$ 13,500.00",
             "RawValue": 13500
           },
           "Custo": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "R$ 4.200,00",
+            "Value": "R$ 4,200.00",
             "RawValue": 4200
           },
           "Saldo": {
             "Kind": "number",
             "Alignment": "right",
-            "Value": "R$ 9.300,00",
+            "Value": "R$ 9,300.00",
             "RawValue": 9300
           },
           "Interno": {

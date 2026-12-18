@@ -2,12 +2,6 @@
   "op": "excelPlan",
   "report": true,
   "sheet": "Vendas",
-  "formats": {
-    "DataVenda": "date",
-    "Quantidade": "integer",
-    "PrecoUnitario": "currency",
-    "ValorTotal": "currency"
-  },
   "joins": [
     {
       "sheet": "Clientes",
@@ -59,33 +53,18 @@
           "op": "sum"
         }
       ]
-    },
-    {
-      "name": "Categorias",
-      "fields": [
-        "Categoria"
-      ],
-      "totals": [
-        {
-          "name": "QuantidadeSum",
-          "field": "Quantidade",
-          "op": "sum"
-        },
-        {
-          "name": "ValorTotalSum",
-          "field": "ValorTotal",
-          "op": "sum"
-        }
-      ]
     }
   ],
   "detail": {
-    "name": "VendasDetalhes",
+    "name": "Vendas",
     "fields": [
+      "IdVenda",
       "DataVenda",
+      "CodigoProduto",
       "NomeProduto",
-      "Quantidade",
+      "Categoria",
       "PrecoUnitario",
+      "Quantidade",
       "ValorTotal"
     ]
   },
@@ -104,6 +83,7 @@
   "charts": [
     {
       "name": "FaturamentoPorCliente",
+      "path": [],
       "fields": [
         "NomeCliente"
       ],
@@ -117,6 +97,7 @@
     },
     {
       "name": "FaturamentoPorCategoria",
+      "path": [],
       "fields": [
         "Categoria"
       ],

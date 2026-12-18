@@ -2,14 +2,9 @@
   "op": "excelPlan",
   "report": true,
   "sheet": "Registros",
-  "formats": {
-    "Codigo": "integer",
-    "Descricao": "general",
-    "Valor": "currency",
-    "Data": "date",
-    "Hora": "general",
-    "Imagem": "image"
-  },
+  "rootFields": [
+    "TotalValores"
+  ],
   "joins": [],
   "groups": [],
   "detail": {
@@ -32,7 +27,8 @@
   ],
   "charts": [
     {
-      "name": "GraficoValores",
+      "name": "GraficoValorPorDescricao",
+      "path": [],
       "fields": [
         "Descricao"
       ],
