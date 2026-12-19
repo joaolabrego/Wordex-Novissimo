@@ -448,7 +448,7 @@ function wxAlert(message){return wxMessage('alert',message);}
 function wxConfirm(message){return wxMessage('confirm',message);}
 function wxPrompt(message,initial=''){return wxMessage('prompt',message,initial);}
 
-const WORDEX_VERSION = 465;
+const WORDEX_VERSION = 467;
 document.title = `Wordex v${WORDEX_VERSION}`;
 const WORDEX_RELEASE_DATE = '2026-12-19';
 Object.defineProperty(window, 'WORDEX_VERSION', {value: WORDEX_VERSION, enumerable: true});
@@ -3665,7 +3665,7 @@ button[data-color]:not(:disabled):is(:active,.wx-click-flash),.pc-swatches butto
 <button type="button" class="control image-tool" id="templateOpen" title="Abrir (Ctrl+A)"><svg viewBox="0 0 28 28"><path d="M2 8h10l3 3h11l-4 13H2z M2 8V5h10l3 3h8v3"/></svg><span>Abrir…</span></button>
 <button type="button" class="control image-tool" id="templateSave" title="Salvar (Ctrl+B)"><svg viewBox="0 0 28 28"><path d="M4 3h17l3 3v19H4z M9 3v8h10V3 M8 25V15h12v10"/></svg><span>Salvar…</span></button>
 <button type="button" class="control image-tool" id="reportSave" title="Exportar (F12)" aria-haspopup="true" aria-expanded="false" hidden><svg viewBox="0 0 28 28"><path d="M4 3h17l3 3v19H4z M9 3v8h10V3 M8 25V15h12v10"/></svg><span>Exportar… ▾</span></button>
-<button type="button" class="control image-tool" id="wxAssistantExcel" title="Importar dados de uma planilha Excel"><svg viewBox="0 0 28 28"><path d="M5 2h12l6 6v18H5zM17 2v6h6M8 12h12v10H8zM8 17h12M14 12v10"/></svg><span>Importar Excel…</span></button><button type="button" class="control image-tool" id="wxLoadExcelData" title="Carregar dados de uma planilha Excel"><svg viewBox="0 0 28 28"><path d="M4 3h13l5 5v17H4zM17 3v5h5M7 18h12M7 22h12M13 7v8m-4-4 4 4 4-4"/></svg><span>Carregar dados…</span></button><button type="button" class="control image-tool" id="mergePreview" title="Visualizar resultado"><svg viewBox="0 0 28 28"><rect x="3" y="3" width="16" height="22"/><circle cx="18" cy="17" r="6"/><path d="M22 21l5 5M6 8h10M6 12h7"/></svg><span>Visualizar resultado</span></button><input type="file" id="wxAssistantExcelFile" accept=".xlsx,.xlsm" hidden></div><div class="group-name">Arquivo</div></div><input type="file" id="templateFile" accept=".template.json,.report.html,.dataset.json" hidden></div>
+<button type="button" class="control image-tool" id="wxAssistantExcel" title="Importar dados de uma planilha Excel"><svg viewBox="0 0 28 28"><path d="M5 2h12l6 6v18H5zM17 2v6h6M8 12h12v10H8zM8 17h12M14 12v10"/></svg><span>Importar Excel…</span></button><button type="button" class="control image-tool" id="wxLoadExcelData" title="Carregar Excel reaproveitando o Plano de Execução quando possível"><svg viewBox="0 0 28 28"><path d="M4 3h13l5 5v17H4zM17 3v5h5M7 18h12M7 22h12M13 7v8m-4-4 4 4 4-4"/></svg><span>Carregar Excel…</span></button><button type="button" class="control image-tool" id="mergePreview" title="Visualizar resultado"><svg viewBox="0 0 28 28"><rect x="3" y="3" width="16" height="22"/><circle cx="18" cy="17" r="6"/><path d="M22 21l5 5M6 8h10M6 12h7"/></svg><span>Visualizar resultado</span></button><input type="file" id="wxAssistantExcelFile" accept=".xlsx,.xlsm" hidden></div><div class="group-name">Arquivo</div></div><input type="file" id="templateFile" accept=".template.json,.report.html,.dataset.json" hidden></div>
 
 <div class="ribbon-content" id="designPanel" hidden><div class="group"><div class="wx-design-tools"><label>Temas <select id="wxTheme"></select></label><div id="wxDesignGallery" class="wx-design-gallery"></div><div class="wx-design-stack"><label>Cores <select id="wxThemeColors"></select></label><label>Fontes <select id="wxThemeFonts"></select></label></div><div class="wx-design-stack"><label>Espaçamento <select id="wxThemeSpacing"></select></label><label>Efeitos <select id="wxThemeEffects"></select></label><button type="button" id="wxThemeDefault">Definir como padrão</button></div></div><div class="group-name">Formatação do Documento</div></div><div class="group"><div class="controls"><button type="button" class="control image-tool" id="openWatermark" title="Marca d’água"><svg viewBox="0 0 28 28"><path d="M6 2h11l5 5v19H6zM17 2v6h5"/><path d="M8 20l12-12M8 24l12-12" stroke="#a3a3a3"/></svg><span>Marca d’água</span></button><button
         type="button"
@@ -8588,12 +8588,28 @@ function wxOpenPlanWhere(original,records,fields,onConfirm) {
             right=wxFilteredCombo(values,isTag?(c.RightColumn||undefined):c.Value,v=>{if(isTag)c.RightColumn=v;else c.Value=v;validate();},{placeholder:isTag?'Selecione a coluna':'Selecione ou digite',custom:isTag?null:t=>literal(t,c.LeftColumn),onClear:()=>{if(isTag)c.RightColumn='';else delete c.Value;validate();}});
             right.input.setAttribute('aria-label','Operando direito '+(i+1));right.setDisabled(!c.LeftColumn);cell(right.box);
             rparen=parens(i,'RightParenthesis',')');rparen.disabled=!c.LeftColumn;cell(rparen);
-            connector=select([['',''],['&&','and'],['||','or']],c.Connector,v=>{c.Connector=v;validate();});connector.disabled=!c.LeftColumn;cell(connector);
+            connector=select([['',''],['&&','and'],['||','or']],c.Connector,v=>{c.Connector=v;validate();});connector.dataset.wxWhereConnector='';connector.setAttribute('aria-label','Conector da condição '+(i+1));connector.disabled=!c.LeftColumn;cell(connector);
             const remove=button('×','Excluir condição '+(i+1),()=>{draft.splice(i,1);render();});cell(remove);
         });
         d.querySelector('[data-add]').disabled=draft.length>=100||!names.length;validate();
     }
-    d.querySelector('[data-add]').onclick=()=>{draft.push(fresh());render();body.lastElementChild?.querySelector('input')?.focus();};
+    d.querySelector('[data-add]').onclick=async()=>{
+        // A primeira condição não precisa de conector anterior. Para acrescentar
+        // outra, todas as condições já existentes devem estar conectadas.
+        const missing=draft.findIndex(c=>c.Connector!=='&&'&&c.Connector!=='||');
+        if(missing>=0){
+            const row=body.rows[missing],connector=row?.querySelector('[data-wx-where-connector]');
+            const message=connector?.disabled
+                ? 'Selecione a coluna esquerda e depois o conector AND ou OR da condição '+(missing+1)+' antes de adicionar outra condição.'
+                : 'Selecione o conector AND ou OR da condição '+(missing+1)+' antes de adicionar outra condição.';
+            await wxAlert(message);
+            if(!d.open)return;
+            if(connector&&!connector.disabled)connector.focus();
+            else row?.querySelector('input[aria-label^="Coluna esquerda"]')?.focus();
+            return;
+        }
+        draft.push(fresh());render();body.lastElementChild?.querySelector('input')?.focus();
+    };
     d.querySelector('[data-cancel]').onclick=()=>d.close();
     d.querySelector('form').onsubmit=e=>{
         e.preventDefault();
@@ -15044,7 +15060,7 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
     // O mesmo gerador local recebe planos manuais ou preparados pela IA.
     async function excelPublishImport(plan,data,base,token,preserve=false){
         if(token!==mergeLoadToken)throw Error('A fonte de dados mudou durante a importação.');
-        if(plan.Where?.length&&!data.some(r=>mergeItems(mergeOwn(r,plan.groups?.[0]?.name??plan.detail.name)).length))throw Error('Nenhum registro atende ao Where. Altere o filtro para importar e criar o relatório, ou use Carregar dados para manter o layout existente.');
+        if(plan.Where?.length&&!data.some(r=>mergeItems(mergeOwn(r,plan.groups?.[0]?.name??plan.detail.name)).length))throw Error('Nenhum registro atende ao Where. Altere o filtro para importar e criar o relatório, ou use Carregar Excel para manter o layout existente.');
         if(preserve){
             wxCheckReportData(data);
             await wxSaveBlob('plans',wxJsonBlob(plan),base);
@@ -15436,7 +15452,7 @@ document.getElementById('referencesPanel').addEventListener('click',e=>{const b=
         if(IsEmbedded){excelEmbeddedMode=mode;wxOpenInput(excelFile,'workbooks',[{description:'Pastas de trabalho Excel',accept:{'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':['.xlsx'],'application/vnd.ms-excel.sheet.macroEnabled.12':['.xlsm']}}]);return;}
         excelSetButtonsBusy(true);
         try{
-            const choice=await wxWorkSelect(['workbooks'],{title:mode==='load'?'Carregar dados':'Importar Excel'});if(!choice)return;
+            const choice=await wxWorkSelect(['workbooks'],{title:mode==='load'?'Carregar Excel':'Importar Excel'});if(!choice)return;
             const file=await choice.entry.handle.getFile();
             await wxWorkWorkbook(wxBaseFileName(file.name)); // rejeita nomes-base ambíguos
             if(mode==='import'&&!wxPreserveNewReport()&&!await wxConfirmDiscardTemplate())return;

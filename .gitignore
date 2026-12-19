@@ -5,7 +5,6 @@ issuer.keys
 licenses.db
 licenses.db-*
 license.txt
-gemini.txt
 license.txt.*.tmp
 
 /gemini.txt
