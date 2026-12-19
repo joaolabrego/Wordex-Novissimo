@@ -1,9 +1,0 @@
-bin/
-obj/
-*.db
-*.db-wal
-*.db-shm
-*.db-journal
-issuer.keys
-verifier-material.json
-license.txt
