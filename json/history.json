@@ -1,5 +1,29 @@
 [
   {
+    "Id": "85762e69-2f8b-4ddf-8728-6afddfcb1cda",
+    "Command": "[\n  {\n    \u0022op\u0022: \u0022paragraph\u0022,\n    \u0022section\u0022: \u0022body\u0022,\n    \u0022text\u0022: \u0022Conte\u00FAdo do relat\u00F3rio.\u0022\n  }\n]",
+    "StartedAt": "2026-12-18T22:47:50.318Z",
+    "Result": {
+      "Messages": [
+        "In\u00EDcio: 19:47:50",
+        "1 opera\u00E7\u00E3o(\u00F5es) executada(s).",
+        "Consultas: 0 | Tokens de entrada: 0 | Sa\u00EDda: 0 | Total do pedido: 0 | Total da sess\u00E3o: 0",
+        "Fim: 19:47:50 | Tempo decorrido: 00:00:00"
+      ],
+      "Operations": 1,
+      "Status": "Success",
+      "FinishedAt": "2026-12-18T22:47:50.392Z",
+      "ElapsedSeconds": 0,
+      "Queries": 0,
+      "InputTokens": 0,
+      "OutputTokens": 0,
+      "TotalTokens": 0,
+      "SessionTotalTokens": 0,
+      "MissingUsageQueries": 0,
+      "SessionMissingUsageQueries": 0
+    }
+  },
+  {
     "Id": "6dbce89a-4281-45fa-aea7-19b029545f9c",
     "Command": "Gere um relat\u00F3rio completo com dados fict\u00EDcios, criando os dados e o documento do zero.\n\nCrie uma planilha contendo a aba \u0022Dados\u0022 com 1 registro e o campo \u0022Nome\u0022 (formato geral, texto), com o valor de exemplo \u0022Jo\u00E3o da Rocha Labrego\u0022. Na estrutura de dados, defina a cole\u00E7\u00E3o de detalhes \u0022Dados\u0022 com o caminho [\u0022Dados\u0022] contendo o campo \u0022Nome\u0022, sem campos na raiz (rootFields), agrupamentos, totais ou gr\u00E1ficos. Configure a p\u00E1gina no formato A4, orienta\u00E7\u00E3o retrato, com margens de 2,54 cm nas quatro bordas (superior, inferior, esquerda e direita). Mantenha cabe\u00E7alho e rodap\u00E9 vazios. No corpo do documento, formate os textos com a fonte Aptos, 12pt, espa\u00E7amento entre linhas de 115% e margem inferior de 8pt (estilo: font-family: Aptos, sans-serif; font-size: 12pt; line-height: 115%; margin: 0cm 0cm 8pt;). Insira sequencialmente tr\u00EAs par\u00E1grafos: o primeiro com o texto literal \u0022Wordex v411. Voc\u00EA tamb\u00E9m pode pedir a cria\u00E7\u00E3o de uma planilha Excel. Digite o que deseja criar ou modificar. Com dados carregados posso usar colunas, tabelas din\u00E2micas e gr\u00E1ficos existentes. Sem dados carregados posso editar documentos e usar macros normalmente. Exemplo testa o motor local sem consumir a API.\u0022; o segundo contendo 9 repeti\u00E7\u00F5es do nome separadas por espa\u00E7o: \u0022Jo\u00E3o da Rocha Labrego Jo\u00E3o da Rocha Labrego Jo\u00E3o da Rocha Labrego Jo\u00E3o da Rocha Labrego Jo\u00E3o da Rocha Labrego Jo\u00E3o da Rocha Labrego Jo\u00E3o da Rocha Labrego Jo\u00E3o da Rocha Labrego Jo\u00E3o da Rocha Labrego\u0022; e o terceiro contendo 10 repeti\u00E7\u00F5es do nome separadas por espa\u00E7o: \u0022Jo\u00E3o da Rocha Labrego Jo\u00E3o da Rocha Labrego Jo\u00E3o da Rocha Labrego Jo\u00E3o da Rocha Labrego Jo\u00E3o da Rocha Labrego Jo\u00E3o da Rocha Labrego Jo\u00E3o da Rocha Labrego Jo\u00E3o da Rocha Labrego Jo\u00E3o da Rocha Labrego Jo\u00E3o da Rocha Labrego\u0022.",
     "StartedAt": "2026-12-18T00:44:42.200Z",
