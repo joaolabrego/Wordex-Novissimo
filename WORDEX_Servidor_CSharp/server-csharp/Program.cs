@@ -69,6 +69,7 @@ internal static class Program
             var ai = new AiService(root);
             var history = new HistoryStore(Path.Combine(root, "json", "history.json"));
             var pdf = new PdfService();
+            var license = new LicenseService();
             var builder = WebApplication.CreateSlimBuilder(Array.Empty<string>());
             builder.Logging.ClearProviders();
             builder.WebHost.ConfigureKestrel(k => {
@@ -78,9 +79,13 @@ internal static class Program
                 else k.Listen(IPAddress.Loopback, cfg.Server.Port);
             });
             var app = builder.Build();
-            app.Run(ctx => Handle(ctx, cfg, ai, history, pdf));
+            app.Run(ctx => Handle(ctx, cfg, ai, history, pdf, license));
             await app.StartAsync();
             Console.WriteLine($"\nWORDEX — servidor C# / .NET 10 pronto.\nEndereço: {cfg.Origin}/wordex.html\nCtrl+C para encerrar.\n");
+            var initialLicense = license.Status();
+            Console.WriteLine(initialLicense.valid
+                ? initialLicense.kind == "temporary" ? $"Licença temporária válida até {initialLicense.expiration}." : "Licença válida."
+                : initialLicense.message + " Abra o Wordex para adquirir ou instalar a licença.");
             if (args.Contains("--sem-ia")) Console.WriteLine("Modo sem IA. Servidor de PDF ativo.");
             else {
                 // Keep serving PDFs while the operator enters the provider/key.
@@ -114,7 +119,7 @@ internal static class Program
         ["/images/wordex-192.png"] = "image/png",
         ["/images/wordex-512.png"] = "image/png"
     };
-    static readonly HashSet<string> Api = new(StringComparer.Ordinal) { "/api/wordex", "/api/wordex/status", "/api/wordex/history", "/api/wordex/pdf" };
+    static readonly HashSet<string> Api = new(StringComparer.Ordinal) { "/api/wordex", "/api/wordex/status", "/api/wordex/history", "/api/wordex/pdf", "/api/wordex/license" };
     static string Header(HttpContext ctx, string name) => ctx.Request.Headers[name].ToString();
     static async Task Json(HttpContext ctx, int status, object payload) {
         ctx.Response.StatusCode = status;
@@ -141,7 +146,7 @@ internal static class Program
             return (JsonNode.Parse(data.GetBuffer().AsSpan(0, (int)data.Length), documentOptions: new JsonDocumentOptions { MaxDepth = 256 }), (int)data.Length);
         } catch (JsonException) { throw new HttpFault(400, invalid); }
     }
-    static async Task Handle(HttpContext ctx, LocalConfig cfg, AiService ai, HistoryStore history, PdfService pdf) {
+    static async Task Handle(HttpContext ctx, LocalConfig cfg, AiService ai, HistoryStore history, PdfService pdf, LicenseService license) {
         try {
             var req = ctx.Request;
             var path = ctx.Features.Get<IHttpRequestFeature>()?.RawTarget ?? req.Path.ToString() + req.QueryString.ToString();
@@ -188,7 +193,20 @@ internal static class Program
                     throw new HttpFault(403, "Credencial local inválida.");
             }
             bool write = origin == cfg.Origin || (external && !same);
-            if (method == "GET" && path == "/api/wordex/status") { await Json(ctx, 200, new { aiAvailable = ai.Available }); return; }
+            if (method == "GET" && path == "/api/wordex/status") {
+                var state = license.Status();
+                await Json(ctx, 200, new { aiAvailable = state.valid && ai.Available, license = state }); return;
+            }
+            if (path == "/api/wordex/license") {
+                if (method != "POST" || !write) throw new HttpFault(403, "Origem ou recurso não autorizado.");
+                var (body, _) = await ReadBody(ctx, 220_000, "Chave inválida.", "Chave muito extensa.");
+                var state = license.Install(body.Get("license").Str());
+                await Json(ctx, state.valid ? 200 : 400, new { license = state }); return;
+            }
+            var currentLicense = license.Status();
+            if (!currentLicense.valid) {
+                await Json(ctx, 403, new { error = currentLicense.message, code = "license_required", license = currentLicense }); return;
+            }
             if (path == "/api/wordex/pdf") {
                 if (method != "POST" || !write) throw new HttpFault(403, "Origem ou recurso não autorizado.");
                 var (body, size) = await ReadBody(ctx, 64_000_000, "Documento inválido.", "Documento muito grande.");

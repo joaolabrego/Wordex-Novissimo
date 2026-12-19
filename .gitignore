@@ -1,2 +1,11 @@
-/gemini.txt
+# Artefatos locais e dados privativos do licenciador
 bin/
+obj/
+issuer.keys
+licenses.db
+licenses.db-*
+license.txt
+gemini.txt
+license.txt.*.tmp
+
+/gemini.txt

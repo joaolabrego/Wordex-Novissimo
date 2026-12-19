@@ -1,18 +1,20 @@
-WORDEX — SERVIDOR C# (.NET 10) PARA O WORDEX v406
+WORDEX — SERVIDOR C# (.NET 10) PARA O WORDEX v463
 ================================================
 
 Novo servidor local, independente do Node.js, inclusive na geração de PDF.
-O editor Wordex, o manifesto, o service worker, os ícones, o contrato
-de postMessage e todos os arquivos existentes permanecem inalterados.
+O manifesto, os ícones e o contrato de postMessage permanecem os mesmos.
+A v463 acrescenta validação de licença à API e avisos/ativação no editor.
 
 1. Extraia este ZIP na raiz atual do Wordex, onde está wordex.html.
-   Não remova o servidor Node.js: ele permanece como contingência.
+   Mantenha a cópia v462 separada durante a homologação.
 2. Na máquina de desenvolvimento, com o SDK .NET 10 (Visual Studio 2026),
-   execute Publicar-CSharp.bat uma vez. Não há PackageReference nem
-   bibliotecas NuGet de terceiros. A primeira publicação autocontida
-   pode precisar restaurar os pacotes de runtime oficiais do .NET.
+   execute Publicar-CSharp.bat uma vez. É usado System.Management (Microsoft) para obter a UUID SMBIOS, como
+   no emissor. A primeira publicação autocontida pode restaurar esse pacote
+   e os pacotes oficiais do runtime .NET.
 3. Encerre o servidor Node.js (Ctrl+C ou feche sua janela).
 4. Execute Iniciar-IA-CSharp.bat e configure a IA como de costume.
+   Se não houver licença, abra o Wordex para instalar a chave recebida,
+   ou copie license.txt para server-csharp\bin\publish.
    Para somente PDF: Iniciar-IA-CSharp.bat --sem-ia
 5. Abra o Wordex pelo MESMO atalho usado até agora.
 6. Com o servidor C# ativo, execute Testar-CSharp.bat para conferir
@@ -26,7 +28,8 @@ artefatos Wordex já existentes, preservando o caminho relativo.
 Na máquina cliente NÃO é necessário instalar Node.js, SDK ou runtime .NET.
 É necessário o Microsoft Edge instalado e que a política corporativa
 permita sua automação local por DevTools (somente localhost).
-Em caso de falha, use o servidor Node.js anterior até a homologação.
+O fallback JavaScript da v463 exige licença válida confirmada nesta
+sessão. Para retorno à v462 durante homologação, use a cópia separada.
 
 O projeto server-csharp\Wordex.Server.csproj também abre no Visual Studio.
 Ele procura wordex.html na pasta de execução ou em suas pastas superiores.
@@ -34,7 +37,8 @@ Pode receber --root "C:\caminho\Wordex" e --sem-ia.
 
 CONTRATO HTTP
 - GET / e os recursos PWA já permitidos; sem servidor genérico de arquivos.
-- GET /api/wordex/status
+- GET /api/wordex/status (aiAvailable e objeto license)
+- POST /api/wordex/license (JSON {"license":"WXLIC1...."}; instala licença válida)
 - POST /api/wordex (IA, mesmos providers.json e prompt de sistema)
 - GET/POST/PATCH/DELETE /api/wordex/history
 - POST /api/wordex/pdf (mesmo JSON paginado, retorno application/pdf)
@@ -42,7 +46,9 @@ CONTRATO HTTP
 - js/wordex-config.js permanece como fonte de configuração.
   A configuração deve usar os campos literais serverUrl, allowedOrigins
   (lista de strings) e localAccessToken. Não é executado código JavaScript.
-- Nenhuma chave, token, configuração ou histórico foi incluído neste ZIP.
+- O material verificador exportado está incorporado à API na compilação.
+  Não são incluídas as chaves privadas nem o banco do emissor.
+- A configuração e o histórico preexistentes da v462 são preservados.
 
 PDF NATIVO — SEM NODE.JS, PLAYWRIGHT OU PUPPETEERSHARP
 O servidor inicia um processo Microsoft Edge headless com perfil
@@ -67,11 +73,10 @@ FILA
   Sem a variável, procura msedge.exe nas pastas padrão do Windows.
 
 HOMOLOGAÇÃO
-O código foi revisado em relação ao servidor Node.js original v406.
-O ambiente de geração não possui SDK .NET 10 nem o Edge operacional;
-o executável não foi compilado e a integração ainda não foi executada.
+O ambiente de geração não possui SDK .NET 10 nem Edge operacional.
+O servidor v463 não foi compilado e sua integração real com WMI e o
+Chromium precisa ser homologada no Windows. Consulte LICENCIAMENTO-v463.md.
 O BAT de publicação e o teste HTTP/PDF foram incluídos justamente para
 essa homologação. Para a apresentação, publique e teste primeiro:
 o PDF de duas páginas, um relatório real, uma chamada do Copiloto,
-histórico e o modo embarcado via postMessage. Não altere a v406
-funcional antes disso.
+histórico e o modo embarcado via postMessage. Não altere a v462 funcional antes disso.

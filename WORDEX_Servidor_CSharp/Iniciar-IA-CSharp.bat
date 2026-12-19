@@ -6,5 +6,5 @@ if not exist "server-csharp\bin\publish\Wordex.Server.exe" (
     pause
     exit /b 1
 )
-"server-csharp\bin\publish\Wordex.Server.exe" --root "%~dp0." %*
+"server-csharp\bin\publish\Wordex.Server.exe" --root "%~dp0.." %*
 if errorlevel 1 pause

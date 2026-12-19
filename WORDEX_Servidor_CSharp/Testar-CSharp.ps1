@@ -1,7 +1,7 @@
 ﻿param([switch]$AbrirPdf)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Net.Http
-$config = Get-Content -Raw (Join-Path $PSScriptRoot 'js\wordex-config.js')
+$config = Get-Content -Raw (Join-Path (Split-Path $PSScriptRoot -Parent) 'js\wordex-config.js')
 $match = [regex]::Match($config, '(?m)^\s*serverUrl\s*:\s*[''"]([^''"]+)')
 if (-not $match.Success) { throw 'serverUrl nao encontrado' }
 $origin = $match.Groups[1].Value.TrimEnd('/')
@@ -31,13 +31,26 @@ try {
     (Check 'GET' '/wordex.html?wx-refresh=1' $null $null 200).Dispose()
     (Check 'GET' '/manifest.webmanifest?v=352' $null $null 200).Dispose()
     (Check 'GET' '/images/wordex-192.png?v=352' $null $null 200).Dispose()
-    (Check 'GET' '/js/service-worker.js' $null $null 200).Dispose()
+    # A v462 fornecida não inclui o service-worker; testar conforme o artefato instalado.
+    $swPath = Join-Path (Split-Path $PSScriptRoot -Parent) 'js\service-worker.js'
+    $swExpected = if (Test-Path $swPath) { 200 } else { 404 }
+    (Check 'GET' '/js/service-worker.js' $null $null $swExpected).Dispose()
     (Check 'GET' '/json/providers.json' $null $null 403).Dispose()
     (Check 'GET' '/js/wordex-config.js' $null 'https://nao-autorizado.invalid' 403).Dispose()
     $res = Check 'GET' '/api/wordex/status' $null $null 200
     $status = $res.Content.ReadAsStringAsync().GetAwaiter().GetResult() | ConvertFrom-Json
     Write-Host "IA disponivel: $($status.aiAvailable)"
     $res.Dispose()
+    if ($null -eq $status.license) { throw 'API antiga: estado de licenciamento ausente' }
+    Write-Host "Licenca valida: $($status.license.valid) - $($status.license.message)"
+    if (-not $status.license.valid) {
+        (Check 'GET' '/api/wordex/history' $null $null 403).Dispose()
+        (Check 'POST' '/api/wordex/pdf' '{}' $origin 403).Dispose()
+        (Check 'POST' '/api/wordex' '{}' $origin 403).Dispose()
+        (Check 'POST' '/api/wordex/license' '{"license":"invalida"}' $origin 400).Dispose()
+        Write-Host 'OK bloqueio sem licenca valida. Instale uma licenca e repita para testar PDF.'
+        return
+    }
     (Check 'GET' '/api/wordex/history' $null $null 200).Dispose()
     (Check 'POST' '/api/wordex/pdf' '{}' $null 403).Dispose()
     (Check 'POST' '/api/wordex/pdf' '{}' 'null' 403).Dispose()
